@@ -1,0 +1,48 @@
+============================================================================================
+ADG diagnostic on Z/1009Z
+============================================================================================
+  pi(m) = 168,  fbar = 0.166501
+  R(n) = (1_P * 1_P)(n):  min 0  max 104  zeros 21 / 1009
+  ||1_P||_U2^4         = 1.1557     (trivial bound fbar^4*m = 0.775468)
+  ||1_P - fbar||_U2^4  = 0.380232
+  criterion: ||g||_U2 = 0.785258   threshold fbar = 0.166501   -> deficit factor 4.716
+  lower bound  m fbar^2 - m ||g||_U2^2 = -594.207   (min_n R(n) = 0)
+  exceptional-set bound  ||g||_U2^4 / fbar^4 = 494.739   (true zeros: 21)
+  major arcs q <=  1: sum |fhat|^4 = 0  of total 1.18719e+09   (prediction c_Q m^4/log^4 m = 4.52861e+08,  c_Q = 1.0000)
+  major arcs q <=  2: sum |fhat|^4 = 1.18516e+08  of total 1.18719e+09   (prediction c_Q m^4/log^4 m = 9.05722e+08,  c_Q = 2.0000)
+  major arcs q <=  3: sum |fhat|^4 = 1.5968e+08  of total 1.18719e+09   (prediction c_Q m^4/log^4 m = 9.6233e+08,  c_Q = 2.1250)
+  major arcs q <=  6: sum |fhat|^4 = 2.41401e+08  of total 1.18719e+09   (prediction c_Q m^4/log^4 m = 1.08262e+09,  c_Q = 2.3906)
+  major arcs q <= 10: sum |fhat|^4 = 2.49609e+08  of total 1.18719e+09   (prediction c_Q m^4/log^4 m = 1.10097e+09,  c_Q = 2.4311)
+  Liouville: mean -0.015857   ||lam - lbar||_U2^4 = 1.89206   excess over random (+-1): 0.946
+  primes   : ||1_P - fbar||_U2^4 = 0.380232   excess over random set of the same density: 6.858
+  h :  sum lam(n)lam(n+h)   sum 1_P(n)lam(n+h)   sum 1_P(n)1_P(n+h)
+   1:       +13                 -14                     1
+   2:       -35                 +22                    35
+   3:        -7                 +14                     1
+   5:       +15                  +6                     1
+   7:        -9                  -4                     0
+
+============================================================================================
+ADG diagnostic on Z/4001Z
+============================================================================================
+  pi(m) = 550,  fbar = 0.137466
+  R(n) = (1_P * 1_P)(n):  min 0  max 326  zeros 41 / 4001
+  ||1_P||_U2^4         = 2.14126     (trivial bound fbar^4*m = 1.42871)
+  ||1_P - fbar||_U2^4  = 0.71255
+  criterion: ||g||_U2 = 0.918764   threshold fbar = 0.137466   -> deficit factor 6.684
+  lower bound  m fbar^2 - m ||g||_U2^2 = -3301.75   (min_n R(n) = 0)
+  exceptional-set bound  ||g||_U2^4 / fbar^4 = 1995.44   (true zeros: 41)
+  major arcs q <=  1: sum |fhat|^4 = 0  of total 1.37144e+11   (prediction c_Q m^4/log^4 m = 5.41446e+10,  c_Q = 1.0000)
+  major arcs q <=  2: sum |fhat|^4 = 1.35288e+10  of total 1.37144e+11   (prediction c_Q m^4/log^4 m = 1.08289e+11,  c_Q = 2.0000)
+  major arcs q <=  3: sum |fhat|^4 = 1.90712e+10  of total 1.37144e+11   (prediction c_Q m^4/log^4 m = 1.15057e+11,  c_Q = 2.1250)
+  major arcs q <=  6: sum |fhat|^4 = 2.87463e+10  of total 1.37144e+11   (prediction c_Q m^4/log^4 m = 1.29439e+11,  c_Q = 2.3906)
+  major arcs q <= 10: sum |fhat|^4 = 2.99134e+10  of total 1.37144e+11   (prediction c_Q m^4/log^4 m = 1.31633e+11,  c_Q = 2.4311)
+  Liouville: mean -0.012997   ||lam - lbar||_U2^4 = 1.87559   excess over random (+-1): 0.938
+  primes   : ||1_P - fbar||_U2^4 = 0.71255   excess over random set of the same density: 18.854
+  h :  sum lam(n)lam(n+h)   sum 1_P(n)lam(n+h)   sum 1_P(n)1_P(n+h)
+   1:       +75                 -46                     1
+   2:       -49                 +24                   103
+   3:       -39                  +2                     1
+   5:       +21                 +10                     1
+   7:       -75                 -12                     0
+

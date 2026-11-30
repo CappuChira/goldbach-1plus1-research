@@ -1,0 +1,1543 @@
+
+
+========== PAGE 1 ==========
+The global 1 + 2 Goldbach conjecture
+Our Proof Project∗
+Nero Ziyu Li† Zihao Shen†
+Imperial College London University of Oxford
+Abstract
+In 1966, Chen established that every sufficiently large even integer is a prime plus an
+integer with at most two prime factors; we prove that this is true for every even integer
+N≥ 4.
+2020 Mathematics Subject Classification. 11P32.
+Contents
+1 Introduction 1
+2 The lower range 42.83≤ logN≤ 43 3
+3 The upper range logN≥ 4600 17
+4 A computer-assisted sieve for 43≤ logN≤ 4600 25
+Acknowledgements 27
+References 27
+1 Introduction
+In June 1742, Goldbach wrote to Euler:
+Es scheinet wenigstens daß eine jede Zahl die grösser ist als 2
+ein aggregatum trium numerorum primorum sey.
+In English, “It seems, at least, that every integer greater than two can be written as a sum
+of three primes.” Goldbach counted 1 as a prime. In his reply of 30 June, Euler recalled
+Goldbach’s earlier conjecture about expressing even integers as sums of two primes [1].
+Brun made an early advance by relaxing primality on both sides. His sieve represented
+every sufficiently large even integer as a sum of two integers with at most nine prime factors
+each [2]. Rényi in 1948 made one summand prime and bounded the number of prime factors
+of the other by an absolute constant [3].
+∗Our Proof is a public project. Its website is https://our-proof.com/goldbach. For more information
+please contact shenzihao@xregion.ai.
+†Both authors contributed equally.
+Emails: ziyu.li2@unswalumni.com, liziyu@xregion.ai; zihao.shen@bnc.ox.ac.uk.
+1
+
+========== PAGE 2 ==========
+In 1966, Chen announced that two prime factors suffice in the second summand for every
+sufficiently large even integer. His proof, published in 1973, combined a weighted sieve with
+a second sieve that bounded the contribution from primes p for which N−p has three prime
+factors [4, 5]. Li and Liu showed that when the second summand is composite, its prime
+factors r≤ q can be chosen with r≤ q0.9 [6]. Another line of work allowed more prime
+factors in the second summand to obtain results for all even integers N≥ 4 [12, 13]. Aquila’s
+preprint gives a bound of 18 factors unconditionally and 9 under the generalized Riemann
+hypothesis for Dirichlet L-functions (GRH) [14].
+Goldbach’s conjecture asks whether every even integer N≥ 4 has a 1 + 1 representation
+N = p + q with both p and q prime. Chen’s theorem gives a threshold above which every
+even integer has a 1 + 2 representation, with at most two prime factors in the second
+summand. Bordignon, Johnston and Starichkova made the linear sieve explicit and proved
+that N > exp(exp(32.7)) suffices [7]. Under GRH, Bordignon and Starichkova obtained
+N > exp(exp(14)) [8], and Hubbard reduced 14 to 13.375 by adjusting the sieve parameters
+[11]. Even this last threshold lies far above 4 · 1018, the upper endpoint of the computation
+of Oliveira e Silva, Herzog and Pardi [18].
+Lowering the 1 + 2 threshold to 4 · 1018 would cover every even integer N≥ 4, since the
+computation already gives 1 + 1 through that point. The difficulty is to keep the sieve lower
+bound positive there.
+In Section 2 we apply a weighted sieve to N−p as p runs over the primes. When different
+sieve moduli give the same primitive character sum, we add their coefficients before taking
+absolute values. Coefficients of opposite signs then cancel, sharpening the lower bound. Some
+products N−p = qrs of three primes still carry positive weight. To bound their contribution,
+we switch the sieve to N−qrs and use Mellin inversion to separate the sums over q,r,s.
+Proposition 2.1 shows that after subtracting this contribution, positive weight remains for
+the representations in the following lemma.
+Lemma 1. Every even integer N with 42.83 ≤ logN≤ 43 is a prime plus either a prime or
+a product of two distinct primes.
+In Section 3 we treat the upper range by taking the sieve cutoffs to be fixed powers of N.
+After normalization the lower main term is constant, and the upper bounds for the terms we
+subtract decrease as logN increases. At logN = 4600 the main term already exceeds the
+sum of these bounds. Proposition 3.1 therefore gives a positive count on the entire half-line.
+Lemma 2. Every even integer N with logN≥ 4600 is a prime plus either a prime or a
+product of two distinct primes.
+It remains to cover 43 ≤ logN≤ 4600. In Section 4 we divide this range into 2,019 closed
+intervals. On each interval we fix the prime cutoffs and bound the weight of the surviving
+triples from above. The computation in Proposition 4.1 shows that subtracting this weight
+from the ordinary sieve leaves a positive lower bound throughout the interval.
+Lemma 3. Every even integer N with 43 ≤ logN≤ 4600 is a prime plus either a prime or
+a product of two distinct primes.
+Combining the three ranges with the finite verification of binary Goldbach gives the global
+theorem.
+Theorem 4 (Global Chen theorem). Every even integer greater than two is a prime plus
+either a prime or a product of two distinct primes.
+Proof. By Lemmas 1–3, every even N≥e42.83 has the stated representation. Oliveira e Silva,
+Herzog and Pardi verified that every even N in [4, 4 · 1018] can be written as p + q with both
+2
+
+========== PAGE 3 ==========
+summands prime [18]. Since e42.83 < 4 · 1018, the two ranges overlap and cover every even
+integer N≥ 4.
+We have formalized the proofs in Sections 2 and 3 in Lean, taking the external results
+used in those proofs, including GRH. The project repository contains the Lean formalization
+together with the code and run records for the computer-assisted proof in Section 4.
+https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture
+2 The lower range 42.83≤ log N≤ 43
+The range verified for binary Goldbach ends inside this interval. To extend it, we count
+primes p for which N−p is prime or a product of two distinct primes. We give more weight
+to primes away from the endpoints 0 and N, using the factor (p/N)(1−p/N). Throughout
+this section put X = N/6, logz = 65/16 and logy = 243/16. Write Ω(m) for the number of
+prime factors of m, counted with multiplicity, and put
+VN(z) =
+∏︂
+3≤p≤z
+p prime, p∤N
+(︃
+1− 1 p− 1 )︃ .
+Every factor is positive, so a positive lower bound in units of XVN(z) suffices for existence.
+Proposition 2.1. Let N be even and 42.83≤ logN≤ 43. Then
+∑︂
+p<N, p prime
+(p,N)=1, N−p≥2
+N−p squarefree, Ω(N−p)≤2
+(logp) p N (︃ 1− p N )︃ > 0.008XVN(z).
+In particular N is the sum of a prime and a squarefree integer with at most two prime factors.
+Give m = N−n, 1 ≤n<N, the weight an = Λ(n)(n/N)(1 −n/N)1(n,N)=1. Let S(Ad,z)
+be the sum of these weights over d|m such that m has no odd prime factor at most z, and
+write S(A,z) =S(A1,z). The ordinary sieve assigns total weight
+S(A,z)− 1 2 ∑︂ z<q≤y (︁ S(Aq,z) +S(Aq2 ,z) )︁ − ∑︂ q>y S(Aq2 ,z), (2.1)
+where q runs over primes. Each surviving nonsquarefree complement has nonpositive coeffi-
+cient. If its repeated prime is at most y, the first-power and square subtractions together
+remove one. If the repeated prime exceeds y, the square subtraction alone removes one. A
+surviving squarefree complement with at least four prime factors has at least two factors at
+most y, since zy3 >N. Their two first-power subtractions remove one. Since y3 >N, the
+only triple with positive coefficient has a unique prime q∈ (z,y] and two distinct primes
+r,s>y. Its coefficient is 1/2. Ordering r,s both ways assigns 1/4 to each order.
+The ordinary estimate below charges the proper prime powers and the unit complement.
+It remains to subtract the triples for which p = N−qrs is a prime. Those with p≤z cost at
+most (logN) ∑︁ p≤zp/N≤ z2(logN)/N in the original weighted sum: there is at most one
+factorization of N−p as an unordered triple. Every remaining prime p>z survives sifting
+by the odd primes through z which do not divide N. We bound the ordinary weight first,
+then estimate the surviving triples by separating the principal and nonprincipal characters.
+3
+
+========== PAGE 4 ==========
+2.1 The ordinary sieve lower bound
+Write a = 42.83 and b = 43. Before subtracting the triples, we need a lower bound for the
+weight left by (2.1). After removing proper prime powers n and the complement N−n = 1,
+we show that this weight, divided by XVN(z), exceeds
+0.19019 + 1 2 ∑︂ z<q≤y
+q|N
+1
+q− 1.
+All prime sums and products in this section range over rational primes. We first bound the
+error for one primitive character, keeping its dependence on the conductor so that we can
+combine the signed sieve coefficients at each conductor.
+For the weight w(t) = t(1 −t) on [0, 1], the Mellin kernel is Ns/((s + 1)(s + 2)). In the
+explicit formula for a primitive character χ, the pole at 1 contributes X = N/6 when χ is
+principal. Write each nontrivial zero as ρ = 1/2+iγ, with multiplicity [15]. Since |Nρ| = √ N,
+the total contribution of these zeros has absolute value at most
+√
+NBquad χ , where
+Bquad χ = ∑︂
+ρ
+1
+|(ρ + 1)(ρ + 2)|.
+For ρ = 1/2 +iγ, the denominator is at least γ2 + 15/4, by squaring. In particular
+1
+|(ρ + 1)(ρ + 2)|≤ 100 193ℜ 1 243/100−ρ.
+These terms arise by moving the line of integration to the left in
+1
+2πi
+∫︂
+ℜs=2
+−L′
+L (s,χ) Ns (s + 1)(s + 2) ds.
+One may take the horizontal edges at heights avoiding the zeros, where the logarithmic
+derivative grows at most quadratically in the logarithm of the height for fixed χ. The two
+kernel factors then make the horizontal integrals tend to zero. On successively more negative
+vertical lines a fixed distance from the trivial zeros, Nℜs makes the remaining integral tend
+to zero by the functional equation. The trivial zero at 0, if present, has cost 1/2. The poles
+at −1,−2 require the finite parts of L′/L. Subtracting the completed Hadamard logarithmic
+derivative at s = 2 bounds their zero differences by 5Bquad χ and 4Bquad χ , respectively. Indeed
+|2 −ρ| = |1 + ρ| and |2 + ρ|/|1 + ρ|≤ 5/3. The finite-part changes of the gamma logarithmic
+derivative have magnitude at most 1 by the recurrence of ψ, and those of the two rational terms
+for the principal primitive character have magnitude at most 3. Including |L′/L(2,χ)|< 2,
+the total terms beyond the main term and nontrivial zeros are bounded by
+1 + logN + 7 + 5Bquad χ
+N + logN + 7 + 4Bquad χ N 2 + 2N−3.
+A coincident trivial zero at −1 or −2 accounts for the terms containing logN + 1 in
+these residues. The more negative trivial zeros give a geometric tail beginning at N−3. Since
+w(t)≤ 1/4, each removed prime chain now costs at most (logN)/4.
+We bound Bquad χ in terms of the conductor before applying the sieve coefficients. Let χ
+have conductor f and parity κ. For 1 <σ≤ 3 put α = σ− 1/2. For a primitive nonprincipal
+character the real part of the completed logarithmic derivative gives
+∑︂
+γ
+α
+α2 + (v−γ)2 = 1 2 log(f/π) + 1 2 ℜψ((σ +κ +iv)/2) +ℜ(L′/L)(σ +iv,χ), (2.2)
+4
+
+========== PAGE 5 ==========
+where ψ = Γ′/Γ. The real constant in the Hadamard formula cancels on evaluation at a
+point of the critical line away from the zeros, by the functional equation. For the primitive
+principal character add ℜ(1/(σ +iv) + 1/(σ−1 +iv)) on the right. The Euler product bounds
+ℜ(L′/L)(σ +iv,χ) above by−ζ′(σ)/ζ(σ).
+Forℜw> 0 the integral formula for the digamma function gives
+ψ(w) = logw− 1 2w − ∫︂ ∞ 0 e−wt (︂ 1 2 coth(t/2)− 1 t )︂ dt. (2.3)
+The kernel in parentheses is between 0 and t/12. To see the upper bound, multiply cothx≤
+1/x + x/3 by x sinhx and compare the coefficients of the hyperbolic series. The lower bound
+follows from x coshx≥ sinhx.
+For realx> 0, the same integral gives ψ(x) ≤ logx−1/(2x), andψ′(x) = ∑︁ n≥0(x+n)−2 >
+0.
+For the ordinary sieve take v = 0, α = 1.93 and σ = 2.43. Write Dχ for the conductor
+and δχ for the indicator of the primitive principal character. The denominator comparison
+above and (2.2) give
+Bquad χ ≤ 1 α (︃1 2 log Dχ π + 1 2ψ (︁ (σ +κ)/2 )︁ +ℜL′ L (σ,χ) +δχ (︃ 1 σ + 1 σ− 1 )︃)︃ . (2.4)
+Use ψ(x) ≤ logx− 1/(2x), and use the upper endpoint κ = 1 for both parities. The Euler
+product gives
+ℜL′
+L (σ,χ)≤−ζ′ ζ (σ) = ∑︁ n≥2(logn)n−σ ∑︁ n≥1 n−σ .
+Both summands decrease for n≥ 2. Integral comparison bounds the last ratio above by
+6∑︂
+n=2
+(logn)n−σ + 61−σ
+(︃ log 6
+σ− 1 + 1 (σ− 1)2
+)︃
+6∑︂
+n=1
+n−σ + 71−σ/(σ− 1)
+< 0.324.
+The archimedean term is at most 1 2 log((σ + 1)/6.28) − 1/(2(σ + 1)) < −0.448. Since
+(0.324 − 0.448)/1.93 <−1/16 and the pole coefficient after division by α is less than 3/5, we
+obtain
+Bquad χ ≤ 50 193 logDχ − 1 16 + 3 5δχ. (2.5)
+The lower sieve. The odd primes through z, in increasing order, are
+3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53.
+Write gp = 1/(p−1) and v = ∏︁ 3≤p≤z(1−gp) > 0.1803. For each use of character orthogonality
+first remove all powers whose prime root is in the small-prime support. For an upper bound we
+restore at most 15b/4 for each qj, using the original sifted indicator and 0 ≤ (t/N)(1−t/N) ≤
+1/4. The pruned lower sum is already a lower bound.
+After the zero contribution in (2.5), the remaining terms of the quadratic explicit formula
+and the removed prime-power chains together cost at most 10−5√ N per character. Indeed,∑︁
+3≤p≤z logp< 45 and qj ≤y2 wherever we use a character estimate, so logM < 76 for each
+modulus M. The prime-power chains cost at most b((76 + b)/ log 2 + 15)/4 < 2021. The
+remaining terms are bounded by
+1 + logN + 7 + 5Bquad χ
+N + logN + 7 + 4Bquad χ N 2 + 2N−3 < 2.
+5
+
+========== PAGE 6 ==========
+Let P be the product of the primes in a squarefree odd block, and fix a part d0 of
+the modulus with (d0,P ) = (d0P,N) = 1. Once powers of the primes dividing P have
+been removed, all characters on a divisor c| P induced from a given primitive character
+of conductor u| c agree on the remaining terms. After factoring out 1/φ(d0), their block
+coefficient in the expansion of the signed sieve weight is
+∑︂
+c|P
+u|c
+λd0c
+φ(c).
+The residue-class factor also agrees, since (N,d0P ) = 1. At each prime dividing u a primitive
+character chooses one of the p− 2 nonprincipal characters modulo p. The Chinese remainder
+theorem therefore gives ∏︁ p|u(p− 2) choices.
+Let P be the product of the odd primes p≤z with p ∤N. In complete inclusion–exclusion
+the coefficient of the primitive characters of conductor f|P is
+Af = µ(f) φ(f) ∏︂ p|P/f (1−gp), |Af| ∏︂ p|f (p− 2) =VN(z).
+There are ∏︁ p|f(p− 2) primitive characters modulo f. Since ∑︁ f|P logf = 2ω(P )−1 logP, (2.5)
+gives
+S(A,z)
+XVN(z) ≥ 1− 6e−a/2
+⎡
+⎣215
+⎛
+⎝− 1 16 + 10−5 + 25 193 ∑︂ 3≤p≤z logp
+⎞
+⎠ + 0.61
+⎤
+⎦> 0.99944.
+The upper sieve. The other terms in (2.1) are subtracted, so we need upper bounds for the
+weights of multiples of q and q2. For a row (k,m) below, apply complete inclusion–exclusion
+to the first k primes of the list and second-order Bonferroni to the next m−k, ignoring
+the others. On an element divisible by r primes of the second block the latter weight is
+1 −r +
+(︁r
+2
+)︁
+≥ 1r=0. Let U denote this block, and vk = ∏︁ i≤k(1 −gpi ). After multiplication by
+the primitive character counts, the absolute coefficients of its possible conductors are
+c1 = 1−
+∑︂
+p∈U
+gp +
+∑︂
+p<r∈U
+gpgr,
+cp = (1−gp)
+⎛
+⎝1− ∑︂
+r∈U\{p}
+gr
+⎞
+⎠, cpr = (1−gp)(1−gr) (p<r).
+Each row has ∑︁ p∈U gp < 1. Put c = ∑︁ f cf and ℓ = ∑︁ f cf logf, where f = 1,p,pr. The full
+list gives upper bounds even if some primes divide N. For the principal part, the increase of
+c1/∏︁ p∈U(1 −gp) on adjoining a prime of density g is g∑︁ p<r∈U gpgr/((1 −g) ∏︁ p∈U(1 −gp)).
+For the remainder, removal of p replaces each coefficient by Af −Apf. Since the primitive
+count increases by the factor p− 2 on adjoining p, the triangle inequality bounds the new
+absolute mass times 1 −gp by the old mass, also with any nonnegative nondecreasing cost in
+f. This is the factor gained in VN(z).
+Fix an inner primitive character χ. To bound the upper sieve more sharply, average the
+terms on the right of (2.4) over the twists by characters ξ modqj, j = 1, 2.
+Write σ = 2.43. The two parities occur equally often. The duplication formula for
+ψ = Γ′/Γ, followed by ψ(σ) ≤ logσ− 1/(2σ), bounds the averaged archimedean term by
+1
+2 log(σ/(2π)) − 1/(4σ). On integers coprime to q, the average of the primitive logarithmic
+6
+
+========== PAGE 7 ==========
+derivatives retains only terms n≡ 1 (mod qj). The terms at powers of q occur only for the
+principal ξ. As q≥ 59, their combined upper bound with all the coprime terms is
+∫︂ ∞
+59
+logx
+xσ dx + log 59 58(59σ − 1) < 0.00982.
+Both summands used to bound the terms decrease with their lower endpoint. After division
+by 1.93 the total constant including the archimedean term is less than −0.29. At most one of
+the φ(qj) characters contributes the pole term.
+Take s = 50/193. With K = 6e−a/22kvk/v, define the following three coefficients for each
+row and each j:
+A =vkc1/v + 0.61Kc,
+C =K max
+⎧
+⎨
+⎩0, c
+⎛
+⎝−0.29 + 10−5 + s 2 ∑︂ i≤k logpi
+⎞
+⎠ +sℓ
+⎫
+⎬
+⎭, D =Ksjc.
+For q ∤N the normalized qj charge, apart from the restored prime-power chains, is at most
+A/φ(qj) + C + D logq. Indeed, each of the 2k head conductors has absolute mass vk, and
+their average log conductor is 1 2 ∑︁ i≤k logpi. The outer conductor divides qj; the pole costs
+at most 0.61/φ(qj) in this average. The principal factor vkc1/v is at least one, since the
+truncated principal sum majorizes its full survival product. Consequently the first-power
+charge assigned to q|N, whose true charge is zero, can be reduced by 1/(q− 1).
+Summation over the outer prime. For t = logq define
+H1(t) = A 1−e−t +et(C +Dt), H2(t) = A et − 1 +et(C +Dt).
+Thus Hj(logq)/q = A/φ(qj) + C + D logq. In the last two square rows take A = b/(2v),C =
+D = 0. Indeed, the quadratic weight is unimodal and its sum over odd multiples of q2 is at
+most N/(12q2) + 1/4. After multiplication by b and normalization, the first term is at most
+H2(logq)/q.
+For t≥ log(24.4), the reciprocal sum over primes satisfies [16, Corollary 1.3(5)]
+⃓⃓⃓⃓⃓⃓ ∑︂ p≤et 1 p − logt−B1 ⃓⃓⃓⃓⃓⃓ ≤ρ(t), ρ(t) = 3te−t/2/25, (2.6)
+where B1 is the prime harmonic constant. To verify the bound B1 < 0.26157 used below, the
+Euler product gives B1 = γ + ∑︁ n≥2 µ(n) logζ(n)/n. Use γ≤H10 − log 10 − 1/20 + 1/1200 <
+0.577218 and ζ(2) > 3.141592/6. For n = 3, 5, 6, 7, 10, 11, 13 the Euler–Maclaurin bounds
+for ζ(n) have lower endpoint ∑︁5 i=1 i−n + 61−n/(n− 1) + 6−n/2 and width n6−n−1/12. The
+absolute tail from n = 14 is at most (1 + 2/13)2−13/14. Substitution gives B1 < 0.261560.
+For each row with endpoints u,w, partial summation gives an integral
+∫︁w
+u Hj(t) dt/t, a
+variation allowance
+∫︁w
+u ρ(t)|H′ j(t)|dt, and a jump allowance ρ(u)|Hj(u) −Hprev(u)| except at
+the initial endpoint. The endpoint contributions on the whole interval (t0,T ], t0 = 65/16, are
+bounded above by
+−Hj(t0)
+⎛
+⎝∑︂
+p≤53
+1/p− logt0 − 0.26157
+⎞
+⎠, ρ(T )Hj(T ).
+For the integral use the chord of 1/t on [u,w]. Put
+I− =e−u(1/u−1/(uw))−e−w(1/w−1/(uw)), I+ =ew(1/w +1/(uw))−eu(1/u+1/(uw)).
+7
+
+========== PAGE 8 ==========
+The resulting upper bound is
+A
+(︃
+1j=1 log(w/u) + I− 1−e−u
+)︃
++D(ew −eu) +CI+.
+Write J(t) = 2et/2[(C + D)(t− 2) + D(t2 − 4t + 8)]. The positive and negative parts of the
+derivative contribute at most
+3
+25(J(w)−J(u)), ρ(u)A
+(︃ 1
+eu − 1 − 1 ew − 1 )︃ ,
+respectively. The derivative H′ j(t) = et(C + (t + 1)D) −Ae−t/(1 −e−t)2 is increasing. Keep
+only the first allowance if H′ j(u)≥ 0, only the second if H′ j(w)≤ 0, and both otherwise.
+The table gives upper bounds for the integral, variation and left jump combined. Each
+right endpoint is the next left endpoint in its column; the final endpoints are 243/16 and
+43/2, respectively.
+First powers Squares
+u (k,m) Upper bound u (k,m) Upper bound
+65/16 (6, 15) 0.2377666 65/16 (3, 15) 0.0027913
+41/8 (5, 15) 0.2231419 19/4 (2, 10) 0.0014211
+51/8 (4, 15) 0.1685666 11/2 (2, 7) 0.0006528
+15/2 (3, 15) 0.1972488 25/4 (1, 4) 0.0004511
+9 (2, 14) 0.0628002 15/2 (0, 2) 0.0001570
+19/2 (2, 12) 0.0617422 17/2 (0, 1) 0.0002810
+10 (2, 10) 0.0915072 41/4 odd multiples 0.0004175
+43/4 (2, 8) 0.0913098 14 odd multiples 0.0000070
+23/2 (2, 7) 0.0614721
+12 (2, 6) 0.0625158
+25/2 (2, 5) 0.0316416
+51/4 (1, 5) 0.0642538
+53/4 (1, 4) 0.1002641
+14 (1, 3) 0.1736711
+For example, for the first row in the first-power column take k = 6, m = 15, j = 1, u = 65/16
+and w = 41/8. The integral contributes less than 0.23674787 and the variation less than
+0.00101866, giving the displayed bound 0.2377666. The initial endpoint term is included
+separately below. All rows use the same finite sums over the displayed small primes. For
+rational enclosures one may use et = (et/64)64, taking the Taylor polynomial of degree 60
+at |t|/64 ≤ 43/64 with remainder at most 2/61! and reciprocals for negative arguments. To
+enclose logarithms, reduce by powers of two to 1 ≤ x≤ 2 and use the first forty terms of
+2 ∑︁ n≥0 r2n+1/(2n + 1), r = (x− 1)/(x + 1), with remainder at most 2r81/(81(1−r2)).
+At the first-power endpoints the upper bounds are −0.01754702 and 0.00223075. For the
+squares they are bounded above by −0.00031979 and 0.00000001. Thus the first-power sum
+with its factor 1/2 costs less than 0.80630, and the full square sum costs less than 0.00586
+before the sampling endpoints. Take half of the latter charge. For the other half with q >y
+the sampled main term costs at most b/[4v(y− 1)] < 0.000016, by ∑︁ q>yq−2 ≤ 1/(y− 1).
+The bases of the proper prime powers n = pj < N, j≥ 2, satisfy p < √ N. For each base
+their total weight is at most 1 4 ∑︁ pj <N logp≤b/4. There are at most √ N such bases and at
+most
+√
+N sampling endpoints of the same size. The element N−t = 1 costs at most b/4.
+The restored small-prime chains occur only when q≤y. Together these costs are at most
+6e−a/2
+v
+b
+2 + 6e−a v (︁ b/4 + 16be243/16)︁ < 0.0000004.
+8
+
+========== PAGE 9 ==========
+The stated lower bound follows from 0.99944 − 0.80630 − 0.00586/2 − 0.000016 − 0.0000004 >
+0.19019 and the recovery of the first-power charge for primes dividing N.
+To turn this lower bound into a count of representations, we must deduct the weight still
+assigned to products of three primes.
+2.2 Switching and the principal term
+For these triples p = N−qrs. We sum over the factors q,r,s and sieve N−qrs for primality.
+To keep the weight of p in this change of variables, we first bound it as a function of qrs/N.
+Write Z = logz and Y = logy. For 0≤x≤ 1 put
+W (x) =x(1−x)
+⎛
+⎝1− 1 43 4∑︂ j=1 xj j ⎞ ⎠, W (x) = 0 (x> 1).
+If x =qrs/N and p =N−qrs is prime, then
+(logp) p N (︃ 1− p N )︃ ≤W (x) logN.
+Indeed − log(1 −x) ≥ ∑︁4 j=1 xj/j and logN ≤ 43. The function W is nonnegative and
+W (1) = 0.
+The sharp triples have logq < 43 − 2Y = 12.625, since r,s > y. Partition their first
+primes into Z < logq≤ 9 and 9 < logq≤ 12.625. On the piece with left endpoint l, write
+Bl = 43 −l−Y + 0.1 and use the same window Gl for r,s. In logarithmic coordinates it rises
+linearly from zero to one on [Y− 0.1,Y ], equals one on [Y,Bl], and falls linearly to zero on
+[Bl,Bl + 1]. For every original triple in this piece, logr, logs< 43 −l−Y <Bl. The product
+of these two windows is therefore one there. The first-prime intervals stay fixed after the two
+windows have been enlarged.
+For the switched sequence sift by the odd primes through 53, omitting the divisors of N.
+These are exactly the odd primes at most z. Expand H := {3, 5, 7} completely and use the
+second Bonferroni sum on T := {11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53}. For Xp = 1p|N−qrs,
+set Xp = 0 when p|N. Our upper weight is
+∏︂
+p∈H
+(1−Xp)
+⎛
+⎜⎜⎝1− ∑︂
+p∈T
+Xp +
+∑︂
+p<q
+p,q∈T
+XpXq
+⎞
+⎟⎟⎠.
+For divisibility indicators with k selected primes in T , the parenthesis is (k−1)(k−2)/2. The
+polynomial is therefore a nonnegative upper bound for the sifted indicator. We may enlarge
+each switched sequence by allowing its three prime variables to have common factors with N.
+The first variable exceeds z, and both long variables, including their lower ramps, exceed 53.
+Every product is consequently coprime to each sieve modulus. Its principal density at that
+modulus d is 1/φ(d).
+Write g(p) := 1/(p− 1), D(p) := 1−g(p), and
+B2 := 1−
+∑︂
+p∈T
+g(p) +
+∑︂
+p<q
+p,q∈T
+g(p)g(q).
+The normalized principal mass is at most
+B2∏︁
+p∈T D(p) < 1.028068.
+9
+
+========== PAGE 10 ==========
+Indeed, adjoining a prime of density g to a set with product V increases the normalized
+second Bonferroni sum by g∑︁ p<qg(p)g(q)/(V (1 −g)), where the sum uses the old set. The
+factors fromH cancel with their product in VN(z).
+For the principal character we now sum the weights of the ordered triples over both
+ranges of the smallest prime q. With the common coefficient 1/4 and before applying the
+local principal factor, their contributions satisfy
+logN
+4X
+∑︂
+l
+∑︂
+q in its piece
+∑︂
+r,s prime
+W (qrs/N)Gl(logr)Gl(logs)< 0.169081.
+All occurrences of r = s are included. We bound this nonnegative sum by dropping the upper
+cutoffs of the two windows and retaining both lower ramps of width 0.1. For sharp lower
+cutoffs at Y the bound below is 0.163713.
+Put F (v) = e−vW (e−v) for v≥ 0, and extend it by zero for v < 0. Including the coefficient
+1/4 and dividing by X/ logN, we obtain the summand
+3 logN
+2qrs F
+(︃
+log N qrs )︃ .
+Notice that 0 ≤F≤ 4/27,
+∫︁∞
+0 F < 1/6, F (0) = 0, and 0 <F′(0) < 1. For k = 2,..., 7, its
+coefficients in F (v) = ∑︁ kcke−kv are
+1, −44/43, 1/86, 1/258, 1/516, 1/172.
+The linear ramp at Y is the average of sharp lower cutoffs T uniformly distributed on
+[Y− 0.1,Y ]. We first compare each of the two prime sums with its continuous integral for
+arbitrary cutoffs in this range. If T≥Y− 0.1 and V ≥T, then
+∑︂
+logp≥T
+F (V− logp)
+p ≤
+∫︂ V
+T
+F (V−u) du u + 0.00032F (V−T ) + 0.0000086. (2.7)
+To compare the prime sum with the integral, write ϑ(x) = ∑︁ p≤x logp and ψ(x) =∑︁
+n≤x Λ(n). For x≥ 2657,|ϑ(x)−x|≤√x log2(x)/25 [16, Theorem 1.2(3)].
+The prime powers give an upper bound because the kernel is nonnegative. Integrate
+K(w) = F (V− logw)/(w logw) against dψ(w) on [eT,eV ]. In the integrated explicit formula
+for ψ1(w) = ∑︁ n<w(w−n)Λ(n) [9, Lemma 3], the remainder E after the quadratic, linear and
+constant terms satisfies dE′ = dψ− dw. Since the nontrivial zeros have real part 1/2, the
+zero term has absolute value at most (2 + γ− log(4π))w3/2, and its elementary remainder has
+absolute value at most 1/(2w(1 −w−2)). Consequently |E(w)|< 0.047w3/2 throughout this
+interval. The term −K(eT )E′ −(eT ) is at most F (V−T )Te−T/2/25, by ψ(eT−) ≥ ϑ(eT−),
+the bound for ϑ above, and E′ − = ψ(w−) −w + log(2π). The upper term vanishes. In the
+two integrations by parts, the remaining endpoint and integral errors total at most
+0.047e−T/2
+T
+[︃
+1 +
+∑︂
+k
+|ck|(k− 1) + 4 27T
++
+∑︂
+k
+|ck|
+k− 1/2
+(︃
+(k− 1)(k− 2) + |3− 2k| T + 2 T 2
+)︃]︃
+< 0.0000086.
+Indeed, for one term F (v) =e−kv one has
+K′′(w) = e−kVwk−3
+logw
+[︃
+(k− 1)(k− 2) + 3− 2k logw + 2 (logw)2
+]︃
+.
+10
+
+========== PAGE 11 ==========
+For the first derivative at eV one uses F (0) = 0 and |F′(0)|< 1. Finally Te−T/2/25 < 0.00032,
+proving (2.7).
+For V < T the prime sum and its comparison integral are both zero. Apply (2.7) in
+succession to r and s and use Fubini on the integrals. Write T0 = Y − 0.1. At fixed q,
+each boundary term paired with a continuous integral is at most 0.00032/(6T0), and the
+two simultaneous boundary terms cost at most 0.000322(4/27). The constant errors are
+multiplied by at most the sum of one reciprocal-prime mass, one du/u mass, and 0.00032.
+For logarithmic endpoints log(24.4) <u≤v, subtracting the bounds in (2.6) and taking a
+left limit at u gives ∑︂
+eu≤p≤ev
+1
+p ≤ log(v/u) +ρ(u) +ρ(v). (2.8)
+Since ρ decreases here, each mass is at most log((43−Z−T0)/T0) + 2ρ(T0).
+The outer sum of 1/q is at most log((43 − 2T0)/Z) + ρ(43 − 2T0) − 0.01544, by the
+lower endpoint estimate given below. Uniformly in the two cutoffs, the resulting error after
+multiplication by 3 2 logN is less than 0.0012. The additional continuous mass from moving
+one cutoff from Y to Y−θ is bounded before this multiplication by θ/(6T 2 0 ) for each q; the
+other coordinate integrates F over an interval. Averaging independent uniform shifts for both
+cutoffs gives combined mean shift 0.1.
+It remains to bound the doubly continuous contribution with sharp lower endpoints Y.
+Integrating in the sum of their logarithms gives the kernel
+H(w) = 2 w log w−Y Y (w≥ 2Y ), H(w) = 0 (w< 2Y ).
+It increases on [2Y, 43−Z]. Thus replacing logN by 43 here increases the mass. It is sufficient
+to bound ∑︁ logq>Z g(logq)/q, where
+g(u) = 129 2 ∫︂ 43−2Y−u 0 F (v)H(43−u−v) dv (Z≤u≤ 43− 2Y ),
+extended by zero to the right. This is a nonincreasing function. The derivative of log(1 +
+x)/(1 + x/2) is positive on the needed range 0 ≤ x < 0.57, and its second derivative is at
+least −2. Substituting x = (w− 2Y )/Y gives H′′(w) ≥−2/Y 3 for w> 2Y. At 2Y the first
+derivative has a positive jump. Consequently g′′≥−(129/2)/(3Y 3)>−0.0062.
+The following brackets for g suffice. The decimal endpoints are rounded outwards.
+u 4.0625 5 6 7 8
+g(u) lower .227245181 .209422322 .188043988 .164010930 .136995097
+g(u) upper .227738204 .209582765 .188084766 .164019106 .136996271
+u 9 10 11 12 12.625
+g(u) lower .106600445 .072543668 .035847493 .005256965 0
+g(u) upper .106600548 .072543673 .035847494 .005256966 0
+For an arithmetic check, expand YH(2Y + Yx) = log(1 + x)/(1 + x/2). Its degree-eight and
+degree-nine Taylor polynomials bracket its value on [0, 0.57], by the alternating-series bound.
+The coefficient of xn is (−1)n−1/n minus half the preceding coefficient. For d = 43 − 2Y−u,
+integrate (d−v)ne−kv over [0,d] by starting at (1−e−kd)/k and applying An = (dn−nAn−1)/k.
+This gives every bracket in the table.
+Let E1(u) = ∑︁ p≤eu 1/p− logu−B1, so |E1(u)|≤ ρ(u). The value B1 < 0.26157 in
+Section 2.1 gives
+E1(Z)>
+∑︂
+p≤53
+1
+p − logZ− 0.26157> 0.01714> 0.01544.
+11
+
+========== PAGE 12 ==========
+On an interval [l,r] in the table, g(u) is at most its endpoint chord plus 0.0062(r−l)2/8.
+Integrating these bounds against du/u gives a total less than 0.16092312. Integration against
+dE1 costs at most −0.01544g(Z)+∑︁ [l,r] ρ(l)(g(l)−g(r)); the positive sum is below 0.00520405.
+Consequently the sharp, doubly continuous contribution is less than 0.16261851.
+For the final rounded bounds, use the preceding error expressions with T0 = 15.0875,
+retaining T0e−T0/2/25 and the displayed derivative bound in (2.7). The discrepancy of the
+two prime columns is then at most 0.00109390. The two averaged lower ramps cost at most
+0.00536802. Adding the prime-sum error to the sharp continuous bound gives less than
+0.163713, and including the ramps gives less than 0.169081 before the local sieve factor.
+The coefficient 1/4 for the ordered triples is already included. Multiplying by logN
+restores the original weight. In units of XVN(z) the remaining multiplier is the local principal
+factor divided by VN(z), at most 1.028068. Thus the principal contribution in these units is
+less than
+0.169081(1.028068) = 0.173826765508. (2.9)
+It remains to bound the contribution of the nonprincipal characters for these same triples.
+2.3 The character remainder and positivity
+For a nonprincipal character we keep the same windows. We bound the short sum over q in
+mean square and the two longer sums by the explicit formula.
+Let E denote the primes retained after omitting the divisors of N, and let AE f be the
+sum of λd/φ(d) over sieve moduli divisible by f. Each prime variable is coprime to the entire
+sift, so all characters induced from the same primitive character give the same prime sums.
+After summing their coefficients the weight multiplying the primitive character average at f
+is φ(f)|AE f |.
+On the piece with left endpoint l, write A = Y, B = Bl and G = Gl. Let s = 1/2 + iτ.
+For a primitive nonprincipal character χ modf put
+Qχ(s) =
+∑︂
+q in the piece
+χ(q)q−s, Pχ(s) = ∑︂
+p
+G(logp)χ(p)p−s.
+Mellin inversion of W factors the three sums as Qχ(s)Pχ(s)2, with the factor Nsˆ︂W (s).
+Orthogonality for the residue class N modd supplies the factor χ(N), of modulus one. For
+this piece the normalized nonprincipal charge is at most
+√
+N logN
+4XVN(z)
+∑︂
+f>1
+φ(f)|AE f |
+∫︂
+R
+|ˆ︂W (s)| 1 φ(f) ∗∑︂ χ modf |Qχ(s)||Pχ(s)|2 dτ 2π.
+The star indicates primitive characters. The two estimates below are uniform in τ.
+The two long prime sums. For each nonprincipal primitive character χ of conductor f
+we shall use ⃓⃓⃓⃓⃓ ∑︂ p G(logp)χ(p)p−1/2−iτ ⃓⃓⃓⃓⃓≤c +d (︁ logf + log(4 +|τ|) )︁ .
+For l = 4.0625 one may take (c,d) = (1.60, 0.80); for l = 9 take (1.21, 0.55).
+Set ϕ(u) =G(u)/u and ˆ︁ϕ(v) = ∫︁ ϕ(u)eivudu.
+An upper bound for its integral is
+H = log(B/A) + 0.1 2(A− 0.1) + 1 2B.
+12
+
+========== PAGE 13 ==========
+Put
+(ci) =
+(︃ 1
+A, 1 B, 1 A − 1 B )︃ , (di) = (︃ 2 0.1(A− 0.1), 2(B + 1) B2 , 2 A2 )︃ .
+Then|ˆ︁ϕ(v)|≤ Φ(|v|), where Φ(0) =H and
+Φ(x) = min
+(︄
+H, 1 x 3∑︂ i=1 min(ci,di/x) )︄ .
+Indeed the absolute integrals of ϕ′ on the rising ramp, falling ramp and plateau are ci,
+respectively. On each piece the derivative is monotone and of constant sign, so one integration
+by parts bounds its transform by twice its maximum magnitude divided by |v|. This gives
+di/|v|.
+The function Φ decreases. Thus for every real w,
+Φ(|w|)≤ 1 2 ∫︂ R Φ((|v|− 2)+) 5/4 (5/4)2 + (w−v)2 dv.
+Indeed the integral of the kernel on |v−w|≤ 2 is 2 arctan(8/5) > 2, and there (|v|−2)+ ≤|w|.
+To sum this bound over the zeros, apply (2.2) at height v. From (2.3) and its kernel bound
+we have ℜψ(w) ≤ log|w| + 1/(12(ℜw)2). At w = (σ + κ + iv)/2 we have |w|≤ (|v| + 4)/2
+andℜw≥σ/2.
+If Dσ ≥−ζ′(σ)/ζ(σ), these estimates give, for a primitive nonprincipal character,
+∑︂
+γ
+α
+α2 + (v−γ)2 ≤ 1 2 {log(f(|v| + 4)) +Gα}, Gα = max
+(︃
+0, 2Dσ + 1 3σ2 − log(6.28) )︃ .
+(2.10)
+For σ = 7/4, so that α = 5/4, this yields
+∑︂
+γ
+5/4
+(5/4)2 + (t−γ)2 ≤ 1 2 (︁ logf + log(4 +|t|) + 0.2 )︁ .
+Indeed, the digamma term contributes at most 1/(3(7/4)2) − log(2π) in the parentheses.
+Bound−ζ′(7/4)/ζ(7/4) from above by
+2−7/4 log 2 + 2−3/4((4/3) log 2 + 16/9)
+1 + 2−7/4 + (4/3)3−3/4 < 0.964.
+This retains the terms through 2 and bounds the tails by integrals. Twice the displayed
+quotient plus the digamma contribution is less than 0.2 (the upper bound 0.964 also suffices).
+The character is primitive and nonprincipal, so there is no pole term.
+The window G is continuous and piecewise linear with compact support in (0,∞). For
+ℜs = 1/2 its explicit formula is
+∑︂
+n
+Λ(n)χ(n)n−sϕ(logn) =− ∑︂
+ρ
+∫︂
+ϕ(u)e(ρ−s)udu− ∑︂
+ρtriv
+∫︂
+ϕ(u)e(ρtriv−s)udu. (2.11)
+This is the contour shift of −L′/L(s + w,χ) ∫︁ ϕ(u)ewudu from ℜ(s + w) > 1. Its transform
+decays quadratically in the imaginary direction on bounded vertical strips, since ϕ′ has
+bounded variation. The horizontal edges can be taken at heights avoiding the zeros, using
+the completed Hadamard logarithmic derivative. On a left line ℜ(s + w) = −2j− 1/2 the
+functional equation bounds the logarithmic derivative by a logarithm of the height and j.
+The transform decays exponentially there as j→∞. Since ℜρ = 1/2, the nontrivial zero
+terms are−ˆ︁ϕ(γ−ℑs), counted with multiplicity.
+13
+
+========== PAGE 14 ==========
+The zero sum converges absolutely, since its terms decay quadratically and the number
+of zeros of a fixed primitive character at heights between T and T + 1 is O(log(f(|T| + 4))).
+The latter bound also follows from the Poisson kernel in (2.10).
+We apply (2.11) with s = 1/2 + iτ. To sum the kernel inequality for Φ over the zeros,
+use 4 + |τ + v|≤ (4 + |τ|)(1 + |v|/4). Set T = 2/(AH). For each i with di > ciT, put
+si = log(di/(ciT )) and take Ii = ci(1 + si), Ji = ci(1 + si + s2 i/2). For the other i take
+Ii =Ji =di/T. Direct integration at T and di/ci gives
+∫︂ ∞
+0
+Φ(v) dv≤I =HT +
+∑︂
+i
+Ii,
+∫︂ ∞
+0
+Φ(v) log(1 + (v + 2)/4) dv≤J =I log(1 + (T + 2)/4) +
+∑︂
+i
+Ji.
+For v≥T, the extra logarithm above its value at T is at most log(v/T ). It follows that the
+contribution of the nontrivial zeros is at most
+2H +I
+2
+(︁
+logf + log(4 +|τ|) + 0.2
+)︁
++ 2H log(3/2) +J 2 .
+All interchanges in this estimate have nonnegative integrands.
+Put u = A− 0.1. The trivial zeros have total charge at most He−u/2/(1 −e−2u). To pass
+from the von Mangoldt sum to the prime sum in the explicit formula, the squares cost at
+most half the prime reciprocal mass between logarithmic endpoints u/2 and (B + 1)/2, by
+(2.8). Higher powers together cost less than 0.22. Indeed the terms of exponent k = 3, 4, 5
+cost at most
+e−u/2 +e(1/k−1/2)u/(k/2− 1)
+k
+each, by the decreasing integral bound for n−k/2. For k≥ 6 their sum is at most (1/8 +
+1/8)/(6(1 − 2−1/2)). These estimates and the displayed bounds for the zeros imply the values
+of c,d above. The following rounded bounds allow the substitution to be checked on the two
+pieces:
+l (2H +I)/2 c before rounding
+√︁
+Hq
+√︁
+Bq
+4.0625 < 0.795 < 1.58 < 0.94 < 60
+9 < 0.540 < 1.20 < 0.60 < 229
+The short prime sum. Here Hq = log(h/l) + ρ(l) + ρ(h) bounds the prime reciprocal
+mass on the logarithmic interval [l,h] by (2.8) and Bq = Hq(eh −el)/2. Odd primes in a
+single class modulo an odd integer m are spaced by 2m. Each prime therefore has at most
+(eh −el)/(2m) other primes of its class in the interval. The inequality 2/√pp′≤ 1/p + 1/p′
+bounds the sum over ordered distinct pairs in the same class by Bq/m.
+To use this spacing bound after grouping by primitive characters, we need orthogonality
+for that family.
+Let v,u be coprime squarefree odd integers. Use all characters on v and primitive
+characters on u, with weight 1/φ(vu) for each character. For two primes coprime to vu with
+difference n, their normalized inner product over this family is
+1v|n
+∏︂
+p|u
+(︃
+1p|n − 1 p− 1 )︃ . (2.12)
+For each prime factor of u, ordinary orthogonality on the local group gives 1p|n. The principal
+character on that group has weight 1/(p− 1) and is removed by the primitivity requirement.
+14
+
+========== PAGE 15 ==========
+The diagonal density and the factor for the spacing term are
+D(u) =
+∏︂
+p|u
+p− 2
+p− 1, C(u) = 1 φ(u) ∏︂ p|u (︃ 2− 3 p )︃ . (2.13)
+Indeed, the absolute value of the product in (2.12), multiplied by φ(u), is ∏︁ p|(u,n)(p− 2).
+Expanding each factor as 1 + (p− 3) gives a sum over divisors d| (u,n) with nonnegative
+coefficients ∏︁ p|d(p− 3). For any prime window with reciprocal mass bounded by H and
+off-diagonal spacing cost bounded by B/m at odd modulus m, use that cost at m = vd in
+each divisor term. The squared norm is at most
+HD(u) + B vφ(u) ∑︂ d|u
+∏︁
+p|d(p− 3)
+d =HD(u) + BC(u) v . (2.14)
+Primes meeting vu vanish in the character sums. Discarding the overall principal character
+can only decrease the norm. The same bounds hold for prime weights bounded in absolute
+value by p−1/2, including the ramps.
+Put
+tp := 2p− 3 p(p− 2), tf := ∏︂ p|f tp.
+Thus D(f)tf =C(f) by (2.13).
+Taking u =f and v = 1 in (2.14) gives
+1
+φ(f)
+∗∑︂
+χ modf
+|Qχ(s)|2 ≤D(f)(Hq +Bqtf).
+There are φ(f)D(f) primitive characters. Cauchy–Schwarz gives
+1
+φ(f)
+∗∑︂
+χ modf
+|Qχ(s)|≤D(f)
+(︁√︂
+Hq +
+√︂
+Bqt1/2 f )︁ .
+Integration in the Mellin variable. It remains to integrate the three prime-sum bounds
+against|ˆ︂W (s)|.
+The Mellin kernel of tjw(t) is Kj(s) = 1/((s + j + 1)(s + j + 2)). On ℜs = 1/2 write s =
+1/2+iτ. For Rj = Kj/K0 the difference ℜRj−|Rj|2, with denominator |(s+j +1)(s+j +2)|2,
+has numerator (15/4)j(j + 4) +j(4−j)τ 2. ThusℜRj ≥|Rj|2 for 1≤j≤ 4.
+By Cauchy–Schwarz and ∑︁4 j=1(43j)−1 < 2,
+⃓⃓⃓⃓⃓⃓ 4∑︂ j=1 Rj 43j ⃓⃓⃓⃓⃓⃓ 2 ≤ ⎛ ⎝ 4∑︂ j=1 1 43j ⎞ ⎠ 4∑︂ j=1 |Rj|2 43j ≤ 2ℜ 4∑︂ j=1 Rj 43j.
+Since ˆ︂W (s)/K0(s) = 1 −∑︁4 j=1 Rj/(43j), expanding the squared modulus gives |ˆ︂W (s)|≤
+|K0(s)|.
+The moments of |K0| follow from a single polynomial upper bound. Set v = 4/(4 + τ) for
+τ≥ 0. In order of increasing v, the measure |K0(1/2 + iτ)| dτ becomes 16 dv/
+√︁
+Q(v), where
+Q(v) =
+(︁
+64(1−v)2 + 9v2)︁(︁ 64(1−v)2 + 25v2)︁ .
+Let Tk(cosθ) = cos(kθ) and put
+P (v) = 10−4
+7∑︂
+k=0
+ckTk(2v− 1), (c0,...,c7) = (7709, 5359,−784,−1363,−431, 67, 107, 35).
+15
+
+========== PAGE 16 ==========
+To verify the majorization, expand QP 2/256 − 1 in the same basis. The constant coefficient
+and the sum of the absolute values of the other coefficients, respectively, are
+24660375623
+6553600000000, 1881613801 655360000000.
+These fractions follow by 2TjTk = Tj+k + T|j−k|. The first exceeds the second. Since |Tk|≤ 1
+and P (0) = 2503/10000> 0, we obtain P (v)> 16/
+√︁
+Q(v) throughout [0, 1].
+For j = 0, 1, 2, integration of P (v)(− logv)j over [0, 1] gives, in order,
+839581
+1050000, 27199673 55125000, 8141266457 11576250000.
+Indeed the integral of vk(− logv)j is j!/(k + 1)j+1. Expanding (log 4 − logv)j and using
+log 4< 1.3862944 gives
+∫︂ ∞
+0
+|K0(1/2 +iτ)| logj(4 +τ) dτ <
+⎧
+⎪⎪⎨
+⎪⎪⎩
+0.79961, j = 0,
+1.60191, j = 1,
+3.60801, j = 2.
+By symmetry, division by π bounds the corresponding integrals over R with measure
+dτ/(2π) by 0.255, 0.511 and 1.15, respectively.
+Integration of [c + d(logf + log(4 + |τ|))]2 is therefore bounded by the polynomial with
+coefficients, in increasing order of the power of logf,
+0.255c2 + 1.022cd + 1.15d2, 2d(0.255c + 0.511d), 0.255d2.
+We sum these three coefficients over the conductors with the weights φ(f)|AE f |D(f) and
+φ(f)|AE f |D(f)t1/2 f from the short prime sum.
+Set v := ∏︁ 3≤p≤53 D(p) > 0.1803254. For 0 ≤σ≤ 1, k = 0, 1, 2, the normalized conductor
+sum is bounded by
+v
+VN(z)
+∑︂
+f>1
+φ(f)|AE f |D(f)tσ f (logf)k ≤ ∑︂
+f>1
+φ(f)|AH∪T f |D(f)tσ f (logf)k.
+To see this, deleting p replaces Af by Af −Apf for p ∤ f. Each pair on the right pays for
+its new absolute value multiplied by D(p), since (p− 1)tσ p ≥ 1 and log(pf) ≥ logf. Here
+1/(p− 1) ≤tp ≤ 1. Iteration gives the displayed inequality, also with the trivial conductor
+excluded. After Mellin inversion, for a family of coefficient 1/4 the common factor multiplying
+the full-set sums is at most 6(42.83)e−42.83/2/(4v). This follows from the external factor√
+N logN, the normalization (N/6)VN(z), and the decrease of (logN)/
+√
+N on this interval.
+For the two exponents needed below the full-set sums satisfy the following bounds.
+σ k = 0 k = 1 k = 2
+0 166.575 1433.487 12916.281
+1/2 11.3860 80.7824 637.8431
+They can be computed from the twelve tail primes by first and second elementary symmetric
+sums. In detail, put up :=D(p)tσ p. For a real parameter w, form
+∏︂
+p∈H
+[︁
+D(p)(1 +tσ ppw) ]︁
+⎡
+⎢⎢⎣B2 + ∑︂
+p∈T
+⎛
+⎝1− ∑︂
+q∈T
+g(q) +g(p)
+⎞
+⎠uppw + ∑︂
+p<q
+p,q∈T
+upuq(pq)w
+⎤
+⎥⎥⎦.
+16
+
+========== PAGE 17 ==========
+Its value and first two derivatives at zero give the three sums including f = 1. For k = 0
+subtract B2
+∏︁
+p∈HD(p). Indeed the signed conductor coefficients of the tail have sign µ(f),
+since ∑︁ p∈T g(p) < 1. For a singleton their absolute value after multiplication by φ(p) is
+1 −∑︁ q∈T g(q) + g(p), and for a pair the corresponding value is one. For each complete head
+prime the two choices give the displayed factor. Each pair sum may also be written as half
+the difference of the square of the first sum and the sum of the squares. All square roots in
+this table can be bounded by squaring consecutive multiples of 10−16. The logarithm series
+in Section 2.1 then encloses each derivative by rational arithmetic.
+Multiply the scalar product of the first row with the three polynomial coefficients by
+√︁
+Hq
+and that of the second by
+√︁
+Bq. Their sum is multiplied by at most 6(42.83)e−42.83/2/(4 ·
+0.18032), including the weight 1/4 of each ordered triple. The two pieces cost less than
+0.00332 and 0.00504, respectively. Thus the entire nonprincipal contribution is less than
+0.00836 in units XVN(z).
+Proof of Proposition 2.1. Section 2.1 leaves more than 0.19019 in units of XVN(z). In the
+same units the principal contribution is bounded by (2.9) and the nonprincipal contribution
+by 0.00836.
+For the endpoint p≤z, division of z2(logN)/N by XVN(z) gives at most
+6(43) exp(2Z− 2(42.83))
+0.18032 < 3.1· 10−31.
+The open lower cutoffs, the two disjoint first-prime intervals, and the nonnegative upper
+weight allow every extra product, including r = s, in the estimates above. After subtraction,
+the weighted sum over the desired prime representations is greater than
+(0.19019− 0.173826765508− 0.00836− 3.1· 10−31)XVN(z)> 0.008XVN(z).
+Each prime contributes at most (logN)/4, so there are more than 0.032 XVN(z)/ logN such
+primes. In particular, at least one exists, as asserted in Lemma 1.
+3 The upper range log N≥ 4600
+Section 2 used fixed prime cutoffs on a short interval meeting the verified Goldbach range.
+For the half-line in Lemma 2, the cutoffs grow as fixed powers of N. With this choice we can
+count the representations directly and obtain a lower bound valid on the entire half-line. Let
+C(N) count the primes p < N for which N−p≥ 2 is squarefree with at most two prime
+factors. Define
+UN = 2e−γ ∏︂
+p>2
+(︃
+1− 1 (p− 1)2
+)︃∏︂
+p|N
+p>2
+p− 1
+p− 2.
+The infinite product is positive since ∑︁ p>2(p− 1)−2 <∞.
+Proposition 3.1. For every even N with logN≥ 4600,
+C(N)> 0.0059 UNN (logN)2 .
+For the proof of Proposition 3.1, write L := logN. As at the lower endpoint, we first sift
+the complements N−p and then subtract the surviving triples. Here it is useful to measure
+all three sieve terms in units of UNN/L2. In those units the lower main term is constant,
+while the upper estimates decrease with L. This is what allows a calculation at L = 4600 to
+settle the whole range.
+17
+
+========== PAGE 18 ==========
+3.1 The sieve weights and their support
+We choose the upper cutoff so that y3 = N. This forces every surviving triple to have a prime
+factor below y and identifies the sequence for the second sieve. Take a = 0.089, b = 1/3,
+z = Na, and y = Nb, with strict sieve cutoffs. Let A consist of N−p for primes p<N with
+p ∤N. Let B be the multiset of N−qrs for primes satisfying z≤q <y≤r≤s, qrs<N,
+and (qrs,N) = 1. Here S(Ad,x) counts the elements of A divisible by d that survive sifting
+by primes less than x and coprime to N. Use the same convention for S(B,x). The weight
+1− 1 2 #{q|m :z≤q <y, q prime} on a surviving m =N−p gives
+C(N) ≥ S(A,z)− 1 2 ∑︂
+z≤q<y
+S(Aq,z)− 1 2 S(B,y)− 2N/z−y− 1. (3.1)
+Indeed, each nonsquarefree survivor is divisible by the square of a prime at least z, and has
+weight at most 1. Their total charge is bounded by the sum N∑︁ k≥zk−2 ≤ 2N/z over integers
+k≥z. A squarefree survivor with at least three factors has a factor below y, since y3 = N.
+Exactly one such factor forces a triple in B if p≥y, and two or more give nonpositive weight.
+The final terms cover primes p<y and the unit m = 1.
+Write g(p) = 1/(p− 1) for odd primes, VN(x) = ∏︁ p<x,p∤N(1 −g(p)) and Θ = UNN/L2.
+Put
+t = 0.4786, t3 = 0.474, D1 =D2 =Nt, D3 =Nt3 ,
+H1 =H2 =
+√
+N/L7/2, H3 = √ N/L6.
+In the three branches of (3.1) the pair (x,D) of sieve cutoff and level is (z,D1), (z,D2/q)
+or (y,D3). Expand the primes through 19 by inclusion–exclusion. For 23 ≤p<x we must
+choose weights whose moduli stay within the range of the progression estimates. A bound for
+the product of the local sieve factors will let us control the size of those moduli.
+A bound for products over intervals of primes. Let ψ1(u) = ∑︁ n<u(u−n)Λ(n).
+Subtract u2/2 −u log(2π) and the constant term in its explicit formula, and call the result
+E(u). Integrating the von Mangoldt explicit formula gives, for u≥ 2,
+⃓⃓⃓⃓⃓E(u) + ∑︂ ρ uρ+1 ρ(ρ + 1) ⃓⃓⃓⃓⃓≤ 1 2 ∫︂ ∞ u − log(1−v−2) dv≤ 1 2u(1−u−2).
+Here the constant is the limiting value of the elementary remainder in [9, Lemma 3]. At
+integer endpoints the formula follows by continuity of ψ1 and local uniform convergence
+of the zero sum. By the Dirichlet zero-location theorem [15], ℜρ = 1/2. The Hadamard
+identity gives ∑︁ ρ|ρ|−2 = 2 + γ− log(4π) < 0.0463. Since |ρ + 1| >|ρ|, it follows that
+|E(u)|< 0.047u3/2 for u≥ 18.
+For u≥ 23, the convexity of ψ1 bounds both one-sided derivatives by its backward and
+forward difference quotients of step h = 0.44u3/4. Here u−h > 18 and h/u < 0.21. After
+subtracting the quadratic and linear terms, this gives
+−0.44u3/4 <E′ ±(u)< 0.48u3/4.
+Indeed the constants from the two quotients are bounded by 0.22 + 2(0.047)/0.44 and
+0.22 + (0.047/0.44)(1 + 1.213/2), respectively.
+For 23 ≤u<v, the excess of ∑︁ u≤n<v Λ(n)/(n logn) over log(logv/ logu) is the integral
+of K(w) = 1/(w logw) against dE′(w). Two integrations by parts give [KE′ −−K′E]v u +∫︁v
+u K′′E. The left derivatives give the stated half-open interval. Writing −K′(w) = (1 +
+18
+
+========== PAGE 19 ==========
+1/ logw)/(w2 logw) and K′′(w) = (2+3/ logw+2/ log2 w)/(w3 logw), we use ∫︁∞ u w−3/2 dw =
+2/√u. The coefficient needed for the terms with 1/(√u logu) is at most
+0.047
+(︃
+1 + 1 log 23 + 2 (︃ 2 + 3 log 23 + 2 log2 23 )︃)︃ < 0.36.
+Dropping prime powers of exponent at least two only decreases the sum. Also log(1 + 1/(p−
+2)) − 1/p≤ 1/(p− 2) − 1/p. Summing the latter differences over the odd integers at least u
+telescopes to at most 1/(u− 2). Thus the actual prime product satisfies
+log
+∏︂
+u≤p<v
+(1−g(p))−1 − log logv logu ≤ 0.44u−1/4 + 0.36u−1/2 logu + 0.48v−1/4 + 0.36v−1/2 logv + 1 u− 2.
+(3.2)
+Prime labels and support. Fix x = z or y. Assign to each prime 23 ≤p<x the interval
+[︃
+Jx(p), Jx(p) 1−g(p) ]︃ , Jx(p) = (logx) ∏︂ p≤q<x (1−g(q)),
+using all the primes in the product. Consecutive intervals share an endpoint, and the last
+ends at logx. Give the label τp in this interval the probability density Jx(p)/(g(p)τ 2 p ). Its
+integral is one. Take the labels independently and average the Rosser weights defined by the
+following test. In a decreasing prefix p1 >···>pj, require
+τp1 +··· +τpj + 2τpj < logD
+at odd positions for the upper weight and at even positions for the lower weight. A failure
+removes that branch of the expansion. The average defines a deterministic weight.
+We next bound every modulus occurring in these weights. The term in (3.2) involving
+v =x is less than 0.0001, since logx≥ 409.4. Using e−w ≥ 1−w, we obtain
+τp ≥Jx(p)≥ 0.9879 logp− max(R(p), 0),
+R(u) = 0.44u−1/4 + 0.36u−1/2 + logu u− 2 − 0.012 logu.
+The function R decreases for u ≥ 23, with R(23) < 0.388, 0 < R(1300) < 0.003 and
+R(1400) < 0. All primes above 19 lie in two residue classes modulo 6. In each class bound
+the first term by R(23) and the rest by one sixth of the integral of the positive part of R. On
+[23, 1300] use 1/(u− 2)≤ 23/(21u). This gives
+∑︂
+p≥23
+max(R(p), 0)< 2(0.388) + 1 3 (︁ P (1300)−P (23) + 100(0.003) )︁ < 25,
+where the antiderivative for the enlarged integrand is
+P (u) = 44 75 u3/4 + 0.72√u + 23 42 (logu)2 − 0.012u(logu− 1), P (1300)< 85, P (23)> 14.
+For every retained modulus with primes above 19 the sum of its labels is at most logD.
+If the last position is untested, the preceding test pays for its label by the ordering. For
+an untested singleton use τp ≤ logx≤ logD. The exact small primes contribute at most
+log(3 · 5 · 7 · 11 · 13 · 17 · 19) < 15.4. Thus the logarithm of the real modulus is at most
+(logD + 25)/0.9879 + 15.4. In the second branch, multiplying by q gives at most the same
+bound with D2 in place of D, since 1− 1/0.9879< 0. At L = 4600,
+tL + 25
+0.9879 + 15.4< logH1 − 1.2, t3L + 25 0.9879 + 15.4< logH3 − 1.5.
+19
+
+========== PAGE 20 ==========
+The two slacks increase thereafter, since their derivatives are 1/2 −t/0.9879 − 7/(2L) > 0
+and 1/2 −t3/0.9879 − 6/L> 0. Thus the moduli lie below H1 = H2 in the ordinary terms
+and below H3 in the switched term throughout the half-line.
+With the support of each weight now bounded, we estimate how much of the main term it
+retains. We claim that the normalized upper mass on 23 ≤p<x is at most F (s) and the lower
+mass at least f(s), where f,F are the classical linear-sieve functions and s = logD/ logx.
+The upper bound holds for s≥ 1, the lower for s≥ 2. To see this, expand the product over
+the sieve primes in decreasing order. At the first rejected prefix p1 >···>pn, summing all
+continuations multiplies its signed mass by the product over the sieve primes below pn. The
+upper gap therefore sums positive terms of odd length, and the lower gap positive terms of
+even length. After division by the full sieve product, the term at a rejected prefix is at most
+n∏︂
+i=1
+g(pi)
+∏︂
+pn≤q<x
+(1−g(q))−1 =
+n∏︂
+i=1
+g(pi) logx Jx(pn).
+Completing the second product by primes dividing N only increases this bound. On averaging,
+each of the first n− 1 coordinates contributes at most dτ/τ, since Jx(p)/τ≤ 1. The last
+coordinate contributes (logx) dτ/τ 2. Distinct ordered prime tuples give disjoint integration
+regions up to their boundaries. Divide the labels by logx and enlarge their union to the
+region 1 >v1 >···>vn > 0 with the same first rejection. The resulting integral, denoted by
+Tn(s), has measure ∏︁ i<n( dvi/vi) dvn/v2 n.
+For n = 1 this gives T1(s) = max(3/s− 1, 0). For n≥ 2, fix v1 and divide the other
+coordinates by it. The remaining threshold is s/v1 − 1. An odd n≥ 3 requires the first test
+to pass, so v1 < min(1,s/3). An even n has no first test. Substitution of w =s/v1 gives
+sTn(s) =
+⎧
+⎪⎪⎨
+⎪⎪⎩
+∫︂ ∞
+s
+Tn−1(w− 1) dw, n even, s≥ 2, ∫︂ ∞
+max(s,3)
+Tn−1(w− 1) dw, n≥ 3 odd, s≥ 1.
+To bound the two parity sums use F≥ 1 ≥f and the classical delay equations [10, Chapter
+9]. Integrating (s(F− 1))′ = −(1 −f(s− 1)) for s≥ 3, and (s(1 −f))′ = −(F (s− 1) − 1) for
+s≥ 2, gives
+F (s)− 1≥T1(s) + 1 s ∫︂ ∞ max(s,3) (1−f(w− 1)) dw,
+1−f(s)≥ 1 s ∫︂ ∞ s (F (w− 1)− 1) dw.
+In each case the boundary term at a finite upper limit is nonnegative. On 1 ≤s≤ 3 we also
+used sF (s) = 3F (3). Iteration bounds every finite odd partial sum by F (s) − 1 and every
+finite even partial sum by 1−f(s), proving the claim.
+Multiplying by the exact product for the sieve primes through 19 bounds the upper mass
+by VN(x)F (s) from above and the lower mass by VN(x)f(s) from below. The same expansion
+with divisibility indicators in place of g(p) gives the pointwise sieve inequalities, since each
+discarded branch has the sign of its first rejected prefix. Every modulus has a unique prime
+factorization, so its coefficient before averaging is 0 or µ(d). Its absolute value after averaging
+is at most one. In the lower branch t/a> 2, and in the upper branches (t−b)/a> 1 and
+t3/b> 1. Thus f and F bound the masses of the three sieve weights in (3.1). To apply these
+bounds to A and B, we also need to control the errors in arithmetic progressions over the
+moduli in their respective supports.
+20
+
+========== PAGE 21 ==========
+3.2 The ordinary and switched sieve estimates
+For the two terms involving A in (3.1), the prime-counting estimates must supply the size of
+the sequence, its local density and its error in each progression. We use the following bounds
+for L≥ 4600, with v∗ = 10−10.
+UN > 0.74, (1−v∗) UN logx ≤VN(x)≤ (1 +v∗) UN logx (x =z,y), (3.3)
+N/L≤|A|≤ (1 + 2/L)N/L, π(x)≤ (1 + 4/L)x/ logx (x≥y), (3.4)
+⃓⃓⃓⃓|Ad|− |A| φ(d) ⃓⃓⃓⃓≤ 0.195 √ NL (︁ (d,N) = 1, d≤ √ N )︁ . (3.5)
+For (3.3), write Cx = ∏︁ 2<p<x(1 − (p− 1)−2) and C∞ = limx→∞Cx. The exact factorization
+is
+VN(x) logx
+UN
+=
+⎛
+⎝eγ logx ∏︂
+p<x
+(1− 1/p)
+⎞
+⎠ Cx
+C∞
+∏︂
+p|N
+p≥x
+(︃
+1− 1 p− 1 )︃ .
+The relative deviations of these factors from their limiting expressions are bounded by
+3 logx/(8π√x), exp(1/(x−2))−1, andω(N)/(x−1), respectively. Each bound is small enough
+at logx≥aL and decreases there. [16, Corollary 1.3] For UN > 0.74, the sixteen factors for
+3 ≤p≤ 59 have product greater than 0.66234. Each larger prime lies in a class 60 + r + 30j,
+wherej≥ 0 andr∈{1, 7, 11, 13, 17, 19, 23, 29}. Forn> 15, n−2 < ((n−15)−1−(n+15)−1)/30.
+Summing over each class gives ∑︁ p>59(p− 1)−2 < ∑︁ r(45 + r− 1)−1/30 < 0.00462. Thus
+UN ≥ 2e−γC∞> 2(0.66234)(1− 0.00462)/1.78108> 0.74.
+For (3.4) use the RH error √x logx/(8π) for π(x)− li(x). For t′ = logx≥ 20 one has
+x
+t′ (1 + 1/t′)< li(x)< x t′ (1 + 1/t′ + 3/(t′)2).
+Both inequalities follow by differentiation after checking at t′ = 20 with the exponential-
+integral series. Omitting the primes dividing N costs at most L/ log 2. For the upper estimate
+at x≥ y, the relative error (t′)2e−t′/2/(8π) is at most L2e−L/6/(72π), which is less than
+1/L− 27/L2 in the indicated range. [19, Corollary 1]
+For (3.5) apply the pointwise GRH estimate with li(N)/φ(d) as center. For odd d> 1 use
+φ(d) ≥ 2 to change the center to π(N)/φ(d), then allow 2L/ log 2 for the deleted primes. For
+d = 1 the discrepancy is zero. Writing q+(t′) for the coefficient in [8, Lemma 3] with its single
+negative term omitted and with t′ = logx, one has q+(4600)+1/(16π)+2e−2300/ log 2 < 0.195.
+We also use q+(409.4)< 0.64. The positive summands of q+ are nonincreasing past 409.4.
+Thus the lower main term for S(A,z)/Θ is
+M0 = 1−v∗ a f(t/a). (3.6)
+For each q in the ordinary subtraction we expand directly using |Aqd| = |A|/(φ(q)φ(d))+r(qd).
+The support condition for qd and (3.5) apply, and each qd has a unique prime factor at least
+z. The combined progression charge for the first two branches, counting all integer moduli
+up to H1,H2, is at most
+EAP(L) = 0.2925 0.74 √ L (3.7)
+in units of Θ.
+On x≥z, the error in ∑︁ p<x 1/p− log logx from the prime harmonic constant is less than
+L−2 [16, Corollary 1.3]. Using partial summation with the monotone weight F ((t−logq/L)/a)
+21
+
+========== PAGE 22 ==========
+gives the following upper main term for the factor subtraction, with its half weight already
+included.
+M1(L) = (1 + 2/L)(1 +v∗) 2a(1− 10−15)
+·
+[︄∫︂ b
+a
+F ((t−u)/a) du u + 2F ((t−b)/a) L2
+]︄
+.
+(3.8)
+The factor 1 − 10−15 bounds 1 − 1/z from below. The endpoint and variation errors for a
+nonnegative monotone weight are at most 2L−2 times its maximum. After the first subtraction
+in (3.1), the ordinary sieve thus leaves at least M0 −M1(L) −EAP(L) in units of Θ. Against
+this we must set the half-weighted count 1 2 S(B,y)/Θ and the elementary losses in (3.1).
+For the switched term S(B,y), the condition qrs < N couples the first prime q to the
+other two. To bound their contribution we partition [z,y) into successive blocks [Z,Y ) with
+Y = min((1 + δ)Z,y), where δ = 10−4. Within a block replace rs<N/q by rs≤X = N/Z.
+Let n = rs with y≤ r≤ s, and let αn be its indicator. This is an indicator because the
+factors are ordered. Bounding the switch by the enlarged blocks permits arbitrary N−qn,
+since the finite sieve inequality depends only on the divisibility of this integer. The total
+number of pairs in the enlarged blocks is at most
+(1 +δ)(1 + 4/L)N
+L
+[︃
+c(a,b) + 2 L2 + (︃ log(b/a) + 2 L2 )︃(︃6ℓ L + 8 L2 )︃]︃ , ℓ = log(1 +δ),
+where
+c(a,b) =
+∫︂ b
+a
+log(2− 3u)
+u(1−u) du.
+To see this, fix q and allow y≤r≤
+√︁
+(1 +δ)N/q, s≤ (1 + δ)N/(qr). By (3.4) the normalized
+inner prime sum over r uses 1/ log(N/(qr)) as the weight in reciprocal-prime summation. Its
+maximum is at most 4/L, so the error is at most 8/L3. Extending the integral in r from √︁ N/q
+to
+√︁
+(1 +δ)N/q costs at most 6ℓ/L2. The unextended integral equals log(2 − 3u)/(L(1 −u))
+for u = (logq)/L. It decreases and is between 0 and 1/L; the outer reciprocal-prime sum
+costs at most 2/L3 in error. The extra inner terms are multiplied by at most log(b/a) + 2/L2.
+The upper sieve on the enlarged blocks has main mass at most VN(y)F (t3/b) times the
+pair count, once its progression remainders are taken with center 1/φ(d) times that count.
+Since t3/b< 2, the upper bound for the converted main term in units of Θ, including the
+half weight, is
+M2(L) = (1 +v∗)eγ t3 (1 +δ)(1 + 4/L)
+·
+[︃
+c(a,b) + 2 L2 + (︃ log(b/a) + 2 L2 )︃(︃6ℓ L + 8 L2 )︃]︃ . (3.9)
+We now bound the progression remainders in a single block. Write W = XY and
+H = H3, so that N≤ W ≤ (1 + δ)N and X≥ N 2/3. For squarefree d < H, (d,N) = 1,
+character orthogonality for qn≡N modd gives the principal term with (qn,d) = 1 imposed
+and nonprincipal terms. For the latter write d = rs0 with r the primitive conductor and
+(r,s0) = 1. At fixed s0 the imprimitive extension just removes the integers in the two columns
+sharing a factor with s0.
+For 1 <r≤R0 = Y 1/6, both endpoints of the prime interval admit the pointwise GRH
+estimate since r2 ≤Z. Its main term vanishes in a nonprincipal character sum. The absolute
+prime sum, including the omitted primes at s0, is at most φ(r)(2+1.28
+√
+Y logY )+ω(s0). Use
+22
+
+========== PAGE 23 ==========
+X for the other column, at most φ(r) characters per conductor, and ∑︁ s0≤H µ2(s0)/φ(s0)≤
+1.1 logH. The low-conductor contribution is consequently at most
+1.1X logH
+[︃
+(2 + 1.28
+√
+Y logY )R2 0 + logH log 2 R0
+]︃
+≤ 6WL2e−aL/6.
+The coefficient 1.28 allows an error at each endpoint. [8, Lemmas 3 and 5]
+For r∈ [R, 2R), R = 2jR0, keep the constraint r < H/s0. Cauchy–Schwarz and the
+multiplicative large sieve bound the primitive-character contribution, including the factor
+1/φ(r), by
+√︁
+(X + 12R2)(Y + 12R2)W
+R ≤ 12R
+√
+W +
+√
+12(
+√
+X +
+√
+Y )
+√
+W +W/R.
+The squared norms are at most X and Y because both columns have coefficients of mag-
+nitude at most 1. Within the sum for one s0, use ∑︁R < 2H/s0, ∑︁ 1/R≤ 2/R0, and
+at most 2 logH nonempty dyadic blocks. The leading term sums to at most 72H
+√
+W,
+since ∑︁ s0 µ2(s0)/(s0φ(s0)) < e < 3. The other two terms sum to at most 16WL2e−aL/2 +
+2.2WLe−aL/6, using the same reciprocal-totient bound. Adding the low conductors gives
+72H
+√
+W + 25WL2e−aL/6. [17]
+Removing (qn,d) = 1 from the center costs at most 2Wω(d)/(zφ(d)) per modulus. Every
+prime of qn is at least z. Summing with ω(d) ≤ logH/ log 2 costs at most WL2/z. There are
+fewer than L/ℓ blocks. Thus, with the half weight in (3.1), the normalized total remainder
+for the switched term is at most
+Esw(L) = 36
+√
+1 +δ
+0.74ℓL3 + 13(1 +δ)L5 0.74ℓ e−aL/6. (3.10)
+Together with (3.9), this bounds the half-weighted switched term by M2(L) + Esw(L) in units
+of Θ. Substituting both sieve estimates into (3.1) gives
+C(N)
+Θ ≥M0 −M1(L)−M2(L)−EAP(L)−Esw(L)− 2N/z +y + 1 Θ . (3.11)
+3.3 Positivity for log N≥ 4600
+We first evaluate the right-hand side of (3.11) at L = 4600, then show that the same lower
+bound holds for every larger L. The endpoint calculation requires two linear-sieve integrals
+from the ordinary terms and the integral c(a,b) from the switched term. Put s = t/a and
+H =s− 4. The two sieve integrals needed in (3.6) and (3.8) are
+sf(s)
+2eγ = log(s− 1) +I0,
+s
+2eγ
+∫︂ b
+a
+F ((t−u)/a) du u = log (s− 1)b t−b +I1,
+Ij =
+∫︂ H
+0
+log(1 +x)
+2 +x
+(︃
+log 3 +H 3 +x +j log(1 +H−x) )︃ dx (j = 0, 1).
+On [1, 3] we have rF (r)/(2eγ) = 1. On [3, 5] the delay equations add ∫︁r−3 0 log(1+x) dx/(2+x)
+to this expression. Integrating (rf(r))′ = F (r− 1) and reversing the order yields the first
+identity. For the second, substitute r = (t−u)/a and use s/(r(s−r)) = 1/r + 1/(s−r). The
+correction runs from r = 3 to s− 1, since (t−b)/a< 3<s− 1< 5.
+We bound I0 from below and I1 from above. Write their integrands as x(H−x)Gj(x),
+taking endpoint values by continuity. Each Gj is a positive mixture of products of reciprocals
+23
+
+========== PAGE 24 ==========
+of positive affine functions of x. Indeed, log(1 + x)/x =
+∫︁ 1
+0 (1 + vx)−1 dv, and the other two
+logarithms divided by H−x have integrands (3 + x + v(H−x))−1 and (1 + v(H−x))−1.
+Since d−1 = ∫︁∞ 0 e−yd dy for d> 0, each such product is a positive mixture of exponentials in
+x.
+Normalize x(H−x) dx to a probability measure on [0,H]. Then X = 2x/H− 1 is
+symmetric and has second moment 1/5. For real z, the function v↦→ cosh(z√v) is increasing
+and convex on [0, 1] by its power series. Jensen’s inequality and the chord joining the
+endpoints give
+cosh(3z/7)≤ cosh(z/
+√
+5)≤ E ezX ≤ (4 + coshz)/5.
+Integrating these inequalities over the exponential mixtures yields
+I0 ≥ H3 12 (︁ G0(2H/7) +G0(5H/7) )︁ > H3 12 (0.09115 + 0.05585)> 0.0320,
+I1 ≤ H3 60 (︁ G1(0) + 8G1(H/2) +G1(H) )︁ < H3 60 (0.45152 + 8· 0.28559 + 0.22867)< 0.1292.
+For the switched term expand log(2 − 3u) = log 2 + log(1 − 3u/2) and 1/(1 −u) in (3.9).
+All coefficients after the term (log 2)/u in the integrand of c(a,b) are negative. Hence
+c(a,b)< log 2 log(b/a) +
+8∑︂
+n=1
+⎛
+⎝log 2−
+n∑︂
+j=1
+(3/2)j
+j
+⎞
+⎠bn −an
+n < 0.56071.
+For clarity, the scalar bounds used here can all be obtained with rational arithmetic. For
+1 ≤q≤ 2, put v = (q− 1)/(q + 1). The sum 2 ∑︁7 j=0 v2j+1/(2j + 1) underestimates logq by at
+most 2v17/(17(1−v2)). Scaling by powers of two gives the other logarithms. Euler–Maclaurin
+gives the upper bound ∑︁8 n=1 1/n−log 8−1/16+1/(12·82) for γ. Subtracting 1/(120·84) gives
+a lower bound. Comparison with log(1.78107) and log(1.78108) gives 1.78107 < eγ < 1.78108.
+In particular,
+log(s− 1)> 1.47648, log (s− 1)b t−b < 2.30706, log(b/a)< 1.32051.
+Proof of Proposition 3.1. Since 1 < (t−b)/a < 3, we have F ((t−b)/a) = 2eγa/(t−b).
+Substituting the preceding bounds in (3.6)–(3.9) at L = 4600 gives
+M0 > 11.2273, M1(4600)< 9.0704, M2(4600)< 2.1090.
+Also EAP(4600) < 0.00583 and Esw(4600) < 0.000007. For the latter use δ/(1 + δ) <ℓ<δ
+and e−4600a/6 < 2−98. The residual charge (2N/z + y + 1)/Θ is at most L2(2e−aL + e−(1−b)L +
+e−L)/0.74 < 3 · 10−7. The lower term M0 is constant. In (3.8) and (3.9) the dependence
+on L is through sums and products of nonnegative constants and inverse powers of L. The
+progression error (3.7) also decreases. In (3.10) the logarithmic derivative of L5e−aL/6 is
+5/L−a/6 < 0 for L≥ 4600. The three terms in the residual bound decrease there as well,
+since 2/L< min(a, 1−b, 1). Thus the same bounds give
+C(N)
+Θ > 11.2273− 9.0704− 2.1090− 0.00583− 0.000007− 0.0000003 = 0.0420627> 0.0059.
+The positivity of C(N) proves Lemma 2. Between the endpoint logN = 43 of Proposi-
+tion 2.1 and the threshold logN = 4600 just obtained, a finite interval remains.
+24
+
+========== PAGE 25 ==========
+4 A computer-assisted sieve for 43≤ log N≤ 4600
+To join the two ranges, we return to the weighted count of Section 2. On a short interval of
+logN we can fix the prime cutoffs and bound the loss from triples throughout that interval.
+Allowing the cutoffs and sieve levels to change from one interval to the next gives the following
+result.
+Proposition 4.1. Every even integer N with 43 ≤ logN≤ 4600 is a prime plus either a
+prime or a product of two distinct primes.
+Proof. Fix a closed interval a ≤ logN ≤ b. We first identify the weight that must be
+subtracted from the ordinary sieve, then give a lower bound that can be checked using a and
+b.
+What remains after the ordinary sieve. Give each complement m = N−n, where
+1 ≤n<N and (n,N) = 1, the weight Λ(n)w(n/N). Here w(x) = x(1 −x) on the intervals
+up to logN = 106 and w(x) = 1 −x on those from 106 onwards. Both weights are positive
+for 0 <x< 1. We measure weights in units of XVN(z), with X = N
+∫︁ 1
+0 w(x) dx and VN(z)
+as in Section 2.
+Choose cutoffs z <y with zy3 >eb, and sift out complements with a prime factor at most
+z. To each surviving m the ordinary sieve assigns the coefficient
+1− 1 2 #{q prime :z <q≤y, q|m}− #{q prime :q >z, q2 |m}.
+A repeated prime factor removes at least one unit of weight. A squarefree m with four or
+more prime factors has at least two factors at most y, since otherwise m > zy3 > N. Its
+coefficient is also nonpositive. We deduct the contribution of m = 1 and an upper bound for
+the contribution of proper prime powers n. This leaves a lower bound for the ordinary sum
+restricted to primes n =p and N−p≥ 2.
+To estimate this sum, we need to count n for which d|N−n. For (d,N) = 1 these n lie
+in the reduced residue class N modd, so the progression estimate has main term X/φ(d).
+We use a lower sieve for the surviving weight and upper sieves for the sums over q|m and
+q2 |m that are subtracted.
+The only unwanted positive terms now come from products N−p = qrs of three distinct
+primes. At the lower endpoint in Section 2, y3 >N forced one of these factors below or at y.
+Here the condition zy3 >eb allows a second possibility. The coefficient is 1/2 if exactly one
+factor is at most y, and 1 if all three exceed y. Every desired representation has coefficient at
+most one. Subtracting an upper bound for these triples therefore gives a lower bound for the
+weight of the desired representations.
+Bounding the triples. With these multiplicities, we sum over the prime factors q,r,s and
+apply an upper sieve to N−qrs. Every prime p = N−qrs above the cutoff of this second
+sieve survives it. We bound the primes at or below the cutoff separately, since each such p
+determines at most one unordered triple, by unique factorisation. In the upper sieve, character
+orthogonality expresses the condition qrs≡N (mod d) in terms of Dirichlet characters. The
+principal character gives the main contribution. For the remaining characters, Mellin inversion
+separates the three prime variables, so that the explicit formula and mean-square estimates
+apply to individual prime sums. When characters from different moduli give the same
+primitive character sum, we may combine their signed coefficients as in Section 2.
+From the ordinary lower bound we subtract the upper bounds for the principal term, the
+nonprincipal terms and the primes at or below the second cutoff. All four are expressed in
+units of XVN(z). A positive difference gives the proposition on [a,b] provided the bounds
+hold there for every even N.
+25
+
+========== PAGE 26 ==========
+Uniformity and coverage. We obtain this uniformity by choosing the cutoffs and the
+ranges of prime factors from a and b. In the ordinary sieve we restrict the supported moduli
+to logd≤ 3a/5, so the progression estimates requiring d≤ N 3/5 apply throughout. On
+division by XVN(z), a factor
+√
+N in an error term contributes a factor proportional to N−1/2,
+bounded above by e−a/2. In the denominator we can bound VN(z) below by including every
+odd prime up to z in its product, since each factor lies between zero and one. For the
+triples we enlarge the prime ranges to include every product that can occur up to N = eb.
+The resulting bounds hold for each even N in the interval. Where several sieve levels are
+admissible, we may use the strongest of the resulting lower bounds.
+The verification uses rational interval endpoints and rounds numerical lower bounds down
+and upper bounds up. The last column gives the smallest normalized lower bound in each
+range after the three printed upper bounds are subtracted from the printed ordinary lower
+bound.
+Range of logN Closed intervals Minimum lower bound
+[43, 106] 1,295 0.000011896
+[106, 4600] 724 0.000295718
+The analytic bounds, interval parameters, verifier and run records for the table are in the
+section-4 folder of the project repository,
+https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture.
+The first interval starts at 43, each right endpoint equals the next left endpoint, and the
+last interval ends at 4600. Since XVN(z) > 0, the positive lower bounds give at least one
+representation for every even N in the stated range.
+This proves Lemma 3 and supplies the last interval needed for the global statement of
+Theorem 4.
+Theorem 4.2. For every even integer N≥ 4, there is a prime p such that either N = p + q
+for a prime q, or N =p +qr for primes q <r.
+Proof. Proposition 2.1 gives one of the two representations for every even N with 42.83 ≤
+logN≤ 43. Proposition 4.1 gives the same conclusion for 43 ≤ logN≤ 4600, and Propo-
+sition 3.1 gives it for logN≥ 4600. Their union is [42.83,∞) in logN, so the conclusion
+holds for every even N≥ e42.83. For every even N in [4, 4 · 1018], Oliveira e Silva, Herzog
+and Pardi verified the first representation, N = p + q with both summands prime [18]. Since
+log(4 · 1018) = 42.832826 ...> 42.83, the two ranges overlap and together cover every even
+integer N≥ 4.
+In 1966, Chen established that every sufficiently large even integer has a 1+2 representation
+[4, 5]. This classical theorem remains the foundation of our approach to 1 + k for all even
+integers N≥ 4 when k≥ 2.
+60 years after Chen’s theorem, together with AI and Dirichlet GRH, we count ourselves
+fortunate to close the global 1 + 2 problem, and thus we together enter the era in which the
+only remaining is 1 + 1.
+Use of generative AI
+Anthropic Claude Code (Fable 5.2) assisted with exploratory sieve work and large amount of
+computations. OpenAI Codex (ChatGPT 6.2 Astra) assisted with deriving and checking the
+proof, implementing and testing the numerical certificates (especially Section 4), preparing
+the manuscript and Lean formalisation.
+26
+
+========== PAGE 27 ==========
+Acknowledgements
+We worked with the Our Proof Project on the Lean formalisation of this paper. This project
+invites members of the public to contribute to mathematical research by developing a step
+in a proof or translating a mathematical argument into Lean so that it can be checked
+by computer. The project’s Goldbach problems are available at https://our-proof.com/
+goldbach?lang=en.
+Among the first contributors to the Goldbach project were Amber, Shu-Tao Zhang,
+天平上的五角星, 安司行, 丰川祥子, 草草, 阿飞, 申小兔, Yu-Tao Hu, Xin Lin, xhr, B0ss, soulo-
+moon, RubyYii, wdlpiaoyi, YingfangYuan, 流程试用-1124, JunkaiWang, ksnxr, 女巫盲毒预言家,
+雨木, 智慧女神阿库娅, seekvoid, 我谁, Richard Zhu, Nero17, and Kurokawa. We thank them
+for their help with the Lean formalisation of this paper. For more information about the
+contributors, see https://our-proof.com/goldbach?lang=en.
+References
+[1] C. Goldbach and L. Euler, letters of 7 and 30 June 1742, in Correspondence of Leon-
+hard Euler with Christian Goldbach, vol. 1, eds. M. Mattmüller and F. Lemmermeyer,
+Birkhäuser, 2015, letters 51–52. Edition.
+[2] V. Brun, Le crible d’Ératosthène et le théorème de Goldbach, Videnskapsselskapets
+Skrifter, I. Mat.-Naturv. Klasse, Kristiania, 1920, no. 3. Digitized original.
+[3] A. Rényi, On the representation of an even number as the sum of a single prime and
+single almost-prime number, Izv. Akad. Nauk SSSR Ser. Mat. 12 (1948), 57–78. Article.
+[4] J. Chen, On the representation of a large even integer as the sum of a prime and the
+product of at most two primes (in Chinese), Kexue Tongbao 17 (1966), 385–386.
+[5] J. Chen, On the representation of a larger even integer as the sum of a prime and the
+product of at most two primes, Sci. Sinica 16 (1973), 157–176.
+[6] J. Li and J. Liu, Theorem (1 + 1.9) on the Goldbach conjecture, arXiv:2606.05224, 2026.
+[7] M. Bordignon, D. R. Johnston and V. Starichkova, An explicit version of Chen’s theorem
+and the linear sieve, Int. J. Number Theory 21 (2025), 2497–2572. DOI.
+[8] M. Bordignon and V. Starichkova, An explicit version of Chen’s theorem assuming the
+Generalized Riemann Hypothesis, Ramanujan J. 64 (2024), 1213–1242. DOI. In Section 3
+we use Lemmas 3 and 5 of arXiv:2211.08844v1.
+[9] M. Cully-Hugill and A. W. Dudek, A conditional explicit result for the prime number
+theorem in short intervals, arXiv:1902.05065v2.
+[10] M. B. Nathanson, Additive Number Theory: The Classical Bases, Graduate Texts in
+Mathematics 164, Springer, New York, 1996. Chapter 9.
+[11] S. Hubbard, A lower explicit threshold for Chen’s theorem under GRH, preprint,
+Hexagon:2610.00560v4, 2026.
+[12] D. R. Johnston and V. V. Starichkova, Some explicit results on the sum of a prime and
+an almost prime, Acta Math. Hungar. 177 (2025), 163–192. arXiv:2208.01229v3.
+[13] D. R. Johnston, New explicit and asymptotic results in sieve theory, Bull. Aust. Math.
+Soc. 113 (2026), 372–374. DOI.
+27
+
+========== PAGE 28 ==========
+[14] W. Aquila, Every even integer greater than 2 is a prime plus a product of at most 18
+primes, preprint, Hexagon:2611.00415v1, 2026.
+[15] L. Alpöge, Lean proof of the Riemann hypothesis and of the generalized Riemann hy-
+pothesis for Dirichlet L-functions, 20 November 2026. Author’s announcement. Theorem
+statements and independent verification by A. Sutherland.
+[16] E. S. Lee and P. Nosal, Sharper bounds for the error in the prime number theorem
+assuming the Riemann hypothesis, arXiv:2312.05628v4, 2025.
+[17] H. L. Montgomery and R. C. Vaughan, The large sieve, Mathematika 20 (1973), 119–134.
+Author’s copy.
+[18] T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach
+conjecture and computation of prime gaps up to 4 · 1018, Math. Comp. 83 (2014),
+2033–2060. DOI.
+[19] L. Schoenfeld, Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II, Math.
+Comp. 30 (1976), 337–360.
+28

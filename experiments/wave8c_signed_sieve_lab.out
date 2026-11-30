@@ -1,0 +1,187 @@
+================================================================================================================
+Wave 8C / tool 1 : two-slot signed-marker divisor sieve lab (v1.0.0)
+================================================================================================================
+
+[0] self-test
+    identity L W = n Aint - Eint, lattice remainder, periodicity, M1' rebuild: ALL OK
+[1] parity price of the marker on the Omega = 2 band (weight on pq / weight on a prime > R)
+    the switching-sieve budget needs this price <= sigma_2* (K2: 0.0246; Wave 3 corrected: 0.0165)
+    marker        R | balanced p,q in [sqrtR,R]    | unbalanced p <= R < q       
+                    |       l2   signed     neg |       l2   signed     neg
+    mobius        8 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    mobius       16 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    mobius       32 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    mobius       64 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    gpy1          8 |   0.4950   0.4165   0.000 |   0.6830   0.6430   0.000
+    gpy1         16 |   0.5762   0.5365   0.000 |   0.6651   0.6199   0.000
+    gpy1         32 |   0.6154   0.5682   0.000 |   0.7282   0.6827   0.000
+    gpy1         64 |   0.6684   0.6411   0.000 |   0.7501   0.7096   0.000
+    gpy2          8 |   0.7646   0.7433   0.000 |   0.8375   0.8196   0.000
+    gpy2         16 |   0.8621   0.8557   0.000 |   0.8223   0.7974   0.000
+    gpy2         32 |   0.8614   0.8523   0.000 |   0.8599   0.8351   0.000
+    gpy2         64 |   0.9057   0.9020   0.000 |   0.8792   0.8566   0.000
+    abs1          8 |   1.6060   1.5835   0.000 |   1.3764   1.3570   0.000
+    abs1         16 |   1.4786   1.4635   0.000 |   1.4010   1.3801   0.000
+    abs1         32 |   1.4512   1.4318   0.000 |   1.3414   1.3173   0.000
+    abs1         64 |   1.3720   1.3589   0.000 |   1.3131   1.2904   0.000
+    abs2          8 |   1.2694   1.2567   0.000 |   1.1930   1.1804   0.000
+    abs2         16 |   1.1491   1.1443   0.000 |   1.2192   1.2026   0.000
+    abs2         32 |   1.1545   1.1477   0.000 |   1.1828   1.1649   0.000
+    abs2         64 |   1.1011   1.0980   0.000 |   1.1604   1.1434   0.000
+    liouville     8 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    liouville    16 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    liouville    32 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+    liouville    64 |   1.0000  -1.0000   1.000 |   0.0000   0.0000   0.000
+
+[1b] one-slot mean of the marker by Omega class (share of sum_{m<=N} w(m), N = 32768)
+     the two-slot main term is (mean w)^2, so the prime-prime share of the main term is the
+     square of the prime share: theta^2 for R = N^theta (0.25 at the level theta = 1/2 of 1+1).
+     marker        R    mean w   Omega=1   Omega=2   Omega=3  Omega>=4  pp share
+     mobius        8 -0.009491    0.1071    0.1039   -0.0298   -0.1907  127.2326
+     mobius       16   0.06076    0.1070    0.0797   -0.0424   -0.0835    3.1009
+     mobius       32  -0.06265    0.1068    0.0446   -0.0860   -0.1281    2.9081
+     mobius       64   0.01593    0.1066    0.0185   -0.0870   -0.0222   44.8028
+     gpy1          8      1018  228.0886  388.9337  251.9366  149.2076    0.0502
+     gpy1         16      1023  304.0800  455.3156  225.3121   37.7865    0.0884
+     gpy1         32      1024  379.8887  498.4969  177.7299  -32.4183    0.1377
+     gpy1         64      1024  455.6836  521.8375  119.9847  -73.3252    0.1979
+     abs1          8      3515  228.2742  664.9504  874.9023 1746.8206    0.0042
+     abs1         16      5648  304.4752  950.1398 1346.0350 3047.0244    0.0029
+     abs1         32      8270  380.6445 1258.1969 1887.2538 4743.8265    0.0021
+     abs1         64 1.138e+04  457.0420 1586.9210 2493.8387 6847.0120    0.0016
+     liouville     8    0.1155    0.1071    0.1039    0.0016   -0.0971    0.8590
+     liouville    16     0.276    0.1070    0.0797    0.0044    0.0849    0.1502
+     liouville    32   0.02475    0.1068    0.0447   -0.0327   -0.0941   18.6356
+     liouville    64    0.1243    0.1066    0.0186   -0.0302    0.0292    0.7359
+
+[1c] two-slot type decomposition of W(n) (mean over 283 even n in [8192, 16384], R = 16)
+     mobius   mean W = 366.141 ;  type shares (% of mean W): (1, 1):93.6%  (1, 2):114.9%  (2, 2):31.9%  (1, 3):-58.1%  (2, 3):-36.5%  (3, 3):10.5%  rest:-56.3%
+     gpy1     mean W = 2.14813e+10 ;  type shares (% of mean W): (1, 1):12.9%  (1, 2):32.2%  (2, 2):19.7%  (1, 3):11.6%  (2, 3):14.5%  (3, 3):2.8%  rest:6.3%
+
+[2] two-slot remainder: L2 coherence rho_2 = mean E^2 / (incoherent diagonal model)
+    signed markers cancel the cross terms (rho_2 <= 1); unsigned twins cannot (rho_2 >= 1).
+    marker        R window            mean A      rms E    rho_2   Linf/L2      exc     cheb
+    mobius        8 [ 4096, 8192]     0.1112      1.705   0.2470      2.74      937   0.0033
+    gpy1          8 [ 4096, 8192]  1.473e+06  1.293e+06   0.0396      2.21        0 5.22e-05
+    gpy2          8 [ 4096, 8192]  1.094e+13  3.568e+12   0.0227      1.82        0 6.58e-06
+    abs1          8 [ 4096, 8192]  1.323e+07  2.785e+07  17.1146      1.37        0 0.000268
+    abs2          8 [ 4096, 8192]  3.809e+13  6.073e+13   6.5166      1.16        0 0.000155
+    liouville     8 [ 4096, 8192]    0.05682      1.798   0.1769      2.69      702   0.0212
+    mobius       16 [ 4096, 8192]    0.02993      2.701   0.2643      3.43      983   0.0662
+    gpy1         16 [ 4096, 8192]   1.75e+06  3.725e+06   0.0708      2.89        0 0.000332
+    gpy2         16 [ 4096, 8192]   2.55e+13  1.348e+13   0.0257      2.28        0 1.79e-05
+    abs1         16 [ 4096, 8192]  3.499e+07  1.072e+08  49.0616      1.75        0 0.000558
+    abs2         16 [ 4096, 8192]  1.658e+14  3.471e+14  16.2277      1.39        0 0.000266
+    liouville    16 [ 4096, 8192]    0.07957      3.482   0.2368      3.50      131    0.428
+    mobius       32 [ 4096, 8192]    0.01634      5.096   0.3495      3.43      940     9.49
+    gpy1         32 [ 4096, 8192]  1.915e+06  7.863e+06   0.0859      2.83        0  0.00127
+    gpy2         32 [ 4096, 8192]   4.78e+13  5.054e+13   0.0476      2.67        0 7.33e-05
+    abs1         32 [ 4096, 8192]  7.637e+07  3.521e+08 127.8693      2.15        0  0.00123
+    abs2         32 [ 4096, 8192]  5.377e+14  1.522e+15  38.7533      1.66        0 0.000481
+    liouville    32 [ 4096, 8192]    0.01968      8.077   0.3976      3.72      891      297
+    mobius       64 [ 8192,16384]  0.0008274      10.46   0.4457      3.65     2808      151
+    gpy1         64 [ 8192,16384]  2.004e+06  1.433e+07   0.0870      3.43        0  0.00199
+    gpy2         64 [ 8192,16384]  7.845e+13  1.358e+14   0.0619      2.75        0   0.0001
+    abs1         64 [ 8192,16384]  1.467e+08  1.048e+09 305.2780      2.61        0  0.00144
+    abs2         64 [ 8192,16384]  1.437e+15  5.661e+15  89.6653      1.97        0 0.000459
+    liouville    64 [ 8192,16384]    0.01561      14.16   0.3512      3.74     1143 2.58e+04
+    mobius       16 [16384,32768]    0.02989       2.71   0.2662      3.82     3929   0.0163
+    gpy1         16 [16384,32768]   1.75e+06  3.726e+06   0.0708      2.90        0 8.31e-05
+    gpy2         16 [16384,32768]   2.55e+13  1.349e+13   0.0257      2.29        0 4.47e-06
+    abs1         16 [16384,32768]  3.499e+07  1.072e+08  49.0511      1.80        0 0.000139
+    abs2         16 [16384,32768]  1.658e+14  3.471e+14  16.2265      1.40        0 6.64e-05
+    liouville    16 [16384,32768]    0.07951      3.483   0.2371      3.67      524    0.109
+    mobius       32 [16384,32768]    0.01632      5.084   0.3482      3.94     3721     1.78
+    gpy1         32 [16384,32768]  1.915e+06  7.881e+06   0.0863      3.54        0  0.00032
+    gpy2         32 [16384,32768]   4.78e+13  5.057e+13   0.0476      2.83        0 1.83e-05
+    abs1         32 [16384,32768]  7.637e+07  3.521e+08 127.8188      2.22        0 0.000308
+    abs2         32 [16384,32768]  5.377e+14  1.522e+15  38.7454      1.69        0  0.00012
+    liouville    32 [16384,32768]    0.01965      8.069   0.3969      3.77     3510     59.9
+
+[3] signed-weight exceptional set {n : W(n) <= 0} vs its L2 (Chebyshev) bound
+    R = X^theta; the incoherent L2 bound scales like rho_2 R^2 / X = X^{2 theta - 1}: the mean-square
+    route crosses the sieve level X^{1/2} (theta = 1/2) -- but only for the *weight*, not for the primes.
+    marker          X      R  theta     mean A      rms E       exc      cheb    rho_2
+    mobius       4096      8  0.250      0.111      1.704       469   0.00663   0.2467
+    gpy1         4096      8  0.250  1.473e+06  1.296e+06         0  0.000105   0.0398
+    abs1         4096      8  0.250  1.323e+07  2.784e+07         0  0.000536  17.1069
+    mobius       4096     16  0.333    0.02978      2.732       492     0.141   0.2703
+    gpy1         4096     16  0.333   1.75e+06  3.734e+06         0  0.000668   0.0711
+    abs1         4096     16  0.333  3.499e+07  1.072e+08         0   0.00112  49.0255
+    mobius      16384     16  0.286    0.02986      2.707      1965    0.0331   0.2656
+    gpy1        16384     16  0.286   1.75e+06  3.727e+06         0  0.000166   0.0708
+    abs1        16384     16  0.286  3.499e+07  1.072e+08         0  0.000279  49.0461
+    mobius      16384     32  0.357     0.0163       5.07      1868      4.84   0.3464
+    gpy1        16384     32  0.357  1.914e+06  7.877e+06         0   0.00064   0.0863
+    abs1        16384     32  0.357  7.637e+07   3.52e+08         0  0.000616 127.8121
+    mobius      32768     32  0.333    0.01632      5.084      3721      1.78   0.3482
+    gpy1        32768     32  0.333  1.915e+06  7.881e+06         0   0.00032   0.0863
+    abs1        32768     32  0.333  7.637e+07  3.521e+08         0  0.000308 127.8188
+    mobius      32768     64  0.400  0.0008412      10.42      5605       109   0.4420
+    gpy1        32768     64  0.400  2.004e+06  1.434e+07         0  0.000996   0.0871
+    abs1        32768     64  0.400  1.467e+08  1.048e+09         0  0.000721 305.2729
+
+    reading: the incoherent L2 bound on #{n : W(n) <= 0} is rho_2 R^2 / (A^2 X) = X^{2 theta - 1}
+    for R = X^theta; at theta = 1/2 (the sieve level 1+1 needs) the bound is X^0 -- but the
+    marker is not a prime detector: its Omega = 2 price is Theta(1) (section [1]), while the
+    switching-sieve budget needs <= 0.0246.  L2 smallness of the weight is not 1+1.
+
+[4] M1' parity adversary in the two-slot lab (marker flipped on the Goldbach primes p in (D, R])
+    marker mobius  R=32 window [8192,16384] D=4:  mean W = 199.795, mean(W*-W) = 829.175 (= 4.150 mean W),
+        rms(W*-W)/mean W = 8.7206  (L2),  max (W*-W)/W = 160.000  (pointwise, over 2229 n with W > 0),
+        pointwise / L2 ratio = 38.55  (Goldbach density ~ 2 S(n)/log n damps the n-average; the pointwise flip is the full sum over F_n)
+        |F_n| mean = 1.92 of 9 candidate primes;  one-slot l2 energy 0.468567 -> 0.465881 (ratio 0.994269);
+        one-slot mean -0.062561 -> 0.024353;  sum lam_d^2 identical by construction (|lam*| = |lam|)
+        flipped Moebius at n = 16384 (Wave 4A invariants, q <= 12): R_GRH 0.162 -> 0.446, R_I 0.034 -> 0.157
+    marker gpy1    R=32 window [8192,16384] D=4:  mean W = 2.35256e+10, mean(W*-W) = 1.14952e+10 (= 0.489 mean W),
+        rms(W*-W)/mean W = 0.7357  (L2),  max (W*-W)/W = 2.355  (pointwise, over 4097 n with W > 0),
+        pointwise / L2 ratio = 4.82  (Goldbach density ~ 2 S(n)/log n damps the n-average; the pointwise flip is the full sum over F_n)
+        |F_n| mean = 1.92 of 9 candidate primes;  one-slot l2 energy 3.04422e+06 -> 3.1054e+06 (ratio 1.020098);
+        one-slot mean 1023.87 -> 1053.25;  sum lam_d^2 identical by construction (|lam*| = |lam|)
+        flipped Moebius at n = 16384 (Wave 4A invariants, q <= 12): R_GRH 0.162 -> 0.446, R_I 0.034 -> 0.157
+    marker mobius  R=32 window [32768,65536] D=4:  mean W = 801.51, mean(W*-W) = 2422.6 (= 3.023 mean W),
+        rms(W*-W)/mean W = 7.0134  (L2),  max (W*-W)/W = 172.209  (pointwise, over 8944 n with W > 0),
+        pointwise / L2 ratio = 56.97  (Goldbach density ~ 2 S(n)/log n damps the n-average; the pointwise flip is the full sum over F_n)
+        |F_n| mean = 1.66 of 9 candidate primes;  one-slot l2 energy 0.469101 -> 0.468369 (ratio 0.998439);
+        one-slot mean -0.0627289 -> 0.0549164;  sum lam_d^2 identical by construction (|lam*| = |lam|)
+        flipped Moebius at n = 65536 (Wave 4A invariants, q <= 12): R_GRH 0.162 -> 0.461, R_I 0.034 -> 0.160
+    marker gpy1    R=32 window [32768,65536] D=4:  mean W = 9.41078e+10, mean(W*-W) = 3.94364e+10 (= 0.419 mean W),
+        rms(W*-W)/mean W = 0.6611  (L2),  max (W*-W)/W = 2.354  (pointwise, over 16385 n with W > 0),
+        pointwise / L2 ratio = 5.62  (Goldbach density ~ 2 S(n)/log n damps the n-average; the pointwise flip is the full sum over F_n)
+        |F_n| mean = 1.66 of 9 candidate primes;  one-slot l2 energy 3.04438e+06 -> 3.20611e+06 (ratio 1.053122);
+        one-slot mean 1023.73 -> 1099.84;  sum lam_d^2 identical by construction (|lam*| = |lam|)
+        flipped Moebius at n = 65536 (Wave 4A invariants, q <= 12): R_GRH 0.162 -> 0.461, R_I 0.034 -> 0.160
+    marker mobius  R=64 window [32768,65536] D=8:  mean W = 41.4613, mean(W*-W) = 2354.6 (= 56.790 mean W),
+        rms(W*-W)/mean W = 91.8568  (L2),  max (W*-W)/W = 982.000  (pointwise, over 5242 n with W > 0),
+        pointwise / L2 ratio = 17.29  (Goldbach density ~ 2 S(n)/log n damps the n-average; the pointwise flip is the full sum over F_n)
+        |F_n| mean = 2.59 of 14 candidate primes;  one-slot l2 energy 0.450058 -> 0.652267 (ratio 1.449296);
+        one-slot mean 0.0159454 -> 0.133591;  sum lam_d^2 identical by construction (|lam*| = |lam|)
+        flipped Moebius at n = 65536 (Wave 4A invariants, q <= 12): R_GRH 0.162 -> 0.246, R_I 0.034 -> 0.061
+    marker gpy1    R=64 window [32768,65536] D=8:  mean W = 9.85077e+10, mean(W*-W) = 2.46004e+10 (= 0.250 mean W),
+        rms(W*-W)/mean W = 0.3432  (L2),  max (W*-W)/W = 1.042  (pointwise, over 16385 n with W > 0),
+        pointwise / L2 ratio = 4.17  (Goldbach density ~ 2 S(n)/log n damps the n-average; the pointwise flip is the full sum over F_n)
+        |F_n| mean = 2.59 of 14 candidate primes;  one-slot l2 energy 3.75374e+06 -> 4.22697e+06 (ratio 1.126069);
+        one-slot mean 1024.2 -> 1183.84;  sum lam_d^2 identical by construction (|lam*| = |lam|)
+        flipped Moebius at n = 65536 (Wave 4A invariants, q <= 12): R_GRH 0.162 -> 0.246, R_I 0.034 -> 0.061
+    reading: the flip leaves |lam| and sum lam_d^2 exactly unchanged and the Wave 4A invariants
+    (R_GRH, R_I) within O(1) factors.  In the n-average the flip is damped by the Goldbach density
+    ~ 1/log n, while pointwise it is the full sum over F_n: the measured ratio pointwise / L2
+    grows with n exactly like log n (R = 32: 4.82 at n ~ 1.2e4, 5.62 at n ~ 4.9e4; log n predicts
+    5.54).  (The Moebius marker has no main term, A -> 0, so its relative numbers are not
+    meaningful; gpy1 is the marker to read.)
+
+[5] parity_auditor.py hook: the measured Omega = 2 price in the FSS switching-sieve budget
+    auto (Selberg floor 2)       sigma2* = ['357500000/14515587609', '2860000000/116124700867'] ; balance = n/a ; NO-GO (parity floor above sigma_2*)
+    perfect Type-II (1)          sigma2* = ['357500000/14515587609', '2860000000/116124700867'] ; balance = -14158087609/62500000000 ; NO-GO (balance <= 0 under the declared slack rule)
+    signed marker price (gpy1)   sigma2* = ['357500000/14515587609', '2860000000/116124700867'] ; balance = -1555960471268437/10406087500000000 ; NO-GO (balance <= 0 under the declared slack rule)
+    TRAP: negative price         sigma2* = ['357500000/14515587609', '2860000000/116124700867'] ; balance = 14873087609/62500000000 ; FEASIBLE (balance > 0 under the declared slack rule)
+    The TRAP line feeds the *signed* Omega = 2 price of the pure Moebius marker (w(pq) = -1 on the
+    balanced band) into the truncated FSS model, which only tracks Omega <= 2: the balance turns
+    positive.  That is an artefact of the truncation -- the same marker prices Omega = 3 at -2, so the
+    (3,3) pairs enter with +4 (section [1c]); no admissible cone can use a negative Omega = 2 price.
+
+[6] Lean 4 `decide` certificate prototype (marker mobius, R = 8, n <= 48)
+    emitted D:/hajimi/research_hub/experiments/wave8c_signed_sieve_cert.lean ; python self-check: OK ; F = [3, 5], W(22) = -1, W*(22) = 19
+    lean exit code 0 ; stderr/stdout tail: 
+    negative test D:/hajimi/research_hub/experiments/wave8c_signed_sieve_cert_negative.lean: lean exit code 1, rejected with 'is false': True
+SVG written to D:/hajimi/research_hub/experiments/wave8c_signed_sieve_lab.svg (99 elements)

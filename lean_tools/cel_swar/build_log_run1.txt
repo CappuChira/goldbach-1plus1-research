@@ -1,0 +1,24 @@
+==============================================================================
+cel_swar verification harness
+==============================================================================
+[1] forbidden-token scan over 7 library files (comments/strings stripped): 0 hits
+[2] lake clean && lake build (LEAN_NUM_THREADS=4)
+    exit=0  wall=31.8s
+    ⚠ [2/17] Built CelSwar.Bits (1.3s)
+    ⚠ [4/17] Built CelSwar.Sieve (1.2s)
+    ⚠ [6/17] Built CelSwar.Envelope (1.1s)
+    ✔ [8/17] Built CelSwar.Cert4096 (26s)
+    ✔ [10/17] Built CelSwar.Cert16384 (26s)
+    ✔ [12/17] Built CelSwar (964ms)
+    Build completed successfully (17 jobs).
+[3] axiom audit
+    exit=0  25 declarations audited, 0 non-standard
+[4] negative tests (each must exit 1)
+    BadComposite.lean            exit=1     2.8s  PASS (rejected)
+    BadEnvelope.lean             exit=1     4.5s  PASS (rejected)
+    FalseClaim.lean              exit=1     1.0s  PASS (rejected)
+    MissingPrime.lean            exit=1     2.8s  PASS (rejected)
+    NaiveCompleteness_1024.lean  exit=0    32.5s  FAIL
+    NaiveCompleteness_2048.lean  exit=0   125.9s  FAIL
+    NaiveCompleteness_4096.lean  exit=timeout   900.1s  exit timeout
+[5] naive List.contains completeness baseline (Wave 3 form)

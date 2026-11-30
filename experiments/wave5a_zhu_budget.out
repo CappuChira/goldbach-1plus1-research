@@ -1,0 +1,65 @@
+====================================================================================================
+wave5a_zhu_budget.py -- Zhu (Zenodo 24653682) 1+a vs Track A fixed-budget model
+====================================================================================================
+
+[1] Track A model  cost(b) = 4 (t3(kappa(b)) - t3(3/7)),  budget phi = 0.14488
+    a* (bisection, certified)            = 1.742261542423   (Track A record 1.742262)
+    cost at b = 3/4 (a = 1.75)           = 0.000000000008
+    a = 19/10                    b = 0.9000000000  Track A cost = -2.658572454   phi/cost = -0.054495
+    a = 2347/1250                b = 0.8776000000  Track A cost = -2.277741619   phi/cost = -0.063607
+    a = 874311/500000            b = 0.7486220000  Track A cost = 0.025736186   phi/cost = 5.629428
+    a = 871933/500000            b = 0.7438660000  Track A cost = 0.114770364   phi/cost = 1.262347
+    a = 173577970734211833971/100000000000000000000 b = 0.7357797073  Track A cost = 0.266901887   phi/cost = 0.542821
+    a = 43331724988202207543/25000000000000000000 b = 0.7332689995  Track A cost = 0.314332705   phi/cost = 0.460913
+    a = 173307428661835795213/100000000000000000000 b = 0.7330742866  Track A cost = 0.318015017   phi/cost = 0.455576
+    a = 173/100                  b = 0.7300000000  Track A cost = 0.376229379   phi/cost = 0.385084
+    a = 3/2                      b = 0.5000000000  Track A cost = 5.243720865   phi/cost = 0.027629
+    a = 11/10                    b = 0.1000000000  Track A cost = 21.319224164   phi/cost = 0.006796
+
+[2] Zhu-Chan budget language  m(b) = d + k log b, zero at a* = 1 + exp(-d/k)
+    (d = lower coefficient of D_{1,2}/H_N;  k = general upper price, units of H_N;
+     constant level 1/2 corresponds to k = 8, i.e. price 4/T with T the modulus level)
+    step                                                      a                d        k implied        k printed  T_eff=4/k
+    Trimmed Wu sieve + Maynard                        2347/1250    0.99247114000   7.601393395759                -   0.526219
+    Reduced switched tree                         874311/500000    1.95738554941   6.760770037581                -   0.591649
+    Rank changes                                  871933/500000    2.00047323346   6.760768201424                -   0.591649
+    Joint estimates at K_r             173577970734211833971/100000000000000000000    2.07436877741   6.760766076532   6.760766076550   0.591649
+    Final estimates at K_r             43331724988202207543/25000000000000000000    2.09747805168   6.760766076521   6.760766076550   0.591649
+    Final estimates at k               173307428661835795213/100000000000000000000    2.09835705480   6.757814479499   6.757814479501   0.591907
+
+    check of the terminal identity: d_m + k log b at b = 0.73307428661835795213
+      d_m = 22530937314246640995447062449100376396661274257345242499351009/10737418240000000000000000000000000000000000000000000000000000
+      k   = 675781447950082997837/100000000000000000000
+      10^20 (d_m + k log_lo(b)) = 5.829163637   (paper: -3.389294 at b - 1e-20, +5.829164 at b)
+      1 + exp(-d_m/k) = 1.73307428661835793982   (paper: 1.73307428661835795213)
+      10^20 (d_m + k log_lo(b - 1e-20)) = -3.389294304   (paper: -3.389294304463..-3.389294304462)
+
+[3] Structural ceilings of the Zhu-Chan architecture (Props. medium/first-ceiling)
+    pointwise Kim-Sarnak medium (7/32)     T =  153/256 = 0.597656   price floor 4/T = 6.692810   a_max(d_m fixed) = 1.730867
+    Hecke-moment medium T_* (7/64, 23/64)  T =  233/384 = 0.606771   price floor 4/T = 6.592275   a_max(d_m fixed) = 1.727381
+    first-prime cutoff supremum L      = 1/4 = 0.25
+    => even the most optimistic price (4/T_*) with the achieved d_m leaves a hard wall
+       a_max = 1 + exp(-d_m/(4/T_*)) ~ 1.7274;  a = 1 would need k -> 0 like 1/log(1/b).
+
+[4] Price cuts required for further exponents (d = d_m fixed)
+    a = 173/100  k needed =     6.667574   cut from k = 6.757814: +0.090241  (+1.335%)   T_eff needed = 0.5999
+    a = 43/25   k needed =     6.387614   cut from k = 6.757814: +0.370201  (+5.478%)   T_eff needed = 0.6262
+    a = 17/10   k needed =     5.883108   cut from k = 6.757814: +0.874707  (+12.944%)   T_eff needed = 0.6799
+    a = 3/2     k needed =     3.027289   cut from k = 6.757814: +3.730525  (+55.203%)   T_eff needed = 1.3213
+    a = 11/10   k needed =     0.911305   cut from k = 6.757814: +5.846510  (+86.515%)   T_eff needed = 4.3893
+    a = 101/100  k needed =     0.455403   cut from k = 6.757814: +6.302412  (+93.261%)   T_eff needed = 8.7834
+    (paper, Sec. framework-limits: at a = 1.73 a decrease of the general upper coefficient
+     exceeding 0.09024087673 is required -- reproduced above.)
+
+[5] Divergence of the subtracted sector as b -> 0 (k fixed at the achieved price)
+    b = 73307428661835795213/100000000000000000000  k log(1/b) =     2.098357   margin d_m - k log(1/b) =    +0.000000
+    b = 1/2                       k log(1/b) =     4.684160   margin d_m - k log(1/b) =    -2.585803
+    b = 1/10                      k log(1/b) =    15.560443   margin d_m - k log(1/b) =   -13.462086
+    b = 1/100                     k log(1/b) =    31.137956   margin d_m - k log(1/b) =   -29.039599
+    b = 1/10000                   k log(1/b) =   245.927960   margin d_m - k log(1/b) =  -243.829603
+
+VERDICT: the Zhu-Chan programme is the same 'lower bound for D_{1,2} minus an upper bound
+for the excluded semiprimes' architecture as Track A; its claimed gain comes from a
+LOWER PRICE (k: 8 -> 6.7578, i.e. effective modulus level 0.5 -> 0.5919) and a LARGER
+unrestricted coefficient (d: 0.9925 -> 2.0984), not from a parity-breaking input.
+Its own structural ceilings (T_* = 233/384, L = 1/4) cap it near a ~ 1.727.

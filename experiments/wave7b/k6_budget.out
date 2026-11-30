@@ -1,0 +1,22 @@
+=== (A) Lean normalized_gap_tight: maximise the budget RHS ===
+  coeff(majorDiag) = -21513431/100000000 = -0.215134310000  (negative -> use lower bound)
+  coeff(fullDiag)  = 47/200 = 0.235000000000
+  coeff(B11)       = 85297/50000 = 1.705940000000
+  const part            = -2246005326783/1000000000000 = -2.246005326783000
+  worst-case RHS (max)  = -20881443/125000000000 = -0.000167051544000
+  Lean claims  energy-test <= -0.000167051544000  =>  test-energy >= 0.000167051544000
+  required: 1/10000 = 0.0001  ->  PASS
+  exact margin (test-energy - 1e-4) = 6.705e-05
+
+=== (B) with independently recomputed finite sums (no decimal truncation) ===
+  worst-case RHS = -0.000167051614793   (vs -0.000167051544000 with truncated decimals)
+  slack gained by exact sums = 7.079e-11
+
+=== (C) Li-Liu (58)/(62) with the paper's constants ===
+  v^TAv bound 13/500            = 0.02600000
+  11 b^2 log2/50                = 0.00059641
+  H*((C1-2)/2*C0R0 + 7log2/25)  = 0.43360337
+  LHS = 0.46019978   RHS (1-a-b)^2 = 121/256 = 0.47265625   -> PASS
+  (62) bound = 121/256 + 15/32 = 0.94140625
+  Lemma 2.1 coefficient 4*(1-a-b)^2 - 2*(62) = 1/128 = 0.00781250  (paper: 1/128 = 0.00781250)  -> PASS
+  paper's r''_6(N) >= (1/128) N L^6 > (1/1000) N L^6 : True

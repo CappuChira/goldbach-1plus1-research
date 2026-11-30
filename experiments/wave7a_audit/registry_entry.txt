@@ -1,0 +1,7 @@
+﻿N entries: 6192
+===== Conjectures.Goldbach.FrontierNoSiegelZero present: True
+"bdc406db680a0d18c50c8f7ab5b9778c821acbc5ea8ac3047b33d8ea51efb4c1"
+===== Conjectures.Goldbach.FixedModulusZeroClassSquare present: True
+"551cc2c1210b25fab919277ffd6a462943517ffe3e88e0a10dfd91b1e99def3e"
+===== SAMPLE Conjectures.Cuts.Cut0006359b9359c1daf33b4825
+"5a9be25b4d08c35cef6aa93684fb8dfd6e2ea2430a3cb45f34ae877c6ab4e83f"

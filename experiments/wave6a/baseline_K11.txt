@@ -1,0 +1,64 @@
+=== Wave 6A baseline: K = 11, L_start = 70, d_list = (5, 6, 7, 8), F2 assertions ON ===
+  N_br(11) = 9.444121e+21; K_chi <= 0.7594; K_S2_mid <= 2.546
+  automaton: M_dyad(36,35) on L in [70,75], M_dyad(35,40) on L in [76,85], pure on [86,139], CW tail L >= 140
+  [CHECK] hole_transfer_sweep == upstream dyadic DP at L=70 (key 0): True
+  [CHECK] hole DP with K0=0 (nothing stripped) vs pure MGF at L=70, key 0: t=0.80:15.383/19.069 t=1.10:30.384/37.667 t=1.45:51.585/63.934 t=1.90:81.060/100.421 t=2.45:117.999/146.116 t=3.10:161.950/200.460 t=4.00:222.943/275.852 t=5.10:297.575/368.084 t=6.40:385.835/477.145
+  L= 70: C_Sel<=4.841 H0<=0.16854 xmax<=0.8473 rhs<=1.1667 margin>=-0.1667
+      shift=0.00579 unspl=1.296e-5 vA+T11=0.14059 (T11=0.10579) H0*Hmult=0.87447 (Hmult=5.18860) exc=0.12594 maj=0.01991 S2w=1.1311e+15 xmax=0.8473 ci=4 d*=8
+  L= 71: C_Sel<=4.823 H0<=0.16617 xmax<=0.8464 rhs<=1.1463 margin>=-0.1463
+      shift=0.00509 unspl=1.258e-5 vA+T11=0.14041 (T11=0.10574) H0*Hmult=0.85793 (Hmult=5.16316) exc=0.12372 maj=0.01910 S2w=1.6388e+15 xmax=0.8464 ci=4 d*=8
+  L= 72: C_Sel<=4.827 H0<=0.16400 xmax<=0.8456 rhs<=1.1364 margin>=-0.1364
+      shift=0.00561 unspl=1.223e-5 vA+T11=0.14028 (T11=0.10574) H0*Hmult=0.84843 (Hmult=5.17362) exc=0.12126 maj=0.02076 S2w=2.3735e+15 xmax=0.8456 ci=4 d*=8
+  L= 73: C_Sel<=4.822 H0<=0.16189 xmax<=0.8447 rhs<=1.1227 margin>=-0.1227
+      shift=0.00551 unspl=1.189e-5 vA+T11=0.14016 (T11=0.10574) H0*Hmult=0.83561 (Hmult=5.16169) exc=0.11882 maj=0.02253 S2w=3.4357e+15 xmax=0.8447 ci=4 d*=8
+  L= 74: C_Sel<=4.812 H0<=0.15987 xmax<=0.8439 rhs<=1.1120 margin>=-0.1120
+      shift=0.00541 unspl=1.156e-5 vA+T11=0.13997 (T11=0.10567) H0*Hmult=0.82484 (Hmult=5.15958) exc=0.11625 maj=0.02550 S2w=4.9718e+15 xmax=0.8439 ci=4 d*=8
+  L= 75: C_Sel<=4.841 H0<=0.15793 xmax<=0.8432 rhs<=1.1173 margin>=-0.1173
+      shift=0.00751 unspl=1.126e-5 vA+T11=0.13971 (T11=0.10552) H0*Hmult=0.82129 (Hmult=5.20040) exc=0.11360 maj=0.03518 S2w=7.1986e+15 xmax=0.8432 ci=4 d*=8
+  L= 76: C_Sel<=4.833 H0<=0.16441 xmax<=0.8474 rhs<=1.1384 margin>=-0.1384
+      shift=0.00738 unspl=1.096e-5 vA+T11=0.14983 (T11=0.11589) H0*Hmult=0.85204 (Hmult=5.18267) exc=0.12218 maj=0.00692 S2w=1.0412e+16 xmax=0.8474 ci=4 d*=8
+  L= 77: C_Sel<=4.827 H0<=0.16210 xmax<=0.8466 rhs<=1.1223 margin>=-0.1223
+      shift=0.00726 unspl=1.068e-5 vA+T11=0.14950 (T11=0.11566) H0*Hmult=0.83985 (Hmult=5.18135) exc=0.11972 maj=0.00596 S2w=1.5055e+16 xmax=0.8466 ci=4 d*=8
+  L= 78: C_Sel<=4.820 H0<=0.15987 xmax<=0.8458 rhs<=1.1045 margin>=-0.1045
+      shift=0.00714 unspl=1.041e-5 vA+T11=0.14921 (T11=0.11549) H0*Hmult=0.82584 (Hmult=5.16591) exc=0.11709 maj=0.00514 S2w=2.1763e+16 xmax=0.8458 ci=4 d*=8
+  L= 79: C_Sel<=4.815 H0<=0.15774 xmax<=0.8451 rhs<=1.0912 margin>=-0.0912
+      shift=0.00702 unspl=1.015e-5 vA+T11=0.14896 (T11=0.11534) H0*Hmult=0.81634 (Hmult=5.17527) exc=0.11438 maj=0.00446 S2w=3.1454e+16 xmax=0.8451 ci=4 d*=8
+  L= 80: C_Sel<=4.828 H0<=0.15570 xmax<=0.8440 rhs<=1.0729 margin>=-0.0729
+      shift=0.00691 unspl=9.903e-6 vA+T11=0.14873 (T11=0.11521) H0*Hmult=0.80173 (Hmult=5.14919) exc=0.11164 maj=0.00390 S2w=4.5449e+16 xmax=0.8440 ci=4 d*=8
+  L= 81: C_Sel<=4.799 H0<=0.15372 xmax<=0.8427 rhs<=1.0589 margin>=-0.0589
+      shift=0.00680 unspl=9.666e-6 vA+T11=0.14854 (T11=0.11511) H0*Hmult=0.79112 (Hmult=5.14654) exc=0.10900 maj=0.00344 S2w=6.5655e+16 xmax=0.8427 ci=4 d*=8
+  L= 82: C_Sel<=4.803 H0<=0.15183 xmax<=0.8416 rhs<=1.0459 margin>=-0.0459
+      shift=0.00669 unspl=9.438e-6 vA+T11=0.14834 (T11=0.11501) H0*Hmult=0.78139 (Hmult=5.14668) exc=0.10636 maj=0.00308 S2w=9.4823e+16 xmax=0.8416 ci=4 d*=8
+  L= 83: C_Sel<=4.792 H0<=0.15001 xmax<=0.8404 rhs<=1.0300 margin>=-0.0300
+      shift=0.00659 unspl=9.220e-6 vA+T11=0.14812 (T11=0.11488) H0*Hmult=0.76866 (Hmult=5.12422) exc=0.10379 maj=0.00282 S2w=1.3692e+17 xmax=0.8404 ci=4 d*=8
+  L= 84: C_Sel<=4.782 H0<=0.14825 xmax<=0.8393 rhs<=1.0184 margin>=-0.0184
+      shift=0.00649 unspl=9.010e-6 vA+T11=0.14790 (T11=0.11476) H0*Hmult=0.76010 (Hmult=5.12729) exc=0.10126 maj=0.00266 S2w=1.9766e+17 xmax=0.8393 ci=4 d*=8
+  L= 85: C_Sel<=4.790 H0<=0.14655 xmax<=0.8382 rhs<=1.0056 margin>=-0.0056
+      shift=0.00639 unspl=8.808e-6 vA+T11=0.14772 (T11=0.11466) H0*Hmult=0.75001 (Hmult=5.11797) exc=0.09886 maj=0.00260 S2w=2.8529e+17 xmax=0.8382 ci=4 d*=8
+  L= 86: C_Sel<=4.772 H0<=0.15660 xmax<=0.8423 rhs<=1.0889 margin>=-0.0889
+      shift=0.00630 unspl=8.614e-6 vA+T11=0.14752 (T11=0.11455) H0*Hmult=0.79893 (Hmult=5.10176) exc=0.13389 maj=0.00224 S2w=4.1169e+17 xmax=0.8423 ci=4 d*=8
+  L= 90: C_Sel<=4.829 H0<=0.14718 xmax<=0.8379 rhs<=1.0708 margin>=-0.0708
+      shift=0.00594 unspl=7.908e-6 vA+T11=0.17728 (T11=0.14462) H0*Hmult=0.76697 (Hmult=5.21125) exc=0.11937 maj=0.00118 S2w=1.7816e+18 xmax=0.8379 ci=4 d*=8
+  L= 96: C_Sel<=5.118 H0<=0.13270 xmax<=0.8306 rhs<=1.0722 margin>=-0.0722
+      shift=0.01095 unspl=7.023e-6 vA+T11=0.18997 (T11=0.15780) H0*Hmult=0.73690 (Hmult=5.55336) exc=0.09936 maj=0.03498 S2w=1.3697e+19 xmax=0.8306 ci=4 d*=8
+  L=100: C_Sel<=5.316 H0<=0.12609 xmax<=0.8272 rhs<=1.0423 margin>=-0.0423
+      shift=0.01040 unspl=6.526e-6 vA+T11=0.18880 (T11=0.15688) H0*Hmult=0.73206 (Hmult=5.80609) exc=0.09045 maj=0.02055 S2w=5.9260e+19 xmax=0.8272 ci=4 d*=8
+  L=105: C_Sel<=5.570 H0<=0.11360 xmax<=0.8201 rhs<=1.0155 margin>=-0.0155
+      shift=0.00979 unspl=5.986e-6 vA+T11=0.18740 (T11=0.15576) H0*Hmult=0.69632 (Hmult=6.12964) exc=0.11139 maj=0.01055 S2w=3.6824e+20 xmax=0.8201 ci=3 d*=8
+  L=110: C_Sel<=5.825 H0<=0.10729 xmax<=0.8167 rhs<=0.9944 margin>=0.0056
+      shift=0.00925 unspl=5.521e-6 vA+T11=0.18625 (T11=0.15487) H0*Hmult=0.69251 (Hmult=6.45511) exc=0.10094 maj=0.00541 S2w=2.2786e+21 xmax=0.8167 ci=3 d*=8
+  L=115: C_Sel<=6.080 H0<=0.10176 xmax<=0.8135 rhs<=0.9780 margin>=0.0220
+      shift=0.00876 unspl=5.117e-6 vA+T11=0.18503 (T11=0.15388) H0*Hmult=0.69000 (Hmult=6.78100) exc=0.09143 maj=0.00277 S2w=1.4045e+22 xmax=0.8135 ci=3 d*=8
+  L=120: C_Sel<=6.336 H0<=0.09689 xmax<=0.8105 rhs<=0.9655 margin>=0.0345
+      shift=0.00832 unspl=4.764e-6 vA+T11=0.18399 (T11=0.15305) H0*Hmult=0.68856 (Hmult=7.10701) exc=0.08315 maj=0.00142 S2w=8.6269e+22 xmax=0.8105 ci=3 d*=8
+  L=125: C_Sel<=6.591 H0<=0.09257 xmax<=0.8078 rhs<=0.9558 margin>=0.0442
+      shift=0.00792 unspl=4.453e-6 vA+T11=0.18300 (T11=0.15224) H0*Hmult=0.68807 (Hmult=7.43310) exc=0.07604 maj=0.00073 S2w=5.2816e+23 xmax=0.8078 ci=3 d*=8
+  L=130: C_Sel<=6.847 H0<=0.09017 xmax<=0.8052 rhs<=0.9514 margin>=0.0486
+      shift=0.00756 unspl=4.177e-6 vA+T11=0.18210 (T11=0.15153) H0*Hmult=0.69960 (Hmult=7.75924) exc=0.06177 maj=0.00037 S2w=3.2239e+24 xmax=0.8052 ci=3 d*=8
+  L=135: C_Sel<=7.102 H0<=0.08772 xmax<=0.8005 rhs<=0.9538 margin>=0.0462
+      shift=0.00722 unspl=3.930e-6 vA+T11=0.18132 (T11=0.15090) H0*Hmult=0.70920 (Hmult=8.08543) exc=0.05587 maj=0.00019 S2w=1.9623e+25 xmax=0.8005 ci=2 d*=8
+  L=139: C_Sel<=7.306 H0<=0.08670 xmax<=0.7988 rhs<=0.9597 margin>=0.0403
+      shift=0.00698 unspl=3.752e-6 vA+T11=0.18072 (T11=0.15042) H0*Hmult=0.72358 (Hmult=8.34641) exc=0.04824 maj=0.00011 S2w=8.3077e+25 xmax=0.7988 ci=2 d*=8
+  WORST finite slab: L=70, margin >= -0.1667
+  TAIL L>=140: C_Sel<=7.5945 K_S2<=2.497 xmax<=0.7991 H0<=0.08603 rhs<=1.0755 margin>=-0.0755 growth<=0.985001 d*=7
+[F2-AUDIT] polygon containment assertions: 6600 calls, max vertex |z|^2 = 0.8495590266, max vertex |(z-1/5)/(4/5)|^2 = 0.8145172291, violations = 0

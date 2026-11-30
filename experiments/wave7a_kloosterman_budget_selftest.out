@@ -1,0 +1,44 @@
+  DFI 1997 Thm 2         saving X^+0.020833  expected X^+0.020833  OK
+  BC 2018 Thm 1          saving X^+0.050000  expected X^+0.050000  OK
+  DRZ 2026 Thm 1.1       saving X^+0.062500  expected X^+0.062500  OK
+  Pascadi Thm 3.10       saving X^+0.050000  expected X^+0.050000  OK
+  Pascadi Thm 4.7        saving X^+0.083333  expected X^+0.083333  OK
+  Pascadi Thm 4.7*       saving X^+0.083333  expected X^+0.083333  OK
+  Pascadi Thm 4.7 at A = N^0.0250: N^{1/12}A^{1/3} reproduced: True
+  Pascadi Thm 4.7 at A = N^0.0714: N^{1/12}A^{1/3} reproduced: True
+  DRZ Thm 3.2 at A = N^0.0250: t = 0.946875 vs Thm 1.1 0.946875  OK
+  DRZ Thm 3.2 at A = N^0.1000: t = 0.975000 vs Thm 1.1 0.975000  OK
+M = x^0.6, N = x^0.5, A = x^0.1, |vartheta| = x^1.0;  l^2 trivial bound x^0.600000
+  DFI 1997 Thm 2         [single index a = th*a       ]  bound x^0.550000   saving x^+0.050000
+  BC 2018 Thm 1          [any th, A                   ]  bound x^0.570000   saving x^+0.030000
+  DRZ 2026 Thm 1.1       [th = 1, A <= X^{1/10}       ]  out of range
+  DRZ 2026 Thm 3.2       [th = 1, A < min(N,L)^2      ]  out of range
+  Wright I Thm 2.1       [denominator nR, M << N^2    ]  bound x^0.580000   saving x^+0.020000
+  Wright II Thm 2.1      [subdyadic, eta = 0          ]  bound x^0.570000   saving x^+0.030000
+  Pascadi Thm 3.10       [Weil only                   ]  bound x^0.600000   saving x^+0.000000
+  Pascadi Thm 4.7        [spectral, th = 7/64         ]  bound x^0.600000   saving x^+0.000000
+  Pascadi Thm 4.7*       [spectral, theta-free        ]  bound x^0.600000   saving x^+0.000000
+  CONJECTURE DFI         [square-root cancellation    ]  bound x^0.300000   saving x^+0.300000
+scan of log_x|vartheta| with M = x^1.0, N = x^1.0, A = x^0.0
+         v   index/MN  DFI 1997 Thm  BC 2018 Thm   DRZ 2026 Thm  DRZ 2026 Thm  Wright I Thm  Wright II Th  Pascadi Thm   Pascadi Thm   Pascadi Thm   CONJECTURE D
+    0.0000    -2.0000       0.02083       0.05000       0.06250       0.06250       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.1176    -1.8824       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.2353    -1.7647       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.3529    -1.6471       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.4706    -1.5294       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.5882    -1.4118       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.7059    -1.2941       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.8235    -1.1765       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    0.9412    -1.0588       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    1.0588    -0.9412       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    1.1765    -0.8235       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    1.2941    -0.7059       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08333       0.08333       0.50000
+    1.4118    -0.5882       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.08088       0.08088       0.50000
+    1.5294    -0.4706       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.07721       0.07721       0.50000
+    1.6471    -0.3529       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.07353       0.07353       0.50000
+    1.7647    -0.2353       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.06888       0.06985       0.50000
+    1.8824    -0.1176       0.02083       0.05000             -             -       0.05000       0.05000       0.05000       0.05882       0.05882       0.50000
+    2.0000     0.0000       0.02083       0.05000             -             -       0.05000       0.05000       0.00000       0.00000       0.00000       0.50000
+  (entries are the saving exponents over the l^2 trivial bound; '-' = out of range;
+   DFI has no separate multiplier -- its index is the single integer th*a; DRZ is stated for
+   th = 1 only, so its rows are constant in this scan)

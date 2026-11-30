@@ -1,0 +1,25 @@
+==============================================================================
+Wave 3 / T2 : central Goldbach exceptional set -- numerical stress test
+==============================================================================
+C2 = prod_{p>2} (1 - 1/(p-1)^2) = 0.660163   (tail ~ 1 + O(1/(X log X)))
+[A] X=4000, K=8: identity H = R - 2*#{p<n/3} - [n/2 prime]: OK (0 bad);  block lower bound: OK (0 bad, 6 blocks)
+
+[B] empirical exceptional sets and major-arc margin
+          X   E_c     E   min H   max|m_c|/maj_c   max|m_f|/maj_f   min H/maj_c
+       2500     0     0      14            0.482            0.405         0.518
+       5000     0     0      24            0.416            0.400         0.584
+      10000     0     0      46            0.425            0.372         0.575
+      20000     0     0      80            0.412            0.361         0.588
+
+[C] fourth-moment route, block version (K=8)
+    X=  4000: blocks= 6  actual zeros=  0  sum|minor|^2=   2.549e+08  min major=   1104.28  Bessel bound= 2.090e+02  max|minor|/major=0.538
+    X= 10000: blocks= 6  actual zeros=  0  sum|minor|^2=   2.000e+09  min major=   2754.69  Bessel bound= 2.635e+02  max|minor|/major=0.512
+    X= 20000: blocks= 6  actual zeros=  0  sum|minor|^2=   1.131e+10  min major=   5511.53  Bessel bound= 3.724e+02  max|minor|/major=0.472
+
+[C'] unrestricted control (single convolution, FFT)
+    X=  4000: zeros=  0  sum|minor|^2=   1.573e+09  min major=   5291.87  Bessel bound= 5.619e+01
+    X= 10000: zeros=  0  sum|minor|^2=   1.461e+10  min major=  13213.83  Bessel bound= 8.366e+01
+    X= 20000: zeros=  0  sum|minor|^2=   8.523e+10  min major=  26425.01  Bessel bound= 1.221e+02
+
+(13.4s)
+exit=0

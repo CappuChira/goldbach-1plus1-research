@@ -1,0 +1,50 @@
+﻿=== Certifying All-Range Explicit Linnik-Goldbach v3 (K = 12, Elementary Zero-Float) ===
+Strict zero-float compliance: Decimal(FloatOperation=TRAP) + Fraction + exact scaled int; ZERO `import math`.
+[PASS] Fejer-3 Universal Disk SOS Identity (Q-verified deg<=8) & W_L(s) correlation lemma (L=10..140)
+2*C2 bounds: [1.31973980, 1.32040067], C0*R0 < 1.2790 (Platt-Trudgian)
+Amberger (2026) zero-black-box C_E2 <= 19.8665 (C_row_dir <= 1.0000)
+sin^2(pi*t/N) * Laplace(a=6/5): ||hat_phi||_1 <= 2.006924, restricted-delta Mellin (M0, M1, M2) <= (0.5789, 1.4814, 6.6966)
+Precomputed S_ex (Q_ex=2000, 810 odd sqfree moduli) & D1=20000 (sing_tail_D1 <= 0.00597)
+
+--- 1. Effective Asymptotic GRH Benchmarks (Li-Liu Signed Polynomial on D_{25/32}) ---
+  Explicit Prop 5.2 directional net on D_{25/32} (rho=3466/10000): m = 460 pairs, C_net <= 2.259e+3
+  Pure Effective GRH K=6 (C_1=8.0, a=3/20, b=2/25, self-contained S_ex(105) T_11<=0.02476):
+    H <= 0.11452, vAv <= 0.05273, lhs <= 0.51307 < rhs >= 0.59290 (margin >= 0.07983) => PASS
+  Informational Lichtman K=5 (C_1=6.7814, a=1/4, b=1/16, c=1/8, tau=2, Li-Liu Lem 4.2):
+    H <= 0.68521, lhs <= 2.40181 < rhs >= 2.40625 (margin >= 0.00444) => PASS
+
+--- 2. All-Range Explicit Certification: K = 8 (Fejer-3 a=1/5, c=101/800, Strict Group-1) ---
+  Binary Goldbach Bridge [28, N_br(12)]: N_br(12) = 1.179980e+21 (exact 1179979934698983915520)
+  c * N_br(12) = 148972466755746719334.4 > 2^71 = 2361183241434822606848 => L >= 67 for ALL N > N_br(12)!
+  Coverage: L in [67, 75] (M_dyad(36,35)), L in [76, 85] (M_dyad(35,40)), L in [86, 139] (pure B=12), + CW tail L >= 140
+  Weil-Cosine + h_T(U) zero-sum K_chi (monotone-safe for ALL L >= 67): <= 0.7558
+  B=12 scaled-int (2^60) Fejer-3 automaton & Collatz-Wielandt tail built
+  Uniform mid-regime (L >= 96) minor-arc coeff: K_S2 <= 2.523
+
+=== Exhaustive Uniform Slab Verification for Certified K = 8 (L = 67..139) ===
+  L= 67 (4 sub, Qex=2000, d*= 5): C_Sel<=4.871(z=12000), H0<=0.3206, lhs>=1.0000 > rhs<=2.0177 (margin>=-1.0177) PASS
+      breakdown: shift=0.00396 unspl=2.903e-4 vA+T11=0.15932 (T11=0.10605) H0*Hmult=1.67120 (Hmult=5.21380) exc=0.15900 maj=0.02388 S2w=3.6866e+14 xmax=0.8512 ci=4
+  L= 68 (4 sub, Qex=2000, d*= 5): C_Sel<=4.852(z=12000), H0<=0.3162, lhs>=1.0000 > rhs<=1.9874 (margin>=-0.9874) PASS
+      breakdown: shift=0.00391 unspl=2.835e-4 vA+T11=0.15900 (T11=0.10591) H0*Hmult=1.64929 (Hmult=5.21706) exc=0.15301 maj=0.02192 S2w=5.3474e+14 xmax=0.8497 ci=4
+  L= 69 (4 sub, Qex=2000, d*= 5): C_Sel<=4.855(z=12000), H0<=0.3123, lhs>=1.0000 > rhs<=1.9561 (margin>=-0.9561) PASS
+      breakdown: shift=0.00383 unspl=2.771e-4 vA+T11=0.15875 (T11=0.10582) H0*Hmult=1.62433 (Hmult=5.20266) exc=0.14828 maj=0.02060 S2w=7.7490e+14 xmax=0.8483 ci=4
+  L= 70 (4 sub, Qex=2000, d*= 5): C_Sel<=4.843(z=18000), H0<=0.3090, lhs>=1.0000 > rhs<=1.9310 (margin>=-0.9310) PASS
+      breakdown: shift=0.00377 unspl=2.709e-4 vA+T11=0.15854 (T11=0.10578) H0*Hmult=1.60299 (Hmult=5.18925) exc=0.14548 maj=0.01993 S2w=1.1226e+15 xmax=0.8473 ci=4
+  L= 71 (6 sub, Qex=2000, d*= 5): C_Sel<=4.823(z=18000), H0<=0.3061, lhs>=1.0000 > rhs<=1.9047 (margin>=-0.9047) PASS
+      breakdown: shift=0.00330 unspl=2.650e-4 vA+T11=0.15836 (T11=0.10574) H0*Hmult=1.58013 (Hmult=5.16316) exc=0.14348 maj=0.01911 S2w=1.6253e+15 xmax=0.8463 ci=4
+  L= 72 (4 sub, Qex=2000, d*= 5): C_Sel<=4.827(z=24000), H0<=0.3034, lhs>=1.0000 > rhs<=1.8938 (margin>=-0.8938) PASS
+      breakdown: shift=0.00364 unspl=2.593e-4 vA+T11=0.15819 (T11=0.10574) H0*Hmult=1.56953 (Hmult=5.17362) exc=0.14135 maj=0.02076 S2w=2.3540e+15 xmax=0.8455 ci=4
+  Worst finite slab across ALL L in [67, 139]: L=67, margin >= -1.0177 PASS
+
+--- 3. Asymptotic Tail Verification for ALL L >= 140 (N >= (800/101) * 2^140) ---
+  C_Sel(N >= N_140) <= 7.5945, K_S2_tail <= 2.474, maj_err_tail <= 0.000077, unspl <= 1.02e-4
+  Collatz-Wielandt max growth/step <= 0.985001 (< 1 => strictly decreasing for ALL L >= 140!)
+  L >= 140 uniform (d*=5): xmax<=0.800, H0<=0.19066, vA_tail<=0.2762, lhs >= 1.0000 > rhs <= 2.0515 (margin >= -1.0515) PASS
+
+--- 4. Certified Checkpoint Summary (Scale 10^4, Outward Rounded) ---
+  L= 67 (K=8, d*=5): lhs>=1.0000, rhs<=2.0177, margin>=-1.0177
+  L= 67 (K=8, worst): worst finite slab margin>=-1.0177
+  L=139 (K=8, d*=5): lhs>=1.0000, rhs<=1.8938, margin>=-0.8938
+  L=140 (K=8, tail, d*=5): lhs>=1.0000, rhs<=2.0515, margin>=-1.0515, growth<=0.985001
+  L=  0 (K= 6, eff-GRH): rhs>=0.5929, lhs<=0.5131, margin>=0.0798
+  L=  0 (K= 5, Lichtman): rhs>=2.4062, lhs<=2.4019, margin>=0.0044

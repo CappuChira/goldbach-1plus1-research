@@ -1,0 +1,44 @@
+﻿=== Certifying All-Range Explicit Linnik-Goldbach v3 (K = 12, Elementary Zero-Float) ===
+Strict zero-float compliance: Decimal(FloatOperation=TRAP) + Fraction + exact scaled int; ZERO `import math`.
+[PASS] Fejer-3 Universal Disk SOS Identity (Q-verified deg<=8) & W_L(s) correlation lemma (L=10..140)
+2*C2 bounds: [1.31973980, 1.32040067], C0*R0 < 1.2790 (Platt-Trudgian)
+Amberger (2026) zero-black-box C_E2 <= 19.8665 (C_row_dir <= 1.0000)
+sin^2(pi*t/N) * Laplace(a=6/5): ||hat_phi||_1 <= 2.006924, restricted-delta Mellin (M0, M1, M2) <= (0.5789, 1.4814, 6.6966)
+Precomputed S_ex (Q_ex=2000, 810 odd sqfree moduli) & D1=20000 (sing_tail_D1 <= 0.00597)
+
+--- 1. Effective Asymptotic GRH Benchmarks (Li-Liu Signed Polynomial on D_{25/32}) ---
+  Explicit Prop 5.2 directional net on D_{25/32} (rho=3466/10000): m = 460 pairs, C_net <= 2.259e+3
+  Pure Effective GRH K=6 (C_1=8.0, a=3/20, b=2/25, self-contained S_ex(105) T_11<=0.02476):
+    H <= 0.11452, vAv <= 0.05273, lhs <= 0.51307 < rhs >= 0.59290 (margin >= 0.07983) => PASS
+  Informational Lichtman K=5 (C_1=6.7814, a=1/4, b=1/16, c=1/8, tau=2, Li-Liu Lem 4.2):
+    H <= 0.68521, lhs <= 2.40181 < rhs >= 2.40625 (margin >= 0.00444) => PASS
+
+--- 2. All-Range Explicit Certification: K = 12 (Fejer-3 a=1/5, c=101/800, Strict Group-1) ---
+  Binary Goldbach Bridge [28, N_br(12)]: N_br(12) = 1.888885e+22 (exact 18888854245460153466880)
+  c * N_br(12) = 2384717848489344375193.6 > 2^71 = 2361183241434822606848 => L >= 71 for ALL N > N_br(12)!
+  Coverage: L in [71, 75] (M_dyad(36,35)), L in [76, 85] (M_dyad(35,40)), L in [86, 139] (pure B=12), + CW tail L >= 140
+  Weil-Cosine + h_T(U) zero-sum K_chi (monotone-safe for ALL L >= 71): <= 0.7577
+  B=12 scaled-int (2^60) Fejer-3 automaton & Collatz-Wielandt tail built
+  Uniform mid-regime (L >= 96) minor-arc coeff: K_S2 <= 2.535
+
+=== Exhaustive Uniform Slab Verification for Certified K = 12 (L = 71..139) ===
+  L= 71 (6 sub, Qex=2000, d*= 9): C_Sel<=4.822(z=18000), H0<=0.1355, lhs>=1.0000 > rhs<=0.9745 (margin>=0.0255) PASS
+      breakdown: shift=0.00573 unspl=4.534e-6 vA+T11=0.13630 (T11=0.10576) H0*Hmult=0.69929 (Hmult=5.16265) exc=0.11407 maj=0.01910 S2w=1.6313e+15 xmax=0.8464 ci=4
+  Worst finite slab across ALL L in [71, 139]: L=71, margin >= 0.0255 PASS
+[AUDIT] polygon cap hits (segments where min(1,.) was applied): 0
+[AUDIT] max polygon vertex |z|^2 over all calls: 0.83175521
+
+--- 3. Asymptotic Tail Verification for ALL L >= 140 (N >= (800/101) * 2^140) ---
+  C_Sel(N >= N_140) <= 7.5945, K_S2_tail <= 2.486, maj_err_tail <= 0.000077, unspl <= 6.16e-8
+  Collatz-Wielandt max growth/step <= 0.985001 (< 1 => strictly decreasing for ALL L >= 140!)
+  L >= 140 uniform (d*=8): xmax<=0.800, H0<=0.06455, vA_tail<=0.2405, lhs >= 1.0000 > rhs <= 0.8755 (margin >= 0.1245) PASS
+
+--- 4. Certified Checkpoint Summary (Scale 10^4, Outward Rounded) ---
+  L= 71 (K=12, d*=9): lhs>=1.0000, rhs<=0.9745, margin>=0.0255
+  L= 71 (K=12, worst): worst finite slab margin>=0.0255
+  L=139 (K=12, d*=9): lhs>=1.0000, rhs<=0.9745, margin>=0.0255
+  L=140 (K=12, tail, d*=8): lhs>=1.0000, rhs<=0.8755, margin>=0.1245, growth<=0.985001
+  L=  0 (K= 6, eff-GRH): rhs>=0.5929, lhs<=0.5131, margin>=0.0798
+  L=  0 (K= 5, Lichtman): rhs>=2.4062, lhs<=2.4019, margin>=0.0044
+
+ALL ASSERTIONS PASSED WITH EXIT CODE 0.

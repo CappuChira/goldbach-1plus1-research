@@ -1,0 +1,123 @@
+========================================================================================================
+[1] Medium-chart modulus ceiling T_*(theta)   (exact rational LP, 4 variables, 9 tests + x >= 0)
+========================================================================================================
+    dual certificate (reg2) + 2*(diagonal):  5n + q + 6s + 6r <= 4 - h2,  i.e. 6T + 5(n-q) <= 4 - h2
+    => T <= (4 - h2)/6 = 5/8 - theta/6   (h2 = theta + 1/4)
+         theta       T_* (LP)    5/8-theta/6  match        4/T_*  Weil slack  active set at the optimum
+          7/64        233/384        233/384     OK     6.592275    0.073828  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+      105/1024      1245/2048      1245/2048     OK     6.579920    0.070410  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+        49/512      1871/3072      1871/3072     OK     6.567611    0.066992  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+       91/1024      3749/6144      3749/6144     OK     6.555348    0.063574  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+        21/256        313/512        313/512     OK     6.543131    0.060156  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+       77/1024      3763/6144      3763/6144     OK     6.530959    0.056738  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+        35/512      1885/3072      1885/3072     OK     6.518833    0.053320  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+       63/1024      1259/2048      1259/2048     OK     6.506751    0.049902  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+         7/128        473/768        473/768     OK     6.494715    0.046484  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+       49/1024      3791/6144      3791/6144     OK     6.482722    0.043066  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+        21/512       633/1024       633/1024     OK     6.470774    0.039648  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+       35/1024      3805/6144      3805/6144     OK     6.458870    0.036230  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+         7/256       953/1536       953/1536     OK     6.447009    0.032813  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+       21/1024      1273/2048      1273/2048     OK     6.435192    0.029395  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+         7/512      1913/3072      1913/3072     OK     6.423419    0.025977  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+        7/1024      3833/6144      3833/6144     OK     6.411688    0.022559  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+             0            5/8            5/8     OK     6.400000    0.019141  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h1
+           1/5         71/120         71/120     OK     6.760563    0.119141  q <= n, diagonal 2n+s+2r, regular h2, n>=0
+          3/16          19/32          19/32     OK     6.736842    0.112891  q <= n, diagonal 2n+s+2r, regular h2, n>=0
+           1/8          29/48          29/48     OK     6.620690    0.081641  q <= n, Weil n+5q/2+3(s+r), diagonal 2n+s+2r, regular h2
+    Kim--Sarnak check: T_*(7/64) = 233/384 (printed), price floor 4/T_* = 384*4/233 = 6.592275
+    Ramanujan--Petersson limit: T_*(0) = 5/8, price floor 6.4  (Weil test 1/10 + 3T = 1.975 < 1021/512 = 1.994141 still strict)
+    Note: T_* is a supremum, not attained: at theta = 0 the diagonal and BOTH regular tests are tight.
+
+========================================================================================================
+[2] Minimal reachable exponent a(theta)  (d = d_m certified, three price models)
+========================================================================================================
+    d_m = 2.09835705480041   k_fin = 6.75781447950083   headline a = 173307428661835795213/100000000000000000000
+    check: 1 + exp(-d_m/k_fin) in [1.733074286618357952, 1.733074286618357952]  (printed 1.73307428661835795213)
+         theta        T_*    k floor        a floor       a scaled       a excess  T_eff scaled
+          7/64   0.606771   6.592275    1.727380565    1.733074287    1.733074287      0.591907
+      105/1024   0.607910   6.579920    1.726945957    1.732647003    1.732657486      0.593019
+        49/512   0.609049   6.567611    1.726511608    1.732219968    1.732240960      0.594130
+       91/1024   0.610189   6.555348    1.726077519    1.731793182    1.731824709      0.595242
+        21/256   0.611328   6.543131    1.725643689    1.731366644    1.731408733      0.596353
+       77/1024   0.612467   6.530959    1.725210118    1.730940356    1.730993032      0.597464
+        35/512   0.613607   6.518833    1.724776807    1.730514315    1.730577605      0.598576
+       63/1024   0.614746   6.506751    1.724343754    1.730088523    1.730162453      0.599687
+         7/128   0.615885   6.494715    1.723910960    1.729662980    1.729747575      0.600799
+       49/1024   0.617025   6.482722    1.723478425    1.729237684    1.729332970      0.601910
+        21/512   0.618164   6.470774    1.723046148    1.728812636    1.728918639      0.603021
+       35/1024   0.619303   6.458870    1.722614129    1.728387836    1.728504582      0.604133
+         7/256   0.620443   6.447009    1.722182369    1.727963284    1.728090798      0.605244
+       21/1024   0.621582   6.435192    1.721750866    1.727538979    1.727677287      0.606356
+         7/512   0.622721   6.423419    1.721319622    1.727114921    1.727264048      0.607467
+        7/1024   0.623861   6.411688    1.720888635    1.726691111    1.726851082      0.608579
+             0   0.625000   6.400000    1.720457905    1.726267547    1.726438389      0.609690
+
+========================================================================================================
+[3] What would a = 1.6 / 1.5 / 1.1 / 1.01 require?   (d = d_m unless stated)
+========================================================================================================
+           a     k needed   T_eff=4/k  vs floor 6.4   d needed at T_*=5/8
+     173/100     6.667574    0.599918     +0.267574              2.014149
+       43/25     6.387614    0.626212     -0.012386              2.102426
+       17/10     5.883108    0.679913     -0.516892              2.282720
+         8/5     4.107776    0.973763     -2.292224              3.269284
+         3/2     3.027289    1.321314     -3.372711              4.436142
+       11/10     0.911305    4.389310     -5.488695             14.736545
+     101/100     0.455652    8.778621     -5.944348             29.473089
+    (a = 1.5 needs T_eff = 1.32 > 1: impossible at ANY distribution level; a = 1.6 needs T_eff = 0.974.)
+    a -> 1: k log(1/b) diverges; with k >= 6.4 the margin d_m - k log(1/b) is positive only for
+        b =  0.72: 6.4*log(1/b) =     2.102426   margin =    -0.004069
+        b =   0.5: 6.4*log(1/b) =     4.436142   margin =    -2.337785
+        b =   0.1: 6.4*log(1/b) =    14.736545   margin =   -12.638188
+        b =  0.01: 6.4*log(1/b) =    29.473089   margin =   -27.374732
+
+========================================================================================================
+[4] First-prime cutoff L = 1/4 and its price  (theta-independent: the obstruction already drops h1)
+========================================================================================================
+    With two mandatory first primes of exponent x, y > 1/4 (so their sum x+y > 1/2 > n <= 1/4):
+      q < n forces Q1 to stay empty unless the medium variable is a union (then n >= 757/2000 > 3/8);
+      with Q1 empty, both primes in Q2 violate n+q+5s+2r < 2 (s > 1/2), both in Q3 violate
+      2n+s+2r < 1 (2r > 1/2 is fine, but r > 1/2 forces 2r > 1), one in each gives 2n+s+2r > 1.
+    => the obstruction uses only q < n, 2n+s+2r < 1, n+q+5s+2r < 2, i.e. h1 = 0: L = 1/4 for every theta.
+    price of the extension: Delta = 16{-1/2 log^2(1-u) + log u log(1-u) + Li2(u)}, u = 1 - (19/96)/(1/4) = 5/24
+      certified: 8.951821883781004 < Delta < 8.951821883798626   (printed 8.951821883791215991824519..520)
+
+========================================================================================================
+[5] Phase diagram (theta, T) -> a = 1 + exp(-d_m * T / 4);  '#' = outside the medium-chart ceiling
+========================================================================================================
+    theta \ T  0.500 0.550 0.600 0.650 0.700 0.750 0.800 0.850 0.900 0.950 1.000
+      0.10938  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.09570  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.08203  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.06836  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.05469  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.04102  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.02734  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.01367  1.769 1.759 1.749 1.740 1.730     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+      0.00000  1.769 1.759 1.749 1.740 1.730 1.720     #     #     #     #     #     #     #     #     #     #     #     #     #     #     #
+    iso-a levels:  a=1.8: T=0.4254   a=1.75: T=0.5484   a=1.73: T=0.5999   a=1.72: T=0.6262   a=1.7: T=0.6799   a=1.6: T=0.9738   a=1.5: T=1.3213
+    reading: the whole feasible band T <= T_*(theta) <= 5/8 sits above a = 1.7205; the 1.6 and 1.5
+    iso-lines (T = 0.974, 1.322) lie outside even the theta = 0 ceiling, and 1.5 beyond T = 1 itself.
+
+========================================================================================================
+[6] Does the coefficient d also improve when theta -> 0?  (envelope from the paper's own ablation table)
+========================================================================================================
+    d(joint, K_r) = K_r log(1/(a-1)) = 2.074368777   (printed 2.07436877741)
+    d(no-ordinary)                     = 2.026135080   -> the entire ordinary one-mark Hecke
+    improvement is worth Delta d <= 0.048234 (Delta a = 0.005268 at T_eff = 0.5916).
+    Under theta -> 0 the ordinary one-mark cap (eq. hecke-ordinary-cap)
+      lambda(KS) = min{0.595, (1+l)/2, 1-7/128-3h/2, 1-23/128-h, (32-17h)/39} - 1e-4
+      lambda(0)  = min{0.595, (1+l)/2, 1-3h/2, 7/8-h} - 1e-4,   25/128 <= l < h <= 0.279,
+    so the cap rises only on h > 0.2335 (and by at most 0.055); the whole theta-gain of d is therefore
+    bounded by the KS gain above.  Optimistic envelope:
+      d = d_m (no gain)                -> a(theta = 0, floor price 6.4) = 1.720458
+      d = d_m + 0.0483 (full KS gain)  -> a(theta = 0, floor price 6.4) = 1.715049
+    (heuristic envelope, not a theorem: it assumes the ordinary one-mark term carries all theta-dependence of d.)
+
+    SVG phase diagram written to D:/hajimi/workspaces/job_m78_wave6b_fricke_hecke_and_shift_tools/job_m78_wave6b_fricke_hecke_and_shift_tools_att_1/out/previews/wave6b_phase_diagram.svg
+
+VERDICT (experiment B): removing the whole exceptional-spectrum loss (theta: 7/64 -> 0, i.e. assuming
+Ramanujan--Petersson) lifts the medium-chart ceiling only from 233/384 to 5/8 and lowers the price floor
+from 6.5923 to 6.4; with the certified Chen coefficient d_m the programme stops at a = 1.7205 (floor)
+or 1.7261 (physical-tree price).  GRH does not enter any exponent of this architecture.  1.6 would need
+level 0.974, 1.5 level 1.32 > 1: the wall is the linear-sieve price 4/T together with the finite
+coefficient d, i.e. the parity barrier, not the exceptional spectrum.

@@ -1,0 +1,30 @@
+{
+  "su_chatgpt_1p73789": {
+    "name": "Su-ChatGPT 1+1.73789 (bill137sxj/goldbach-1-plus-1.74695 @3ad33a5): Li lower 205535/100000 vs Chan-type upper 205531/100000, r^100000 <= q^73789",
+    "target": "1+1.73789", "mode": "budget",
+    "phi": "4/205535",
+    "cost": {"kind": "li_liu_t3", "a": "173789/100000", "sweep": true},
+    "parity_floor": "2"
+  },
+  "su_chatgpt_1p74695": {
+    "name": "Su-ChatGPT 1+1.74695 (Goldbach174695.lean): Li lower 1972790/1000000 vs upper 1972786/1000000, r^20000 <= q^14939",
+    "target": "1+1.74695", "mode": "budget",
+    "phi": "4/1972790",
+    "cost": {"kind": "li_liu_t3", "a": "174695/100000", "sweep": true},
+    "parity_floor": "2"
+  },
+  "su_chatgpt_1p73808": {
+    "name": "Su-ChatGPT 1+1.73808: normalized liminf 10554391267/2250000000000000 (> 4.69e-6), r^6250 <= q^4613",
+    "target": "1+1.73808", "mode": "budget",
+    "phi": "10554391267/2250000000000000",
+    "cost": {"kind": "li_liu_t3", "a": "173808/100000", "sweep": true},
+    "parity_floor": "2"
+  },
+  "su_chatgpt_1p738173": {
+    "name": "Su-ChatGPT 1+1.738173: normalized liminf 7145641267/2250000000000000 (> 3.17e-6), r^1000000 <= q^738173",
+    "target": "1+1.738173", "mode": "budget",
+    "phi": "7145641267/2250000000000000",
+    "cost": {"kind": "li_liu_t3", "a": "1738173/1000000", "sweep": true},
+    "parity_floor": "2"
+  }
+}

@@ -1,0 +1,265 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "project": "parity_nogo",
+   "check": "scan",
+   "ok": true,
+   "detail": "15 library files, 0 forbidden-token hits"
+  },
+  {
+   "project": "parity_nogo",
+   "check": "build",
+   "ok": true,
+   "detail": "exit=0  8.4s  17 jobs"
+  },
+  {
+   "project": "parity_nogo",
+   "check": "axioms",
+   "ok": true,
+   "detail": "20 declarations, 0 non-standard, sha=b181d36524260d7d"
+  },
+  {
+   "project": "parity_nogo",
+   "check": "negative",
+   "ok": true,
+   "detail": "3/3 tampered claims rejected by the kernel"
+  },
+  {
+   "project": "parity_nogo",
+   "check": "certs",
+   "ok": true,
+   "detail": "8/8 emitted LP certificates kernel-checked"
+  },
+  {
+   "project": "parity_nogo",
+   "check": "baseline",
+   "ok": true,
+   "detail": "no drift vs recorded baseline"
+  },
+  {
+   "project": "fejer3_bridge",
+   "check": "scan",
+   "ok": true,
+   "detail": "4 library files, 0 forbidden-token hits"
+  },
+  {
+   "project": "fejer3_bridge",
+   "check": "build",
+   "ok": true,
+   "detail": "exit=0  4.9s  11 jobs"
+  },
+  {
+   "project": "fejer3_bridge",
+   "check": "axioms",
+   "ok": true,
+   "detail": "10 declarations, 0 non-standard, sha=ba2a495d75a142ec"
+  },
+  {
+   "project": "fejer3_bridge",
+   "check": "negative",
+   "ok": true,
+   "detail": "4/4 tampered claims rejected by the kernel"
+  },
+  {
+   "project": "fejer3_bridge",
+   "check": "baseline",
+   "ok": true,
+   "detail": "no drift vs recorded baseline"
+  },
+  {
+   "project": "cel_swar",
+   "check": "scan",
+   "ok": true,
+   "detail": "12 library files, 0 forbidden-token hits"
+  },
+  {
+   "project": "cel_swar",
+   "check": "build",
+   "ok": true,
+   "detail": "exit=0  27.4s  17 jobs"
+  },
+  {
+   "project": "cel_swar",
+   "check": "axioms",
+   "ok": true,
+   "detail": "25 declarations, 0 non-standard, sha=dcb6a6f43bfc456d"
+  },
+  {
+   "project": "cel_swar",
+   "check": "negative",
+   "ok": true,
+   "detail": "4/4 tampered claims rejected by the kernel"
+  },
+  {
+   "project": "cel_swar",
+   "check": "baseline",
+   "ok": true,
+   "detail": "no drift vs recorded baseline"
+  },
+  {
+   "project": "clpf_floor",
+   "check": "scan",
+   "ok": true,
+   "detail": "3 library files, 0 forbidden-token hits"
+  },
+  {
+   "project": "clpf_floor",
+   "check": "build",
+   "ok": true,
+   "detail": "exit=0  3.7s  9 jobs"
+  },
+  {
+   "project": "clpf_floor",
+   "check": "axioms",
+   "ok": true,
+   "detail": "7 declarations, 0 non-standard, sha=251c8eb09496930d"
+  },
+  {
+   "project": "clpf_floor",
+   "check": "negative",
+   "ok": true,
+   "detail": "3/3 tampered claims rejected by the kernel"
+  },
+  {
+   "project": "clpf_floor",
+   "check": "baseline",
+   "ok": true,
+   "detail": "no drift vs recorded baseline"
+  },
+  {
+   "project": "auditor",
+   "check": "list",
+   "ok": true,
+   "detail": "9 built-in cases"
+  },
+  {
+   "project": "auditor",
+   "check": "all",
+   "ok": true,
+   "detail": "exit=0  4.9s  9 reports, 8 exact LP certificates re-checked"
+  },
+  {
+   "project": "auditor",
+   "check": "baseline",
+   "ok": true,
+   "detail": "verdicts / c* / LP optima / parity gaps match the recorded baseline"
+  },
+  {
+   "project": "auditor",
+   "check": "emit",
+   "ok": true,
+   "detail": "8/8 re-emitted certificates byte-identical to parity_nogo/certs"
+  },
+  {
+   "project": "auditor",
+   "check": "lean",
+   "ok": true,
+   "detail": "auditor --lean-check: kernel accepted the certificate"
+  }
+ ],
+ "baseline": {
+  "auditor": {
+   "huang_li_ehmu": {
+    "c_star": "499519023594000000000000/762238922334612828329557",
+    "gap_multiple": null,
+    "lp_objective": "-762238922334612828329557/500000000000000000000000",
+    "sigma2_star": null,
+    "verdict": "NO-GO (c* = 0.655331 < 1: with the single-prime weight raised to 1 the A-term cannot pay for the cover)"
+   },
+   "huang_li_ehmu_switching": {
+    "c_star": "499519023594000000000000/762238922334612828329557",
+    "gap_multiple": "31872443962000000000000/164793759645251978863163",
+    "lp_objective": "-834244287542748021136837/1000000000000000000000000",
+    "sigma2_star": [
+     "164793759645251978863163/15936221981000000000000",
+     "164793759645251978863163/15936221970000000000000"
+    ],
+    "verdict": "NO-GO (no upper-bound sieve on part of the P2 range: s <= 1 at the declared level)"
+   },
+   "li_liu_1p9": {
+    "c_star": null,
+    "gap_multiple": null,
+    "lp_objective": null,
+    "sigma2_star": null,
+    "verdict": "NO-COST (margin positive for every slack)"
+   },
+   "perfect_type2": {
+    "c_star": "9907/16012",
+    "gap_multiple": "15936221981/2860000000",
+    "lp_objective": "-49249/50000",
+    "sigma2_star": [
+     "5720000000/15936221981",
+     "572000000/1593622197"
+    ],
+    "verdict": "NO-GO (balance <= 0 under the declared slack rule)"
+   },
+   "perfect_type2_u1": {
+    "c_star": "9907/16012",
+    "gap_multiple": null,
+    "lp_objective": "-4003/2500",
+    "sigma2_star": null,
+    "verdict": "NO-GO (c* = 0.618723 < 1: with the single-prime weight raised to 1 the A-term cannot pay for the cover)"
+   },
+   "selberg_floor": {
+    "c_star": "9907/16012",
+    "gap_multiple": "15936221981/2860000000",
+    "lp_objective": "-49249/50000",
+    "sigma2_star": [
+     "5720000000/15936221981",
+     "572000000/1593622197"
+    ],
+    "verdict": "NO-GO (balance <= 0 under the declared slack rule)"
+   },
+   "visio_vanitas_k2": {
+    "c_star": "9907/16012",
+    "gap_multiple": "14515587609/178750000",
+    "lp_objective": "-49249/50000",
+    "sigma2_star": [
+     "357500000/14515587609",
+     "2860000000/116124700867"
+    ],
+    "verdict": "NO-GO (parity floor above sigma_2*)"
+   },
+   "visio_vanitas_k2_corrected": {
+    "c_star": "9907/16012",
+    "gap_multiple": "69480929319/572000000",
+    "lp_objective": "-49249/50000",
+    "sigma2_star": [
+     "1144000000/69480929319",
+     "5720000000/347397698487"
+    ],
+    "verdict": "NO-GO (parity floor above sigma_2*)"
+   },
+   "visio_vanitas_k2_u1": {
+    "c_star": "9907/16012",
+    "gap_multiple": null,
+    "lp_objective": "-4003/2500",
+    "sigma2_star": null,
+    "verdict": "NO-GO (c* = 0.618723 < 1: with the single-prime weight raised to 1 the A-term cannot pay for the cover)"
+   }
+  },
+  "projects": {
+   "cel_swar": {
+    "decls": 25,
+    "decls_sha256": "dcb6a6f43bfc456d",
+    "neg": 4
+   },
+   "clpf_floor": {
+    "decls": 7,
+    "decls_sha256": "251c8eb09496930d",
+    "neg": 3
+   },
+   "fejer3_bridge": {
+    "decls": 10,
+    "decls_sha256": "ba2a495d75a142ec",
+    "neg": 4
+   },
+   "parity_nogo": {
+    "decls": 20,
+    "decls_sha256": "b181d36524260d7d",
+    "neg": 3
+   }
+  }
+ }
+}

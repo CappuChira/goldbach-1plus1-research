@@ -1,0 +1,58 @@
+[data] headShort rows parsed: 87 (distinct moduli 77), max modulus 771
+[data] certificateModuli K = [3, 5, 7, 11, 13, 15, 17, 19, 21, 23, 29, 31, 33, 35, 37, 39, 41, 43, 47, 51, 55, 57, 65, 69, 71, 73, 77, 85, 87, 89, 91, 93, 95, 105, 109, 111, 113, 119, 123, 127, 129, 133, 145, 151, 155, 161, 165, 185, 195, 205, 215, 217, 219, 221, 231, 233, 241, 247, 255, 257, 259, 267, 273, 327, 337, 339, 341, 357, 381, 399, 435, 451, 455, 465, 511, 615, 771]
+
+=== C1: paper Table 3 cross-check (A_ii(q), q in {3,5,7,15,31}) ===
+  q= 3: A11=0.125000000000000 (1/8)  A22=0.031250000000000 (1/32)  A33=0.007812500000000 (1/128)  maxerr=5.55e-17 OK 
+  q= 5: A11=0.015625000000000 (1/64)  A22=0.000976562500000 (1/1024)  A33=0.000061035156250 (1/16384)  maxerr=2.17e-19 OK 
+  q= 7: A11=0.037037037037037 (1/27)  A22=0.008230452674897 (2/243)  A33=0.001828989483310 (4/2187)  maxerr=6.94e-18 OK 
+  q=15: A11=0.031250000000000 (1/32)  A22=0.007812500000000 (1/128)  A33=0.001953125000000 (1/512)  maxerr=2.60e-18 OK 
+  q=31: A11=0.005777777777778 (13/2250)  A22=0.001368888888889 (77/56250)  A33=0.000354844444444 (499/1406250)  maxerr=8.67e-19 OK 
+C1 PASS
+
+=== C2: paper v^T A_* v cross-check (v = (-1/16,-1/4,1)) ===
+  q= 3: v^TA(q)v = 0.012207031250000  paper 25/2048 = 0.012207031250000  err=1.73e-17
+  q= 5: v^TA(q)v = 0.000061035156250  paper 1/16384 = 0.000061035156250  err=2.71e-20
+  q= 7: v^TA(q)v = 0.003752643461363  paper 2101/559872 = 0.003752643461363  err=8.67e-19
+  q=15: v^TA(q)v = 0.003051757812500  paper 25/8192 = 0.003051757812500  err=8.67e-19
+  q=31: v^TA(q)v = 0.000428636111111  paper 154309/360000000 = 0.000428636111111  err=5.42e-20
+  sum = 0.019501103791223724
+  paper v^T A_* v = 54590609909/2799360000000 = 0.019501103791223707  err=1.73e-17
+  sum < 1/50 ? True  (1/50 = 0.02)
+C2 PASS
+
+=== C3/C4: certificate_Gram_bounds (K = certificateModuli) ===
+  sum_{q in K} modulusBinaryGram q      = 0.265661293026954959
+  Lean hypothesis  >= 0.265661292998999987   -> PASS  (margin +2.795e-11)
+  sum_{q in K\D} modulusCubicGram q     = 0.002407966173161597
+  Lean hypothesis  <= 0.002407966216000000   -> PASS  (margin +4.284e-11)
+  top-8 moduli by modulusCubicGram (outside D):
+    q=  51  binGram=0.003662109375  cubicGram=0.000358067961
+    q=  85  binGram=0.002014160156  cubicGram=0.000274054071
+    q=  21  binGram=0.004629629630  cubicGram=0.000192324416
+    q= 127  binGram=0.001079796998  cubicGram=0.000173280873
+    q=  39  binGram=0.002893518519  cubicGram=0.000146054589
+    q= 255  binGram=0.000915527344  cubicGram=0.000142865333
+    q=  23  binGram=0.002253944403  cubicGram=0.000091657469
+    q=  89  binGram=0.000915664914  cubicGram=0.000087710053
+  D moduli:
+    q=   3  binGram=0.125000000000  cubicGram=0.021025314453
+    q=   5  binGram=0.015625000000  cubicGram=0.000006427017
+    q=   7  binGram=0.037037037037  cubicGram=0.010110538601
+    q=  15  binGram=0.031250000000  cubicGram=0.007568963574
+    q=  31  binGram=0.005777777778  cubicGram=0.001234984793
+C3 PASS
+C4 PASS
+
+=== C5/C6/C7: dual certificate on ZMod 3255 ===
+  M=3255 phi=1440 ord_M(2)=60
+  |dualSupport| = 50 (expected 50)
+  A(0) = (1.0000000000000002+0j)  -> PASS
+  max_k |A(-k) - conj A(k)| = 1.63e-16 -> PASS
+  sum_{k!=0} |A k| = 0.868583663824973096  <= 1 ? PASS (margin +1.314e-01)
+  row-formula cross-check max |‖A‖ - ‖cubic z_q(a)‖/phi(q)| = 1.11e-16
+  min_s testSignalEnergy = 2.022699074760004212 at s=1912
+  Lean target 2 + sum_D cubicGram - 17248/1e6 = 2.022698228438011725
+  margin = +8.463220e-07 -> PASS
+C5 PASS
+C6 PASS
+C7 PASS

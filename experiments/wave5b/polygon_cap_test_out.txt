@@ -1,0 +1,3 @@
+﻿c_m =      1: code H = 1  | brute max_K |Q| = 41.37244741  | code R2 = 1  vertex |z|^2 = 1.09467456  | *** UNDER-ESTIMATE (cap invalid) ***
+c_m = 199/200: code H = 1  | brute max_K |Q| = 39.64318485  | code R2 = 1  vertex |z|^2 = 1.08375518  | *** UNDER-ESTIMATE (cap invalid) ***
+c_m = 99/100: code H = 1  | brute max_K |Q| = 37.97922698  | code R2 = 1  vertex |z|^2 = 1.07289053  | *** UNDER-ESTIMATE (cap invalid) ***

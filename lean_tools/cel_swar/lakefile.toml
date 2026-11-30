@@ -1,0 +1,14 @@
+name = "cel_swar"
+version = "0.1.0"
+defaultTargets = ["CelSwar", "AxiomsCheck"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "CelSwar"
+
+[[lean_lib]]
+name = "AxiomsCheck"

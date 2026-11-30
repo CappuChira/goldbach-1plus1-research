@@ -1,0 +1,15 @@
+﻿✔ [2/11] Built Fejer3.Bridge (2.8s)
+✔ [4/11] Built Fejer3.Sos (2.9s)
+✔ [6/11] Built Fejer3 (939ms)
+ℹ [9/11] Built AxiomsCheck (930ms)
+info: AxiomsCheck.lean:13:0: 'Fejer3.fejer3_sos_identity' depends on axioms: [propext]
+info: AxiomsCheck.lean:14:0: 'Fejer3.fejer3_sos_nonneg' depends on axioms: [propext, Quot.sound]
+info: AxiomsCheck.lean:15:0: 'Fejer3.fejer3_modulus_identity' depends on axioms: [propext]
+info: AxiomsCheck.lean:16:0: 'Fejer3.fejer3_gap_identity' depends on axioms: [propext]
+info: AxiomsCheck.lean:17:0: 'Fejer3.fejer3_universal_disk_int' depends on axioms: [propext, Quot.sound]
+info: AxiomsCheck.lean:18:0: 'Fejer3.fejer3_universal_disk_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsCheck.lean:19:0: 'Fejer3.fejer3_universal_disk_rat_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsCheck.lean:22:0: 'Fejer3.binary_bridge_amplifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsCheck.lean:23:0: 'Fejer3.binary_goldbach_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomsCheck.lean:24:0: 'Fejer3.bridge_ceiling_12' does not depend on any axioms
+Build completed successfully (11 jobs).

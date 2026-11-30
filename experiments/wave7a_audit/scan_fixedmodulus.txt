@@ -1,0 +1,1868 @@
+﻿=== TOKEN COUNTS (comments/strings stripped) ===
+by_contra: 65
+set_option: 197
+
+=== TOKEN HITS ===
+--- by_contra ---
+  713: have hr : z.re ≤ 2 := by by_contra! h;exact regularizedL_ne_zero_right χ (by linarith) hz
+  1195: by_contra hij
+  3119: by_contra h
+  3772: by_contra! h
+  3816: by_contra! ht
+  5334: by_contra! h
+  7740: by_contra! hn
+  10743: by_contra hn
+  11574: have hn0 : n=0 := by by_contra h; exact hn' (mem_filter.mpr ⟨hn,h⟩)
+  13813: by_contra! h
+  14435: by_contra hn
+  14465: by_contra h
+  14626: by_contra hn
+  17640: by_contra! h
+  17644: by_contra hn
+  17823: by_contra! hn
+  17957: by_contra! h
+  17965: by_contra! h
+  17973: by_contra! he
+  18276: by_contra! hn
+  18461: by_contra! hiR
+  18648: by_contra! hn
+  18695: by_contra hn
+  19482: by_contra! h
+  19532: by_contra! h
+  23207: by_contra h
+  25924: by_contra hn
+  25926: by_contra! h
+  26244: by_contra! h
+  28331: by_contra! h
+  28339: by_contra! h
+  30110: by_contra! hρR
+  30962: by_contra! h
+  31061: by_contra! hRight
+  31434: by_contra! h
+  32271: by_contra! hn
+  33017: by_contra! h
+  33030: by_contra! h
+  33094: by_contra! hmu
+  33370: by_contra! hmu
+  33764: by_contra! hlam
+  34025: by_contra! hlam
+  34132: by_contra! hlam
+  34488: by_contra! hne
+  34715: by_contra! h
+  35103: by_contra! hNear
+  35182: by_contra! hn
+  35212: by_contra! h
+  35247: by_contra! hjc
+  36256: by_contra hn
+  36302: by_contra! hN
+  36413: by_contra! hmu
+  36673: by_contra! hDistinct
+  36734: by_contra! hlam
+  37107: by_contra! hn
+  37114: by_contra! hh
+  37176: by_contra! hn
+  37906: by_contra! hρR
+  38976: by_contra! hmu
+  39213: by_contra! hNear
+  39311: by_contra! hmu
+  40009: by_contra! hh
+  40112: by_contra! hmu
+  40338: by_contra! hClose
+  40417: by_contra! hjc
+--- set_option ---
+  1124: set_option maxHeartbeats 0 in
+  1127: set_option maxHeartbeats 0 in
+  1130: set_option maxHeartbeats 0 in
+  1139: set_option maxHeartbeats 0 in
+  1147: set_option maxHeartbeats 0 in
+  1163: set_option maxHeartbeats 0 in
+  1182: set_option maxHeartbeats 0 in
+  1217: set_option maxHeartbeats 0 in
+  1241: set_option maxHeartbeats 0 in
+  1249: set_option maxHeartbeats 0 in
+  1255: set_option maxHeartbeats 0 in
+  1258: set_option maxHeartbeats 0 in
+  1265: set_option maxHeartbeats 0 in
+  1268: set_option maxHeartbeats 0 in
+  1274: set_option maxHeartbeats 0 in
+  1285: set_option maxHeartbeats 0 in
+  1379: set_option maxHeartbeats 0 in
+  1385: set_option maxHeartbeats 0 in
+  1395: set_option maxHeartbeats 0 in
+  1409: set_option maxHeartbeats 0 in
+  1417: set_option maxHeartbeats 0 in
+  1421: set_option maxHeartbeats 0 in
+  1425: set_option maxHeartbeats 0 in
+  1432: set_option maxHeartbeats 0 in
+  1445: set_option maxHeartbeats 0 in
+  1499: set_option maxHeartbeats 0 in
+  1505: set_option maxHeartbeats 0 in
+  1606: set_option maxHeartbeats 800000 in
+  1669: set_option maxHeartbeats 800000 in
+  2198: set_option maxHeartbeats 800000 in
+  3370: set_option maxHeartbeats 1050000 in
+  3712: set_option maxHeartbeats 850000 in
+  4100: set_option maxHeartbeats 800000 in
+  5383: set_option maxHeartbeats 550000 in
+  5763: set_option maxHeartbeats 1800000 in
+  6065: set_option maxHeartbeats 1400000 in
+  6806: set_option maxHeartbeats 600000 in
+  7489: set_option maxHeartbeats 900000 in
+  7749: set_option maxHeartbeats 900000 in
+  8230: set_option maxHeartbeats 950000 in
+  8316: set_option maxHeartbeats 900000 in
+  8817: set_option maxHeartbeats 1000000 in
+  9922: set_option maxHeartbeats 950000 in
+  9961: set_option maxHeartbeats 950000 in
+  10029: set_option maxHeartbeats 1200000 in
+  10121: set_option maxHeartbeats 1000000 in
+  10391: set_option maxHeartbeats 1200000 in
+  10650: set_option maxHeartbeats 1000000 in
+  11157: set_option maxHeartbeats 1500000 in
+  11936: set_option maxHeartbeats 1000000 in
+  12016: set_option maxHeartbeats 1600000 in
+  12698: set_option maxHeartbeats 900000 in
+  13072: set_option maxHeartbeats 1000000 in
+  13221: set_option maxHeartbeats 1000000 in
+  13602: set_option maxHeartbeats 1100000 in
+  13929: set_option maxHeartbeats 1000000 in
+  14094: set_option maxHeartbeats 1000000 in
+  14264: set_option maxHeartbeats 800000 in
+  14287: set_option maxHeartbeats 1000000 in
+  14393: set_option maxHeartbeats 800000 in
+  14405: set_option maxHeartbeats 1100000 in
+  14721: set_option maxHeartbeats 1900000 in
+  14935: set_option maxHeartbeats 1100000 in
+  15051: set_option maxHeartbeats 950000 in
+  15139: set_option maxHeartbeats 1100000 in
+  15223: set_option maxHeartbeats 950000 in
+  15582: set_option maxHeartbeats 950000 in
+  15691: set_option maxHeartbeats 1000000 in
+  15787: set_option maxHeartbeats 1500000 in
+  16926: set_option maxHeartbeats 1200000 in
+  17398: set_option maxHeartbeats 1300000 in
+  17709: set_option maxHeartbeats 2000000 in
+  18052: set_option maxHeartbeats 1500000 in
+  18228: set_option maxHeartbeats 1600000 in
+  18541: set_option maxHeartbeats 1600000 in
+  21200: set_option maxHeartbeats 700000 in
+  21541: set_option maxHeartbeats 850000 in
+  21679: set_option maxHeartbeats 1100000 in
+  21795: set_option maxHeartbeats 950000 in
+  21929: set_option maxHeartbeats 1850000 in
+  22088: set_option maxHeartbeats 850000 in
+  22200: set_option maxHeartbeats 900000 in
+  22332: set_option maxHeartbeats 1100000 in
+  22572: set_option maxHeartbeats 1050000 in
+  22721: set_option maxHeartbeats 750000 in
+  22845: set_option maxHeartbeats 1100000 in
+  23331: set_option maxHeartbeats 900000 in
+  23335: set_option maxHeartbeats 900000 in
+  23338: set_option maxHeartbeats 900000 in
+  23344: set_option maxHeartbeats 900000 in
+  23354: set_option maxHeartbeats 900000 in
+  23362: set_option maxHeartbeats 900000 in
+  23382: set_option maxHeartbeats 900000 in
+  23416: set_option maxHeartbeats 900000 in
+  23428: set_option maxHeartbeats 900000 in
+  23495: set_option maxHeartbeats 900000 in
+  23916: set_option maxHeartbeats 850000 in
+  24227: set_option maxHeartbeats 850000 in
+  24388: set_option maxHeartbeats 1000000 in
+  24496: set_option maxHeartbeats 900000 in
+  24583: set_option maxHeartbeats 1800000 in
+  24819: set_option maxHeartbeats 1200000 in
+  24892: set_option maxHeartbeats 1200000 in
+  25063: set_option maxHeartbeats 1100000 in
+  25138: set_option maxHeartbeats 1750000 in
+  25424: set_option maxHeartbeats 1000000 in
+  25532: set_option maxHeartbeats 1200000 in
+  25635: set_option maxHeartbeats 1700000 in
+  26188: set_option maxHeartbeats 1800000 in
+  26365: set_option maxHeartbeats 1900000 in
+  26590: set_option maxHeartbeats 1500000 in
+  26724: set_option maxHeartbeats 1000000 in
+  26872: set_option maxHeartbeats 1000000 in
+  27020: set_option maxHeartbeats 1050000 in
+  27097: set_option maxHeartbeats 1150000 in
+  27193: set_option maxHeartbeats 1000000 in
+  27457: set_option maxHeartbeats 1250000 in
+  27546: set_option maxHeartbeats 1800000 in
+  27717: set_option maxHeartbeats 2200000 in
+  27977: set_option maxHeartbeats 1400000 in
+  28074: set_option maxHeartbeats 1100000 in
+  28199: set_option maxHeartbeats 1100000 in
+  28565: set_option maxHeartbeats 1900000 in
+  28765: set_option maxHeartbeats 1300000 in
+  29482: set_option maxHeartbeats 1100000 in
+  29666: set_option maxHeartbeats 1200000 in
+  29814: set_option maxHeartbeats 1100000 in
+  29932: set_option maxHeartbeats 1200000 in
+  30068: set_option maxHeartbeats 1150000 in
+  30546: set_option maxHeartbeats 850000 in
+  31598: set_option maxHeartbeats 1400000 in
+  31619: set_option maxHeartbeats 1400000 in
+  31634: set_option maxHeartbeats 1400000 in
+  31650: set_option maxHeartbeats 1400000 in
+  31677: set_option maxHeartbeats 1500000 in
+  31691: set_option maxHeartbeats 1400000 in
+  31708: set_option maxHeartbeats 1400000 in
+  31726: set_option maxHeartbeats 2000000 in
+  31758: set_option maxHeartbeats 1300000 in
+  31775: set_option maxHeartbeats 1300000 in
+  32366: set_option maxHeartbeats 1500000 in
+  32540: set_option maxHeartbeats 1500000 in
+  32567: set_option maxHeartbeats 1500000 in
+  32595: set_option maxHeartbeats 1500000 in
+  32622: set_option maxHeartbeats 1500000 in
+  32650: set_option maxHeartbeats 1500000 in
+  32678: set_option maxHeartbeats 1500000 in
+  32706: set_option maxHeartbeats 1200000 in
+  32753: set_option maxHeartbeats 650000 in
+  32900: set_option maxHeartbeats 1300000 in
+  32931: set_option maxHeartbeats 900000 in
+  32947: set_option maxHeartbeats 900000 in
+  33071: set_option maxHeartbeats 1500000 in
+  33344: set_option maxHeartbeats 1600000 in
+  33604: set_option maxHeartbeats 750000 in
+  33738: set_option maxHeartbeats 1800000 in
+  34002: set_option maxHeartbeats 1850000 in
+  34112: set_option maxHeartbeats 5200000 in
+  34403: set_option maxHeartbeats 900000 in
+  34468: set_option maxHeartbeats 1350000 in
+  34570: set_option maxHeartbeats 1100000 in
+  34743: set_option maxHeartbeats 1600000 in
+  34965: set_option maxHeartbeats 2000000 in
+  35220: set_option maxHeartbeats 1400000 in
+  35447: set_option maxHeartbeats 1800000 in
+  35505: set_option maxHeartbeats 1400000 in
+  35908: set_option maxHeartbeats 1600000 in
+  36272: set_option maxHeartbeats 900000 in
+  36382: set_option maxHeartbeats 2400000 in
+  36643: set_option maxHeartbeats 950000 in
+  36707: set_option maxHeartbeats 1850000 in
+  36951: set_option maxHeartbeats 1000000 in
+  37016: set_option maxHeartbeats 1200000 in
+  37270: set_option maxHeartbeats 1000000 in
+  37498: set_option maxHeartbeats 1000000 in
+  37557: set_option maxHeartbeats 1800000 in
+  37591: set_option maxHeartbeats 2600000 in
+  37757: set_option maxHeartbeats 2700000 in
+  37857: set_option maxHeartbeats 1300000 in
+  38139: set_option maxHeartbeats 1000000 in
+  38191: set_option maxHeartbeats 2000000 in
+  38356: set_option maxHeartbeats 1100000 in
+  38496: set_option maxHeartbeats 1250000 in
+  38636: set_option maxHeartbeats 1100000 in
+  38771: set_option maxHeartbeats 1550000 in
+  38935: set_option maxHeartbeats 2000000 in
+  39049: set_option maxHeartbeats 2000000 in
+  39272: set_option maxHeartbeats 2000000 in
+  39358: set_option maxHeartbeats 1000000 in
+  39492: set_option maxHeartbeats 1100000 in
+  39598: set_option maxHeartbeats 1500000 in
+  40014: set_option maxHeartbeats 850000 in
+  40080: set_option maxHeartbeats 2800000 in
+  40392: set_option maxHeartbeats 1400000 in
+  40520: set_option maxHeartbeats 2200000 in
+  40687: set_option maxHeartbeats 1800000 in
+  40743: set_option maxHeartbeats 1800000 in
+
+=== DECLARATIONS ===
+TOTAL DECLS: 1596
+78	def		twistedCoefficient
+82	theorem		LSeries_twistedCoefficient_eq
+98	theorem		one_fourth_le_norm_mul_sub_one_LFunction_anchor
+117	def	noncomputable	regularizedL
+121	def	noncomputable	principalFlag
+125	theorem		analytic_regularizedL
+132	theorem		norm_regularizedL_anchor
+145	theorem		logDeriv_regularizedL_eq
+170	def		logHeight
+173	theorem		logHeight_ge_one
+193	theorem		regularizedL_ne_zero_at_one
+200	theorem		regularizedL_analyticOrder_ne_top
+211	theorem		regularizedL_analyticOrderNatAt_pos_iff
+223	theorem		regularizedL_divisor_apply
+241	def	noncomputable	rectBoundaryIntegral
+245	lemma	private	integral_div_affine
+261	lemma	private	horizontal_inv
+271	lemma	private	vertical_inv_right
+282	lemma	private	vertical_inv_left
+295	lemma	private	log_sub_log_neg_pos
+301	lemma	private	log_sub_log_neg_neg
+308	theorem		rectBoundaryIntegral_inv_sub
+323	lemma	private	integral_decompose
+349	lemma	private	rect_sum_combine
+360	theorem		rectBoundaryIntegral_eq_sum_residues
+422	lemma	private	analyticAt_logDeriv_of_ne_zero
+429	theorem		logDeriv_mul_local_polar_part
+466	lemma	private	analyticAt_principal_term
+475	theorem		logDeriv_mul_exists_analytic_remainder
+547	def	noncomputable	D
+548	def	noncomputable	R
+550	def	noncomputable	J
+551	def	noncomputable	wave
+554	def	noncomputable	kernel
+577	def		phase
+594	theorem		term_norm_vertical
+603	theorem		term_continuous_vertical
+616	theorem		integrable_series_transform
+649	def		line
+664	theorem		finite_box_zeros
+674	def	noncomputable	boxZeros
+677	theorem		mem_boxZeros
+681	theorem		regularizedL_ne_zero_right
+702	def	noncomputable	exceptionalZeros
+705	theorem		mem_exceptionalZeros
+727	class		GoldbachMajorCutoff
+745	def	noncomputable	bump
+748	def	noncomputable	weight
+751	theorem		weight_zero
+760	def	noncomputable	scaledWeight
+771	theorem		log_power_le_small_power
+822	theorem		phase_mul
+854	def		wave
+857	def		scale
+887	theorem		support
+924	abbrev		w
+925	abbrev		γ
+952	theorem		euler_factor_ne_zero
+966	theorem		regularized_changeLevel_coeff
+980	theorem		changeLevel_regularized_zero_iff
+988	theorem		changeLevel_regularized_order
+1012	theorem		regularized_primitive_zero_iff
+1032	theorem	private	changeLevel_cast
+1038	theorem		primitiveCharacter_sigma_changeLevel
+1070	theorem		exceptionalZeros_primitive
+1125	def	noncomputable	bvExp
+1131	theorem		bvExp_add
+1140	theorem		bvExp_nat_mul
+1148	theorem		bvExp_sub_one_lower
+1164	theorem		exponential_sum_bound
+1183	theorem		reciprocal_sum_le_harmonic
+1218	theorem		reciprocal_sum_le_scaled_harmonic
+1250	theorem		bvExp_sub_int
+1256	def	noncomputable	bvCentered
+1259	theorem		abs_bvCentered_le
+1266	theorem		bvExp_centered
+1269	theorem		exponential_sum_centered
+1275	theorem		centered_difference_separated
+1286	theorem		exponential_kernel_row_bound
+1380	theorem		conj_stdAddChar
+1386	theorem		conj_gaussSum_eq_dft_inverse
+1396	theorem		primitive_gauss_mul_conjugate
+1410	theorem		primitive_gauss_norm_sq
+1418	def	noncomputable	sequenceCharacterSum
+1422	def	noncomputable	modularFourierSum
+1426	theorem		primitive_inverse
+1433	theorem		multiply_sum_units
+1446	theorem		primitive_character_gauss_expansion
+1500	def	noncomputable	e
+1507	def	noncomputable	G
+1529	def	noncomputable	kernel
+1532	def	noncomputable	symbol
+1535	theorem		kernel_eq
+1541	theorem		hasMellin_kernel
+1577	theorem		kernel_continuousAt
+1585	theorem		norm_symbol_le
+1607	theorem	private	symbol_continuous_vertical
+1619	theorem		symbol_verticalIntegrable
+1630	theorem		mellinInv_symbol
+1643	theorem		mellinInv_term
+1660	theorem	private	norm_term_integrand
+1672	theorem		mellinInv_LSeries
+1708	def	noncomputable	cutoffSum
+1711	theorem		cutoffSum_mellinInv
+1741	theorem		term_shift
+1747	theorem		shifted_cutoff_mellinInv
+1765	def	noncomputable	truncatedMoebius
+1768	def	noncomputable	twistedCoefficient
+1773	def	noncomputable	natCharacter
+1777	def	noncomputable	mollifier
+1780	theorem	private	mollifier_term_eq_zero_of_lt
+1785	theorem		mollifier_eq_sum
+1796	theorem	private	norm_truncatedMoebius_le_one
+1803	theorem	private	inv_sqrt_add_one_le
+1822	theorem	private	sum_inv_sqrt_le
+1832	theorem		norm_mollifier_le
+1851	theorem		mollifier_differentiable
+1874	theorem		vertical_integral_eq
+1945	def	noncomputable	regularizedKernel
+1948	theorem		regularizedKernel_eq
+1953	theorem		differentiableOn_regularizedKernel
+1973	theorem		regularizedKernel_decay
+2012	theorem		regularizedKernel_verticalIntegrable
+2048	theorem		shift_regularized
+2090	def	noncomputable	cubicWeight
+2101	theorem		symbol_left_bound
+2134	def	noncomputable	criticalMollified
+2149	theorem		nonprincipal_LFunction_norm_le
+2164	theorem		shifted_product_linear_growth
+2199	theorem		weighted_criticalMollified_integrable
+2278	def		Lpartial
+2294	abbrev		CharacterFamily
+2296	def	noncomputable	primitiveNonprincipalFamily
+2299	theorem		mem_primitiveNonprincipalFamily
+2316	def	noncomputable	densityZeros
+2320	theorem		mem_densityZeros
+2327	theorem		densityZeros_mem_L_zero
+2340	abbrev		TaggedZero
+2342	def	noncomputable	familyZeroTags
+2363	def		zetaPartial
+2366	theorem	private	trivial_mod_one_partial
+2370	theorem	private	trivial_mod_one_mean
+2375	def	private	zetaRemainderDensity
+2378	theorem	private	norm_zeta_remainder_density
+2388	theorem	private	zeta_remainder_integrable
+2399	theorem		zeta_eq_floorMellin
+2412	theorem	private	zetaPartial_eq_floorMellin
+2486	theorem		zeta_truncation_with_pole
+2529	theorem		vertical_integral_eq_of_simplePole
+2625	abbrev	noncomputable	χ₁
+2629	theorem		zeta_norm_le_of_dist
+2684	def	noncomputable	gaussCoefficient
+2691	def	noncomputable	coefficient
+2710	theorem	private	nat_product_rpow
+2719	theorem		primeFactor_twopow_le_rpow
+2772	theorem		crt_fst
+2778	theorem		crt_snd
+2798	theorem		regularizedL_ne_zero_ge_one
+2810	theorem		principal_compact_zero_free
+2842	theorem		logHeight_zero_le
+2849	theorem		logHeight_two_mul_le
+2866	theorem		log_gap_of_height_le
+2884	theorem		sum_inverse_sqrt_le
+2905	theorem	private	inverse_sqrt_step
+2929	theorem		sum_inverse_mul_sqrt_le
+2956	theorem		lcm_inverse_mass
+3066	def		divisorWeight
+3069	def		lcmWeight
+3072	def		lcmSupport
+3075	theorem		lcmWeight_eq_zero_of_not_mem
+3083	theorem		divisorWeight_mul
+3099	def		sieveProduct
+3102	theorem		twisted_sieveProduct_convolution
+3113	theorem	private	lcm_polynomial_summable
+3122	theorem		sieveProduct_summable
+3135	theorem		sieveProduct_LSeries
+3163	theorem		lcm_inverse_sqrt_mass
+3273	def		lcmPolynomial
+3277	theorem		lcmPolynomial_eq
+3301	theorem		differentiable_lcmPolynomial
+3315	theorem		norm_term_dirichlet_le_inv_sqrt
+3325	theorem		norm_lcmPolynomial_le
+3350	def		line
+3352	theorem		re_recip_sub
+3358	theorem	private	zero_recip_nonneg
+3363	theorem		order_recip_sub
+3373	theorem		neg_logDeriv_upper_with_weighted_zeros
+3483	theorem		neg_logDeriv_upper_with_zeros
+3515	theorem	private	quadratic_trig_nonneg
+3522	def	private  noncomputable	termAt
+3525	theorem	private	termAt_factor
+3544	theorem	private	positive_terms_three
+3580	theorem	private	sum_termAt
+3590	theorem		logDerivative_three_nonneg
+3612	theorem	private	principal_pole_re
+3618	theorem	private	principal_pole_re_at_zero_le
+3626	theorem	private	principal_pole_re_large_le
+3634	theorem	private	principal_pole_re_half_le
+3641	theorem	private	norm_line_sub_line_le
+3647	theorem	private	same_height_disk
+3656	theorem	private	reciprocal_same_height_lower
+3667	abbrev	private	PrincipalLandauBound
+3674	theorem	private	no_principal_zero_moderate
+3714	theorem		principal_logarithmic_zero_free
+3762	theorem		principal_zero_gap_of_height_le
+3788	theorem		zeta_near_zero_height_eventually
+3846	theorem	private	sum_moebius_pairs
+3894	theorem	private	sum_moebius_floor
+3900	theorem	private	sum_moebius_harmonic
+3917	theorem	private	abs_moebius_real_le_one
+3920	theorem	private	floor_card_le
+3924	theorem		abs_sum_moebius_div_le
+3963	theorem	private	harmonic_floor_log_error
+3996	theorem		abs_sum_moebius_log_le
+4062	def	private	avoidPrimes
+4064	def	private	logCoefficient
+4067	def	private	avoidLog
+4070	theorem	private	avoidLog_of_lt_one
+4074	theorem	private	avoid_insert
+4078	theorem	private	avoid_mul_prime
+4088	theorem	private	moebius_prime_mul
+4101	theorem	private	remove_prime
+4190	theorem	private	coprime_period_count
+4206	theorem	private	card_coprime_multiples
+4234	def		quadratic
+4238	theorem	private	period_square_eq
+4290	theorem		principal_residue_le
+4323	def	private	ordinarySieve
+4341	def	private	g
+4342	def	private	index
+4343	def	private	weight
+4344	def	private	mass
+4347	theorem	private	normalizer_as_sum
+4376	theorem	private	optimal_abs
+4386	theorem	private	quadratic_subset
+4417	def		mobiusLogWeight
+4420	def	private	rpowSieve
+4439	theorem	private	squarefree_dvd_primorial_of_le
+4447	theorem	private	rpow_coordinate
+4516	def		rpowForm
+4519	theorem	private	rpow_form_subset
+4529	theorem	private	rpow_main_of_support
+4569	def		barbanVehov
+4572	theorem		barbanVehov_eq_moebius
+4584	theorem		barbanVehov_zero
+4602	theorem		barbanVehov_divisor_sum_zero
+4618	theorem		abs_barbanVehov_le_one
+4645	theorem		barbanVehov_one
+4659	theorem		quadratic_nonneg
+4684	theorem		compact_riesz_shift
+4742	def		support
+4744	def		coefficient
+4749	def		polynomial
+4755	def		rieszWeight
+4757	def		differenceWeight
+4759	theorem	private	cutoff_eq_sum_weight
+4784	theorem		differenceWeight_bounds
+4799	theorem		cutoff_sub_eq_difference
+4806	theorem	private	psi_divisorWeight
+4820	theorem		coefficient_one
+4829	theorem		coefficient_eq_zero
+4840	theorem		cutoff_short
+4860	theorem		differentiable_polynomial
+4874	theorem		cutoff_eq_mellinInv
+4928	def		polynomialBound
+4933	theorem		norm_polynomial_le_bound
+4950	theorem	private	criticalMollified_one
+4958	def		criticalIntegral
+4961	theorem		cutoff_norm_le_criticalIntegral
+5020	theorem		compact_detector_lower
+5062	theorem		polynomialBound_le_inverse_sqrt_lcm
+5131	theorem		exponential_kernel_offdiagonal_bound
+5143	theorem		residue_frequency_separation
+5163	theorem		modularFourierSum_one
+5181	theorem		primitive_polya_vinogradov
+5229	theorem		nonprincipal_truncation_of_partial_sum_bound
+5330	theorem		charPartialSum_primitive_bound
+5346	theorem		Lpartial_norm_le
+5385	theorem		nonprincipal_LFunction_bound_of_partial_sum
+5440	theorem		primitive_LFunction_bound
+5464	theorem		criticalIntegral_le_sqrt_envelope
+5523	theorem		criticalIntegral_le_primitive
+5555	theorem		polynomialBound_le_sqrt
+5571	theorem		compact_detector_lower_primitive
+5608	theorem		zeta_LFunction_bound
+5688	theorem	private	principal_norm_le_zeta_product
+5706	theorem		principal_critical_growth
+5744	def	noncomputable	gramRieszDifference
+5747	def	noncomputable	principalResidueFactor
+5750	theorem	private	integrable_continuous_tail
+5766	theorem		principal_gram_vertical_residue
+5907	theorem	private	inverse_scale_cpow
+5918	theorem		right_gram_riesz_difference
+5963	theorem		principal_gram_cutoff_eq
+6004	theorem		principalResidueFactor_eq_totient
+6011	def	noncomputable	sieveProductPolynomial
+6015	theorem		sieveProductPolynomial_differentiable
+6029	theorem		norm_sieveProductPolynomial_le
+6043	theorem	private	principal_norm_le_of_dist
+6068	theorem		sieveProduct_principal_gram_cutoff_eq
+6155	theorem		nonprincipal_gram_cutoff_eq
+6213	theorem	private	exists_primitive_changeLevel_eq
+6222	theorem		polya_vinogradov_of_primitive
+6263	theorem	private	charPartialSum_eq_sum_Ioc
+6276	theorem		charPartialSum_nonprincipal_bound
+6287	theorem		nonprincipal_LFunction_bound
+6303	theorem	private	one_add_log_le_rpow
+6316	theorem		nonprincipal_LFunction_rpow_bound
+6351	theorem		critical_integral_le_of_norm
+6386	theorem		critical_L_integral_bound
+6451	def		gramCoefficient
+6456	theorem	private	shifted_critical_integrable
+6474	theorem		gramRieszDifference_left_norm
+6495	theorem		gram_cutoff_norm_le_integral
+6594	theorem		nonprincipal_gram_norm_le
+6622	theorem	private	critical_profile_dom
+6640	theorem		principal_gram_left_norm_le
+6720	theorem		principal_gram_sub_residue_norm_le
+6760	theorem	private	norm_symbol_nonneg_re_le
+6781	theorem	private	norm_cpow_difference_le_log
+6809	theorem		norm_gramRieszDifference_le
+6847	theorem	private	series_term_one
+6853	theorem	private	coprime_lcm_iff
+6863	theorem		sieveProductPolynomial_principal_one_eq_quadratic
+6913	theorem		norm_theta_principal_gram_residue_le
+6953	def		pairCharacter
+6957	theorem		pairCharacter_natCast
+6975	theorem		tag_eq_of_principal_pair
+6987	theorem		pairCharacter_ne_one_of_ne_tag
+7009	def		weightedDot
+7012	def		weightedSquare
+7015	theorem		weightedDot_self
+7020	theorem		weightedDot_cauchy
+7041	def	private	phase
+7043	theorem	private	phase_mul
+7051	theorem	private	phase_norm_le
+7056	def	private	combination
+7059	theorem	private	dot_combination_right
+7067	theorem	private	dot_combination_left
+7076	theorem		halasz
+7125	theorem		count_le_of_halasz_recursion
+7180	def		multiplicityTags
+7183	theorem		sum_multiplicityTags
+7188	def		detectorVector
+7191	def		detectorSum
+7194	def		gramSum
+7198	theorem		detectorSum_eq_weightedDot
+7210	theorem	private	conj_nat_cpow
+7215	theorem	private	gram_cpow
+7223	theorem		gramSum_eq_weightedDot
+7239	def		realDivisorWeight
+7242	theorem		cast_realDivisorWeight
+7248	theorem		detectorSum_eq_sieveProduct
+7263	theorem		gramSum_eq_sieveSquare
+7279	theorem		weightedSquare_detector
+7289	theorem		detector_gram_halasz
+7322	theorem		compact_gramSum_eq_cutoff_sub
+7356	theorem	private	norm_logDeriv_le_zeta_real
+7393	theorem	private	norm_logDeriv_regularized_zeta_bounded
+7412	theorem	private	norm_pole_le
+7421	theorem	private	norm_logDeriv_zeta_at_right
+7441	theorem		norm_logDeriv_regularized_at_right
+7462	theorem	private	re_recip_one_add_lower
+7480	theorem	private	near_zero_in_halfDisk
+7492	theorem		local_zero_order_le
+7565	theorem		occupied_reciprocal_le_harmonic
+7580	theorem	private	occupied_reciprocal_le_log
+7594	theorem		harmonic_row_le
+7650	theorem	private	logHeight_le_height_bound
+7662	theorem		same_character_near_zero_row_le
+7724	theorem	private	min_residue_kernel_le
+7752	theorem		same_character_gram_entry_le
+7856	theorem		same_character_gram_row_le
+7946	def	noncomputable	loss
+7950	def	noncomputable	thetaLog
+7951	def	noncomputable	lowerLog
+7952	def	noncomputable	upperLog
+7954	theorem		off_diagonal_exponent_le
+7964	theorem		detector_exponent_le
+7974	theorem		cutoff_log_comparison
+7983	theorem		density_exponent_le
+8002	abbrev		level
+8004	def		naturalColumn
+8007	theorem		naturalColumn_injective
+8017	def		column
+8019	theorem		column_eq_iff
+8022	def		characterValue
+8024	def		order
+8026	def		taggedPair
+8029	theorem		taggedPair_natCast
+8033	theorem		level_le
+8037	theorem		pair_level_le
+8040	theorem		family_mem_geometry
+8050	theorem		taggedPair_ne_one
+8059	def		columnZeros
+8062	theorem		mem_columnZeros
+8077	theorem		sum_column_eq
+8098	theorem		card_column_le_order
+8113	def		primitiveDetector
+8118	def		primitiveGram
+8122	theorem		primitiveDetector_eq_detectorSum
+8128	theorem		primitiveGram_eq_gramSum
+8137	theorem		primitive_table_halasz
+8147	theorem		upperLog_density_scale
+8162	theorem		logHeight_le_four_upperLog
+8187	theorem		heightGap_le_large_countLog
+8217	theorem	private	log_card_shift_sq_le_full
+8232	theorem		count_le_of_multiplicity_full_rows
+8291	theorem		full_row_of_column_errors
+8318	theorem		tagged_count_of_full_height_rows
+8377	def	noncomputable	thetaScale
+8378	def	noncomputable	lowerScale
+8379	def	noncomputable	upperScale
+8381	theorem		thetaScale_pos
+8382	theorem		lowerScale_pos
+8383	theorem		upperScale_pos
+8385	theorem		scale_relations
+8436	theorem		detector_error_scale
+8460	theorem		comparison_error_scale
+8491	def		realZetaSeries
+8494	theorem		real_zeta_one_add_le
+8545	theorem		real_divisor_square_series
+8616	theorem		polynomialBound_nonneg
+8635	theorem		differenceWeight_one_le
+8661	def	private	reciprocal
+8663	theorem	private	reciprocal_factored_sum
+8682	theorem		harmonic_le_sum_prime_support
+8755	def		coprimeLogCoordinate
+8760	def		normalizedRpowEigen
+8763	theorem	private	eig_eq_prod
+8776	theorem	private	rpow_coordinate_of_lt
+8784	theorem	private	rpow_coordinate_extend
+8819	theorem		barbanVehov_diagonal_eq
+8915	theorem		exists_theta_sharp
+8986	theorem		hc_moebius_aux_mu_littleO_aux_lim
+9012	theorem		hc_moebius_aux_mu_littleO_aux_cont
+9044	theorem		hc_moebius_aux_mu_littleO_aux_LSeries
+9060	theorem		hc_moebius_aux_mu_littleO_aux_eqOn
+9078	theorem		hc_moebius_aux_mu_littleO_aux_nonneg
+9084	theorem		hc_moebius_aux_mu_littleO_aux_bound
+9098	theorem		hc_moebius_aux_mu_littleO_aux_sum
+9117	theorem		hc_moebius_aux_mu_littleO
+9166	lemma		hc_moebius_aux_axer_aux_block_fiber_eq
+9194	lemma		hc_moebius_aux_axer_aux_high_sum_eq_fibers
+9222	lemma		hc_moebius_aux_axer_aux_block_prefix
+9241	lemma		hc_moebius_aux_axer_aux_abel_block
+9310	lemma		hc_moebius_aux_axer_aux_weight_bounds
+9330	lemma		hc_moebius_aux_axer_aux_weight_anti
+9340	lemma		hc_moebius_aux_axer_aux_divisor_identity
+9350	lemma		hc_moebius_aux_axer_aux_block_div_eq
+9363	lemma		hc_moebius_aux_axer_aux_frac_bounds
+9378	lemma		hc_moebius_aux_axer_aux_term_abs_le_one
+9396	lemma		hc_moebius_aux_axer_aux_finite_estimate
+9595	lemma		hc_moebius_aux_axer_aux_mertens_eventual_bound
+9614	theorem		hc_moebius_aux_axer
+9674	def		logMoebiusSum
+9677	def	private	harmonicError
+9680	def	private	harmonicErrorSum
+9683	theorem	private	harmonicError_abs_mul_le
+9698	theorem	private	normalized_moebius_block_le
+9724	theorem	private	harmonicError_fiber_le
+9788	theorem	private	harmonicErrorSum_tendsto_zero
+9855	theorem		tendsto_logMoebiusSum_one_nat
+9876	theorem		tendsto_logMoebiusSum_one
+9924	theorem	private	affine_error_core
+9963	theorem		primeRecurrence_stable
+10005	def		normalizedAvoidLog
+10008	theorem		normalizedAvoidLog_of_neg
+10012	theorem	private	normalizedAvoidLog_insert
+10031	theorem		normalizedAvoidLog_error_le
+10123	theorem		normalizedAvoidLog_abs_le
+10185	def		primeEulerLogMass
+10189	theorem		primeEulerLogMass_le
+10236	theorem		primeEulerLogMass_div_le
+10277	def	private	expCutoff
+10279	def	private	expCutoffDeriv
+10282	def		expCutoffSecond
+10284	theorem	private	hasDerivAt_expCutoff
+10291	theorem	private	hasDerivAt_expCutoffDeriv
+10299	theorem		exp_cutoff_shift_identity
+10315	theorem		exp_cutoff_shift_one
+10336	def		shiftedLogMoebiusSum
+10339	theorem		logMoebiusSum_eq_positive_part
+10366	theorem	private	exp_cutoff_shift_clipped
+10393	theorem		shiftedLogMoebiusSum_exp_eq
+10453	theorem		eventually_shiftedLogMoebiusSum_uniform
+10583	theorem		normalizedAvoidLog_empty_eq
+10597	theorem		abs_shiftedLogMoebiusSum_exp_le
+10632	theorem		normalizedAvoidLog_abs_le_affine
+10652	theorem		eventually_normalizedAvoidLog_uniform
+10734	theorem		normalizedAvoidLog_primeFactors_eq
+10769	def		eigenCorrection
+10772	theorem		one_le_eigenCorrection_le
+10801	theorem		squarefree_eigen_eq
+10837	theorem		eventually_eigenCorrection_le
+10869	def		grahamProfile
+10874	theorem		grahamProfile_approx
+10894	theorem		grahamProfile_abs_le
+10910	theorem		diagonal_compare_of_good
+10979	def		grahamIndices
+10983	def		grahamIndexHeight
+10986	def		grahamDiagonalWeight
+10990	def		grahamGoodIndices
+10995	def		grahamEmpirical
+10998	theorem	private	grahamIndices_filter_le
+11015	theorem	private	grahamIndices_subset
+11020	theorem		grahamDiagonalWeight_le
+11031	theorem		diagonal_bad_band_le
+11077	theorem		grahamProfile_empirical_limit
+11138	theorem	private	graham_pos_log_index
+11150	theorem	private	graham_coordinate_log
+11160	theorem		eventually_diagonal_profile_compare
+11266	theorem		scaled_diagonal_laplace_eq
+11313	theorem		realZetaSeries_one_add_div_tendsto
+11332	theorem		graham_series_limit_of_diagonal
+11363	def	private	natReciprocal
+11366	def	private	moebiusReciprocal
+11369	def	private	totientReal
+11372	def		squarefreeTotientMass
+11375	def		totientMassCorrection
+11377	theorem		squarefreeTotientMass_apply
+11382	theorem		natReciprocal_apply
+11388	theorem	private	moebiusReciprocal_apply
+11392	theorem		totientMassCorrection_multiplicative
+11400	theorem	private	product_pdiv_id
+11412	theorem	private	reciprocal_mul_moebiusReciprocal
+11420	theorem		squarefreeTotientMass_eq_convolution
+11424	theorem		dirichlet_mul_apply_prime_pow
+11440	theorem	private	moebiusReciprocal_large_prime_pow
+11445	theorem	private	squarefreeTotientMass_large_prime_pow
+11450	theorem		totientMassCorrection_prime_pow
+11493	theorem	private	totientMassCorrection_local_tsum
+11505	theorem	private	totientMassCorrection_local_norm_tsum
+11520	theorem	private	totientMassCorrection_local_norm_summable
+11528	theorem	private	sum_reciprocal_consecutive_le_one
+11547	theorem		summable_norm_totientMassCorrection
+11609	theorem		tsum_totientMassCorrection
+11627	theorem	private	harmonic_eq_sum_reciprocals
+11641	theorem		squarefreeTotientMass_sum_eq
+11689	theorem	private	norm_harmonic_floor_div_log_le
+11707	theorem	private	harmonic_floor_div_log_tendsto
+11732	theorem		squarefreeTotientMass_sum_div_log_tendsto
+11778	def		totientLogMass
+11781	theorem		squarefreeTotientMass_nonneg
+11785	theorem		squarefreeTotientMass_eq_ite
+11795	theorem		totientLogMass_tendsto
+11811	theorem		totientLogMass_monotone
+11819	theorem		log_index_le_iff_mem
+11839	def	private	totientAtomSet
+11842	def	private	totientAtomPos
+11844	def	private	totientAtomWeight
+11846	def	private	atomCumulative
+11850	theorem	private	atom_pos_mem
+11856	theorem	private	atomCumulative_eq
+11873	theorem	private	atomCumulative_measurable
+11878	theorem	private	intervalIntegrable_indicator_Ici
+11885	theorem	private	integral_indicator_Ici
+11899	theorem	private	totientAtom_integral
+11937	theorem	private	tendsto_totientAtoms
+11988	theorem		tendsto_squarefree_totient_log_test
+12018	theorem		barbanVehov_scaled_diagonal_tendsto
+12085	theorem		barbanVehov_laplace_tendsto
+12094	theorem		barbanVehov_square_laplace_tendsto
+12106	theorem		barbanVehov_square_laplace_limit
+12126	abbrev		LaplaceInterval
+12127	abbrev		Test
+12129	def		asTest
+12131	theorem	private	asTest_eq_sum
+12143	theorem		continuousLinearMap_tendsto_of_moments
+12195	def		testExtend
+12198	theorem	private	testExtend_continuous
+12201	theorem	private	testExtend_norm_le
+12204	def		rampIntegral
+12207	theorem		rampInner_continuous
+12212	def		unitIntervalOne
+12214	theorem	private	rampIntegral_norm_le
+12230	def	private	rampLinear
+12246	def		rampFunctional
+12257	theorem		rampFunctional_apply
+12260	theorem	private	integral_exp_neg_mul
+12273	theorem		rampFunctional_moment
+12314	def		atomicFunctional
+12341	theorem		atomicFunctional_apply
+12345	theorem		atomicFunctional_norm_le
+12373	def		grahamSquare
+12377	def		tiltWeight
+12380	def		tiltPoint
+12388	theorem		tiltWeight_summable
+12392	def		tiltFunctional
+12397	theorem		tiltFunctional_apply
+12400	theorem	private	tiltWeight_zero
+12405	theorem	private	tiltFunctional_moment
+12426	theorem		tiltFunctional_tendsto
+12466	def		rampCutReal
+12469	theorem		rampCutReal_continuous
+12476	theorem		rampCutReal_nonneg
+12480	theorem		rampCutReal_eq_zero
+12486	theorem		rampCutReal_eq_inv
+12492	def		rampCut
+12496	theorem		rampFunctional_cut_le
+12582	theorem	private	cutoff_psi_one
+12595	theorem	private	tilt_slice_term
+12608	theorem		eventually_graham_harmonic_nonunit_le
+12686	theorem	private	cd_grahamSquare_one
+12701	theorem		eventually_compact_graham_energy_on_mesh
+12769	theorem		eventually_compact_graham_energy_le_of_upper
+12810	theorem		canonical_compact_harmonic_from_graham
+12863	theorem		exists_theta_real_of_sharp
+12887	def		canonicalDetector
+12895	def		canonicalGram
+12901	def		canonicalHarmonic
+12908	theorem	private	detector_vertical_factor_bound
+12946	theorem		canonical_detector_lower
+12980	theorem		canonical_off_column_error
+13049	def		canonicalDiagonalBound
+13057	theorem	private	canonical_eventually_small
+13074	theorem		canonical_nonprincipal_count
+13178	def		CharacterDiagonalEstimate
+13193	theorem	private	canonical_same_column_error_scale
+13223	theorem		canonical_diagonal_of_character
+13329	theorem		nonprincipal_logfree_density_large
+13347	theorem		familyZeroTags_mono_height
+13356	theorem		nonprincipal_logfree_density
+13414	def		boundedConductorSubgroup
+13417	def		conductorClass
+13420	theorem		conductorClass_eq_iff
+13452	def		classMassSq
+13455	theorem		classMassSq_le_of_injection
+13505	def		modulusZeros
+13510	def		modulusModeMass
+13513	def		modulusClassMassSquare
+13516	def		FixedModulusClassBound
+13531	theorem	private	portable_nominal_cutoff_bounds
+13569	theorem		analytic_disk_half_lipschitz
+13605	theorem		nonprincipal_local_analytic_remainder_with_coverage
+13787	theorem		selected_analytic_remainder
+13864	theorem	private	norm_LSeries_le_zeta_pole
+13883	theorem		euler_LFunction_two_sided
+13907	theorem		euler_log_modulus_bound
+13932	theorem		cauchy_deriv_re_cosine
+14045	theorem		integral_negative_cos_sq
+14097	theorem		logDeriv_re_eq_cosine
+14161	def		diskZeroFactor
+14164	theorem		diskZeroFactor_denom_ne
+14174	theorem		diskZeroFactor_norm_boundary
+14188	theorem		diskZeroFactor_logDeriv_zero
+14222	theorem	private	integral_negative_cos_sq_full
+14229	theorem	private	growth_cosine_full
+14265	theorem	private	blaschke_analytic
+14272	theorem	private	blaschke_real_logDeriv_nonneg
+14291	theorem		logDeriv_sharp_of_diskFactorization
+14394	theorem		diskZeroFactor_analyticAt
+14401	theorem	private	inv_canonicalFactor_eq
+14408	theorem		exists_disk_factorization
+14516	theorem		circle_log_bounds_of_strip
+14598	theorem		sharp_logDeriv_of_strip
+14664	theorem	private	auxiliary_radius_avoids_zeros
+14683	theorem	private	translate_finite_zeros
+14711	theorem	private	re_weighted_pole_sum
+14724	theorem		sharp_local_window_remainder
+14835	theorem		rational_jet_error_budget
+14932	def		rationalLogJet
+14938	theorem		rationalLogJet_eq_prime_series
+14981	theorem		rationalLogJet_analytic_error
+15014	theorem	private	hasDerivAt_reciprocal_shift
+15022	theorem	private	hasDerivAt_reciprocal_shift_deriv
+15031	theorem		rationalLogJet_reciprocal_shift
+15046	theorem	private	rational_reciprocal_analyticAt
+15054	theorem		rationalLogJet_of_partial_fractions
+15105	theorem		rational_pole_scale
+15136	def		independentRationalJet
+15142	theorem		independentRationalJet_eq_prime_series
+15185	theorem		independentRationalJet_analytic_error
+15205	theorem	private	independentRationalJet_eq_combination
+15211	theorem		independentRationalJet_reciprocal_shift
+15218	theorem	private	independent_reciprocal_analyticAt
+15226	theorem		independentRationalJet_of_partial_fractions
+15291	def		primeSum
+15296	theorem	private	square_re_of_norm_one
+15303	theorem	private	cube_re_of_norm_one
+15310	theorem	private	fourth_re_of_norm_one
+15317	theorem		heathBrown_trig_nonneg
+15323	theorem	private	phase_pow
+15330	theorem	private	phase_norm_of_unit
+15338	theorem		heathBrown_primeSum_nonneg
+15378	def		anchorRationalKernel
+15381	def		anchorRationalKernelReal
+15384	theorem		anchorRationalKernel_ofReal_re
+15392	theorem	private	anchorRationalKernel_re_formula
+15422	theorem		anchorRationalKernel_re_nonneg
+15455	theorem		anchorRationalKernel_nonneg_of_re
+15461	theorem		high_order_anchor_margin
+15479	def		anchorPrimeLinear
+15481	def		anchorPrimeQuadratic
+15483	def		anchorPrimeWeight
+15486	theorem		anchorPrimeWeight_nonneg
+15492	def		anchorPrimeTest
+15497	theorem	private	anchor_polynomial_cast
+15509	theorem	private	anchor_prime_terms_summable
+15533	theorem		anchorPrimeTest_eq_series
+15546	theorem		tendsto_anchor_primeSum
+15583	theorem		heathBrown_anchor_primeTest_nonneg
+15602	theorem		anchor_principal_level_one_le
+15632	theorem		anchor_pole_scale
+15651	theorem	private	zeta_regular_part_locally_bounded
+15692	theorem		anchor_prime_principal_upper_eventually
+15790	theorem		anchor_prime_nonprincipal_upper
+15898	def		prefixSum
+15900	theorem		prefix_shift_norm_le
+15921	theorem		weighted_fourth_holder
+15940	def		normalizedResidue
+15943	def		fiberCount
+15946	def		shortSum
+15949	theorem		sum_fiberCount
+15957	theorem	private	character_shift
+15973	theorem		prefix_average_le
+16035	theorem		prefix_fourth_le
+16066	def		balancedTerm
+16069	theorem		balancedTerm_mul
+16074	def		completeBalancedCorrelation
+16078	theorem		fourthMoment_le_sum_balancedCorrelation
+16121	theorem	private	crt_fst
+16129	theorem	private	crt_snd
+16137	theorem	private	crt_lift_eval
+16155	theorem		completeBalancedCorrelation_crt
+16184	def	private	unitsCrt
+16188	def	private	crtLeft
+16192	def	private	crtRight
+16196	theorem	private	crtParts_spec
+16212	theorem		exists_primitive_balanced_crt_parts
+16252	def		tupleBox
+16254	def		solitary
+16256	theorem	private	has_partner_of_not_solitary
+16262	theorem	private	no_solitary_pairings
+16270	theorem	private	pairing_card_le
+16297	theorem		no_solitary_card_le
+16330	theorem	private	dist_le_of_mem_range
+16333	theorem	private	count_dvd_dist_le
+16368	theorem		sum_gcd_dist_le
+16406	theorem		solitary_full_gcd_sum_le
+16459	theorem		natAbs_negative_offsets
+16467	theorem		natGcd_prod_dvd_prod_natGcd
+16477	theorem		natGcd_prod_le_prod_natGcd
+16481	theorem		norm_completeBalancedCorrelation_le_nat
+16501	theorem		sum_balancedCorrelation_le_of_solitary_gcd
+16556	theorem		fourthMoment_le_of_solitary_gcd
+16575	theorem		norm_completeBalancedCorrelation_sq_of_primePowers
+16630	abbrev		MonicDegree
+16633	instance	noncomputable	monicDegreeFintype
+16637	def		evaluationWeight
+16640	theorem		sum_evaluationWeight_eq_zero_of_card_le
+16708	theorem		pow_dvd_iff_le_factor_count
+16716	theorem		natDegree_eq_sum_prime_power_divisors
+16733	theorem		exists_monic_quotient_of_monic_dvd
+16761	theorem		sum_monic_degree_dvd
+16794	def		evaluationWeight_mul
+16814	def		monicDegreeLE
+16817	theorem		mem_monicDegreeLE
+16830	def		primePowerDegreeLE
+16834	theorem		mem_primePowerDegreeLE
+16850	theorem		sum_primePowerDegreeLE_dvd
+16906	def		monicWeightCoeff
+16909	def		primePowerWeightCoeff
+16914	theorem		monicWeightCoeff_zero
+16927	theorem		monicWeightCoeff_recursion
+16992	def		monicWeightSeries
+16995	def		primePowerWeightSeries
+16998	theorem		derivative_monicWeightSeries
+17022	def		reciprocalPowerSeries
+17025	theorem		reciprocalPowerSeries_mul_linear
+17037	def		linearSeries
+17039	theorem		derivative_product_linearSeries
+17069	theorem		exists_product_linearSeries_of_coeff_zero_eq_one
+17130	theorem		primePowerWeightCoeff_eq_neg_power_sum
+17194	theorem		card_minpoly_fiber
+17214	theorem		PowerBasis.norm_algebraMap_sub_gen
+17223	theorem		norm_algebraMap_sub_eq_minpoly_eval_pow
+17260	def		normLift
+17263	theorem		normLift_apply
+17272	def		normLiftHom
+17284	theorem		normLift_injective
+17291	theorem		orderOf_normLift
+17308	def		shiftPolynomial
+17311	theorem		shiftPolynomial_ne_zero
+17319	theorem		natDegree_shiftPolynomial
+17331	theorem		rootMultiplicity_shiftPolynomial_eq_one
+17357	theorem		eval_shiftPolynomial
+17378	def		shiftWeight
+17382	theorem		normLift_shiftPolynomial_apply
+17399	theorem		sum_normLift_shiftPolynomial_eq_weightCoeff
+17460	theorem		pow_X_sub_C_dvd_of_hasseDeriv_zero
+17472	theorem		card_mul_le_degree_of_hasseDeriv_zero
+17500	theorem		taylor_X_pow_field_card
+17524	def	private  noncomputable	scaledHasseFirst
+17527	theorem	private	scaledHasseFirst_spec
+17533	theorem	private	scaledDegreeArithmetic
+17540	theorem	private	scaledHasseFirst_degree
+17555	theorem		exists_scaled_hasse_power
+17585	theorem	private	natDegree_scaled_hasse_monomial
+17604	theorem		exists_scaled_hasse_monomial_mul_power
+17637	theorem		exists_nonzero_vector_in_kernel
+17653	theorem		hasseDeriv_eval_field_frobenius_mul
+17681	abbrev		AuxiliaryIndex
+17683	def		stepanovAuxiliary
+17688	theorem		stepanovAuxiliary_degree
+17712	theorem		exists_stepanov_coefficients
+17805	theorem		coeff_mul_expand_eq_zero_of_mod_ge
+17821	theorem		natTrailingDegree_lt_mod_of_sparse
+17826	theorem		sum_polynomial_ne_zero_of_distinct_trailing
+17855	def		stepanovCoefficientSlice
+17859	theorem		stepanovCoefficientSlice_ne_zero
+17897	theorem		stepanovCoefficientSlice_taylor_sparse
+17928	theorem		stepanovAuxiliary_eq_sum_slices
+17950	theorem		stepanovAuxiliary_ne_zero_of_simple_root
+18046	def		stepanovMargin
+18048	def		stepanovCoset
+18053	theorem		stepanovCoset_upper_of_simple_root
+18162	theorem		mulChar_apply_eq_of_power_eq
+18203	theorem		norm_mulChar_apply_le_one
+18229	theorem		norm_sum_mulChar_polynomial_of_simple_root
+18386	theorem		uniform_stepanov_mulChar_bound
+18427	theorem		orderOf_normLift_ne_one
+18443	theorem	private	norm_geom_sum_le_of_le_one
+18455	theorem		norm_le_of_power_sum_bound
+18536	theorem		sqrt_nat_pow
+18542	theorem		norm_complete_shift_sum_le
+18635	theorem		conj_mulChar_eq_pow_order_sub_one
+18659	theorem		norm_completeBalancedCorrelation_of_singleton_prime
+18768	def		rootDiffProduct
+18771	def		isolated
+18774	theorem		rootDiffProduct_comp_perm
+18787	theorem		isolated_comp_perm
+18796	theorem		rootDiffProduct_zero
+18803	theorem		rootDiffProduct_one
+18810	def	private	frontTuplePerm
+18814	theorem	private	frontTuplePerm_zero
+18817	theorem	private	frontTuplePerm_first
+18821	theorem	private	frontTuplePerm_second
+18825	theorem		exists_front_perm
+18865	theorem		is_singleton_mod_of_not_dvd_rootDiffProduct
+18877	theorem		norm_completeBalancedCorrelation_prime_sq_bound
+18924	def		discriminantProduct
+18927	def		leftoverDifference
+18929	theorem	private	discriminantProduct_dvd
+18935	theorem	private	leftoverDifference_dvd
+18945	theorem	private	le_gcd_of_dvd_gcd
+18949	theorem	private	gcd_discriminantProduct_le
+18955	theorem	private	norm_sq_le_of_sqrt_products
+18963	theorem	private	norm_le_of_sq_max_gcd
+18985	theorem		norm_completeBalancedCorrelation_of_isolated_of_local
+19082	theorem		order_three_conductor_le_square
+19106	def		rationalValue
+19109	def		logarithmicSlope
+19113	theorem	private	mul_sq_eq_zero
+19117	theorem	private	eval_add_eq_eval_mul
+19124	theorem	private	invChar_one_add
+19132	theorem		rationalValue_sqzero_shift
+19157	theorem		linear_pow_of_square_zero
+19165	theorem	private	pow_natCast_eq_zero_of_le
+19170	theorem	private	top_layer_sqzero
+19177	theorem		primitive_last_layer_ne_one
+19217	theorem		primitive_sqzero_phase_eq_one_iff
+19280	theorem	private	zmod_finEquiv_natCast
+19290	theorem		sum_zmod_digits
+19307	theorem		sum_zmod_digits_of_eq
+19314	theorem		zmod_castHom_eq_zero_iff_dvd_val
+19331	theorem	private	geom_fin_of_pow_eq_one
+19343	theorem		sum_rationalValue_prime_power_digits
+19419	def		splitQuadratic
+19421	def		criticalLeading
+19423	def		criticalMiddle
+19425	def		criticalConstant
+19427	def		criticalWronskian
+19429	theorem		splitQuadratic_wronskian
+19436	theorem		splitQuadratic_wronskian_eval
+19442	theorem		criticalConstant_eq
+19448	theorem		critical_discriminant_eq
+19465	theorem		valuation_eq_of_pow_dvd_sub
+19490	theorem	private	pow_dvd_of_sq_congruence_zero
+19500	theorem		sqroot_two_classes
+19554	theorem		pow_dvd_cancel_left_valuation
+19562	theorem	private	card_residue_class_subset_le
+19592	theorem	private	root_linear_case_charge
+19627	theorem		quadratic_critical_roots_card_le
+19700	theorem		completeBalancedCorrelation_eq_sum_rationalValue
+19711	theorem		slope_mul_eval_eq_critical
+19719	def		criticalIntEval
+19724	def		criticalCount
+19727	theorem		criticalDvd_iff_phase_support
+19760	theorem		norm_balanced_prime_power_le_criticalCount
+19789	theorem		norm_balanced_even_prime_power_discriminant
+19823	theorem		sum_fin_digits_of_eq
+19838	theorem		card_filter_range_eq_sum_fin
+19844	theorem		quadratic_integer_lift
+19848	theorem		quadratic_critical_lift_iff
+19859	theorem		quadratic_critical_singular_lift
+19884	def		balancedF
+19887	def		balancedG
+19890	def		balancedUnitSupport
+19893	def		supportedCritical
+19896	def		supportedCriticalCount
+19899	def		supportedRationalValue
+19904	theorem		sum_balanced_eq_supported_stationary
+19932	theorem		norm_rationalValue_le_one
+19938	theorem		norm_balanced_prime_power_le_supportedCriticalCount
+19957	theorem		supportedCriticalCount_le_criticalCount
+19976	theorem		splitQuadratic_eval_two
+19983	theorem		isUnit_splitQuadratic_eval_add_iff
+19996	def		quadraticSlopeCoeff
+20001	theorem		rationalValue_cubic_shift
+20040	theorem		quadraticSlopeCoeff_mul_eval_eq
+20064	theorem		quadratic_gauss_norm
+20118	theorem		linear_gauss_sum
+20127	theorem		lastLayerScale_natCast
+20144	def		lastLayerChar
+20163	theorem		lastLayerChar_isPrimitive
+20177	def		lastLayerReduction
+20180	theorem		lastLayerChar_apply_reduction
+20202	theorem	private	finSum_eq_zmodSum
+20214	theorem		odd_phase_lift_exists
+20221	theorem		sum_rationalValue_odd_prime_power_block
+20270	theorem		norm_odd_block_gauss_le
+20294	theorem		castHom_odd_phase_eq_zero_of_small_reduction
+20307	theorem		criticalDvd_of_singular_block
+20363	theorem	private	odd_increment_cube
+20368	theorem	private	odd_unitSupport_lift
+20376	theorem	private	odd_supportedCritical_lift
+20386	theorem	private	odd_supportedCritical_singular_lift
+20402	theorem		norm_balanced_odd_prime_power_le_supportedCounts
+20500	theorem		primePower_pow_le_sqrt_gcd_mul
+20522	theorem		primePower_pow_min_loss_le
+20557	theorem	private	card_filter_range_eq_sum_fin_dec
+20563	theorem		criticalCount_more_digits
+20587	theorem		norm_completeBalancedCorrelation_le_modulus
+20597	theorem		criticalCount_le_discriminant
+20609	theorem		criticalIntEval_shared
+20617	theorem		criticalDvd_iff_of_shared
+20638	theorem		supportedCriticalCount_le_of_shared
+20653	theorem		sqrt_primePower_even
+20657	theorem		sqrt_primePower_odd
+20661	theorem		primePower_le_gcd_of_int_dvd
+20679	theorem		norm_balanced_even_prime_power_shared
+20706	theorem		norm_balanced_odd_prime_power_shared
+20786	theorem		norm_balanced_prime_power_shared
+20815	theorem		norm_balanced_odd_prime_power_le_firstCount
+20827	theorem		norm_balanced_even_prime_power_sqrt_gcd
+20849	theorem		norm_balanced_odd_prime_power_sqrt_gcd
+20902	theorem		norm_balanced_prime_power_sqrt_gcd
+20936	theorem		of_integer_solitary_gcd
+20983	lemma	private	divisor_factor_le
+21022	theorem		card_divisors_le_rpow
+21071	theorem		pow_card_primeFactors_le_card_divisors
+21081	theorem		fourthMoment_burgess_le_of_solitary_gcd
+21147	theorem	private	rootDiffProduct_eq_natAbs
+21155	theorem		norm_completeBalancedCorrelation_of_isolated
+21172	theorem		primitive_fourth_moment_burgess
+21194	def		burgessShiftScale
+21196	def		burgessBlockLength
+21198	def		burgessShiftLength
+21203	theorem		burgess_middle_scale
+21280	def		coprimePrefix
+21283	theorem	private	card_eq_sum_ones
+21285	theorem	private	multiple_count
+21305	theorem	private	coprimeIndicator
+21320	theorem		coprimePrefix_card_eq
+21331	theorem	private	divisors_moebius_inv_eq_totient
+21354	theorem		coprimePrefix_discrepancy
+21373	theorem		coprimePrefix_half_density
+21381	theorem	private	totient_density_mul_divisor_count
+21416	theorem		coprimePrefix_card_lower
+21445	abbrev	private	PrefixPair
+21446	abbrev	private	RatioParameters
+21448	def	private	equalRatio
+21451	instance	private	?
+21454	def	private	ratioParameters
+21459	def	private	reconstructRatio
+21462	def	private	ratioParametersBound
+21465	theorem	private	ratio_parameters_ordered
+21514	theorem	private	ratio_parameters_bound_card_le
+21544	theorem		exact_ratio_collision_card_le
+21593	theorem	private	normalizedResidue_mul
+21597	theorem		exact_ratio_of_residue_eq
+21608	def		residueCollisions
+21613	theorem		sum_sq_fiberCount_eq_residueCollisions
+21635	theorem		residueCollisions_subset_exact
+21660	theorem		sum_sq_fiberCount_le
+21682	theorem		direct_prefix_fourth_numeric
+21798	theorem		direct_burgess_prefix_mid_of_moment
+21850	theorem		eventual_burgess_unit_budget
+21890	theorem	private	one_add_log_pow_le
+21898	theorem	private	direct_prefix_factor_bound
+21932	theorem		nonprincipal_prefix_of_fourth_moment
+22047	theorem	private	Lpartial_harmonic_power_le
+22091	theorem		nonprincipal_LFunction_uniform_strip
+22203	theorem		nonprincipal_truncation_of_power_partial_sum
+22330	def		prefixGrowthScale
+22335	theorem		nonprincipal_LFunction_uniform_strip_of_two_thirds_prefix
+22439	theorem		prefix_bound_of_three_fifths_prefix
+22487	lemma	private	apply_eq_ite_primitive
+22496	lemma	private	sum_moebius_divisors
+22506	lemma	private	sum_eq_sum_divisors
+22530	lemma	private	filter_dvd_Ioc
+22549	lemma	private	sum_filter_dvd_Ioc
+22559	theorem	private	charPartialSum_eq_sum_Ioc
+22575	theorem		nonprincipal_prefix_of_primitive_family
+22642	theorem		nonprincipal_prefix_of_primitive
+22670	def		HasPrimitiveBurgessFourthMoment
+22678	theorem		nonprincipal_prefix_burgess_of_fourth_moment
+22689	theorem		nonprincipal_LFunction_uniform_strip_of_primitive_fourth_moment
+22724	theorem		burgess_strip_polynomial_in_log_of_primitive_fourth_moment
+22803	theorem	private	Lpartial_harmonic_power_le_sharp_height
+22848	theorem		nonprincipal_LFunction_uniform_strip_sharp_height_of_two_thirds_prefix
+22938	theorem		nonprincipal_LFunction_uniform_strip_sharp_height_of_primitive_fourth_moment
+22975	theorem		hasPrimitiveBurgessFourthMoment
+22979	theorem		burgess_strip_polynomial_in_log
+22997	theorem		nonprincipal_LFunction_uniform_strip_linear_height_of_primitive_fourth_moment
+23079	theorem		nonprincipal_LFunction_uniform_burgess_strip_linear_height
+23099	def	noncomputable	cdQuotient
+23101	theorem		cdQuotient_apply
+23107	theorem		cdQuotient_eq_one_iff
+23116	theorem	private	mem_positive_support
+23121	theorem		cd_weightedDot_detector_eq
+23134	theorem		cd_weightedDot_gram_eq
+23172	structure		Condition1
+23180	def		laplace
+23200	lemma		laplace_eq_intervalIntegral_of
+23213	theorem		laplace_hasDerivAt_of
+23282	lemma		norm_laplace_le_of
+23307	def		P
+23333	def		sinhTest
+23336	def		windowLaplace
+23339	theorem		sinhTest_vanish
+23345	theorem		sinhTest_continuous
+23355	theorem		windowLaplace_eq_interval
+23363	theorem	private	sinhTest_laplace_closed
+23385	theorem	private	re_nonneg_of_imag_axis
+23417	theorem	private	windowLaplace_bound
+23429	theorem		sinhTest_boundary
+23497	theorem		sinh_window_majorization
+23584	def		rationalZeroKernel
+23587	def		realRationalZeroKernel
+23590	theorem	private	rationalZeroKernel_re_formula
+23619	theorem		realRationalZeroKernel_pos
+23624	theorem	private	realRationalZeroKernel_value
+23629	theorem	private	rationalZeroKernel_ratio
+23642	theorem	private	fraction_sq_mono
+23653	theorem		rationalZeroKernel_normalized_comparison
+23678	theorem		rationalZeroKernel_re_nonneg
+23695	def	noncomputable	densityMomentScalar
+23710	theorem	private	norm_windowLaplace_real
+23720	theorem		sinh_row_le_of_explicit_formula
+23754	theorem		average_residue_window_eq
+23807	theorem		norm_mesh_average_sub_integral_le
+23857	theorem		moving_residue_lipschitz
+23902	theorem		cubicResidueCorrection_norm_le
+23919	theorem		averaged_cubicResidue_norm_le
+24002	theorem	private	norm_mesh_mean_le
+24015	theorem		norm_gram_mean_le_of_residue_approx
+24050	theorem		norm_nonprincipal_gram_mean_le
+24065	theorem		geometric_kernel_form_le
+24097	theorem		weighted_moment_of_averaged_gram
+24147	theorem		fixed_coeff_gram
+24181	theorem		fixed_coeff_real_gram_nonneg
+24203	theorem	private	norm_fixed_weighted_detector_lower
+24229	theorem		fixed_coeff_gram_finite_average
+24279	def	private  noncomputable	laplaceWindow
+24281	theorem	private	laplaceWindow_integral
+24293	theorem	private	laplaceWindow_nonneg
+24298	theorem	private	laplaceWindow_antitone
+24306	theorem	private	centeredWindow_integral
+24320	theorem	private	centeredWindow_mono
+24329	theorem	private	densityMomentScalar_eq
+24334	theorem	private	densityMomentScalar_antitone
+24340	theorem	private	centered_densityMomentScalar_eq
+24348	theorem	private	centered_densityMomentScalar_mono
+24358	theorem		damped_densityMomentScalar_le
+24385	def	noncomputable	cdMomentWeight
+24391	theorem		cdMoment_le_of_averaged_gram
+24472	theorem		real_gram_le_of_window_bounds
+24499	theorem		cdMoment_of_finite_detector_gram
+24549	def		cdMeshCutoff
+24552	def		cdGramPoint
+24555	def		cdWindowKernel
+24559	theorem		cdGramPoint_re
+24565	theorem		norm_windowLaplace_conj
+24571	theorem		cdWindowKernel_symm
+24586	theorem		cdMoment_of_actual_compact_mesh
+24734	theorem		norm_lcmPolynomial_near_one_le
+24790	theorem		compact_left_scale_le
+24802	theorem		eventually_scaled_contour_error
+24821	theorem		sieve_product_left_line_le'
+24894	theorem		sieve_product_left_line_le
+24923	theorem		symbol_left_bound_at
+24977	theorem		norm_left_cubic_integral_le
+25021	theorem		cutoff_eq_mellinInv_left
+25066	theorem		compact_detector_error_left
+25140	theorem		compact_detector_eventually_near_neg_one
+25261	theorem	private	sum_primeFactors_log_le
+25272	theorem	private	small_sum_recip_le
+25293	theorem	private	sum_primeFactors_recip_le
+25329	theorem	private	prime_rpow_linear
+25348	theorem		uniform_euler_deletion_bound
+25426	theorem		bounded_conductor_strip_linear_height
+25497	theorem		cd_gram_growth_C
+25510	theorem		cd_gram_growth_D
+25535	theorem		gram_cutoff_norm_le_left
+25638	theorem		gram_eventually_near_zero_of_linear_height
+25724	theorem		exists_cd_moment_precision
+25787	theorem		cd_raw_sum_le_of_moment
+25813	theorem		cd_clipped_sum_le_of_moment
+25846	theorem	private	inverse_fourier_def
+25852	theorem		inverseFourier_resolvent_integral
+25917	def		sinhEvenTest
+25919	theorem	private	sinhEvenTest_continuous
+25922	theorem	private	sinhEvenTest_support
+25930	theorem	private	sinhEvenTest_integrable
+25934	def	private	imaginaryFrequency
+25938	theorem		sinhEvenTest_fourier_eq
+25976	theorem		sinhEvenTest_fourier_bound
+26009	theorem		sinhEvenTest_fourier_integrable
+26031	theorem		sinhEvenTest_spectrum_fourierInv
+26038	theorem		sinhEvenTest_resolvent
+26058	def		sinhSpectrumWeight
+26060	theorem		sinhSpectrumWeight_nonneg
+26067	theorem		sinhSpectrumWeight_integrable
+26071	theorem		sinhSpectrumWeight_integral
+26082	theorem		integral_tail_le_inv_of_square_bound
+26117	theorem		sinhSpectrumWeight_tail_le
+26154	def	private	spectrumLine
+26156	theorem	private	spectrumLine_re
+26159	theorem	private	term_spectrumLine_eq
+26179	theorem	private	integral_sinh_spectrum_phase
+26191	theorem		sinh_spectrum_prime_identity
+26263	theorem		weighted_integral_le_of_local_bound
+26288	def		scaledSpectrumDenominator
+26291	theorem		scaledSpectrumDenominator_re
+26295	theorem		sinhSpectrum_integrable_resolvent
+26317	theorem		sinhSpectrum_weighted_resolvent_eq
+26368	theorem		rational_prime_series_sharp_of_strip
+26492	theorem	private	real_inv_sub_nonneg
+26498	theorem		first_order_zero_resolvent_le_of_strip
+26539	def		cdRightLine
+26541	def		cdResolventPoint
+26544	theorem		cd_resolvent_scale
+26558	theorem		eventually_spectral_log_errors
+26593	theorem		cd_near_resolvent_eventually
+26716	def	private	mangoldtHarmonic
+26718	theorem	private	harmonicSum_floor_eq
+26727	theorem		mangoldt_rescaled_abel
+26875	theorem		sinh_prime_sum_norm_le
+26964	theorem		cd_rightLog_bounds
+26991	theorem	private	cd_rightLine_continuous
+27002	theorem	private	cd_continuousAt_logDeriv
+27007	theorem	private	cd_rightLog_continuous
+27023	theorem		cd_prime_average_le
+27100	theorem		principal_gram_eventually_residue
+27184	def		cdColumnZeros
+27188	theorem		cdGramPoint_eq_conj_resolvent
+27196	theorem		cdWindowKernel_row_le_of_analytic_fibers
+27253	theorem		sinh_laplace_sum_le_of_spectral_bounds
+27300	theorem	private	sinh_le_mul_cosh
+27312	theorem	private	exp_shift_difference_norm
+27330	theorem		sinhTest_laplace_shift_norm_le
+27378	theorem		cd_sinhTest_zero_le
+27393	theorem		sinh_laplace_sum_shift_le
+27417	theorem		norm_windowLaplace_le_of_large_im
+27442	theorem	private	cd_resolvent_point_add
+27446	theorem	private	cd_resolvent_real_le
+27460	theorem		cd_sinh_laplace_near_eventually
+27549	theorem		cd_sinh_row_eventually
+27685	theorem		exists_theta_with_sharp_residue_coefficient
+27720	theorem		eventually_cd_weighted_moment
+27897	theorem		eventually_cd_raw_moment
+27950	def	noncomputable	rawDensity376
+27957	theorem	private	B_bound
+27970	theorem	private	B_nonneg_Pintz376Numerics
+27979	theorem		raw_density_376_numbers
+28029	theorem		rational_376_final_budget
+28048	def		densityPhi
+28050	def		densityOffDiagonal
+28053	def		densityStart
+28056	def		densitySpan
+28059	def		densityRemaining
+28062	def		densityIdeal
+28068	theorem	private	densityMomentScalar_nonneg
+28077	theorem		exists_census_density_parameters
+28146	def		rowWeight
+28149	def		weightedCount
+28152	def		ordinaryCount
+28155	def		excess
+28158	theorem	private	off_diagonal_sum_le
+28186	theorem	private	reorder_weighted_rows
+28203	theorem		cauchy_to_weighted_gram
+28308	theorem		gram_count_and_excess
+28355	theorem		exists_gram_slack
+28411	theorem		gram_count_and_unscaled_excess
+28435	def		rationalPsi
+28438	def		rationalPair
+28442	def		principalRationalPair
+28446	theorem		realRationalZeroKernel_antitone
+28456	theorem		rationalPsi_ge_cut
+28463	theorem		rationalPair_nonneg
+28469	theorem		rationalZeroKernel_re_ofReal
+28476	theorem		rationalPair_zero
+28482	theorem		principalRationalPair_zero
+28488	theorem		rationalPair_mul_psi
+28501	theorem		principalRationalPair_le_rationalPair
+28509	theorem		rational_kernel_norm_le_inverse_height
+28532	theorem		principalRationalPair_le_near_mask
+28568	theorem		rational_prime_series_sharp_of_strip_with_window
+28693	def		rationalPrimeWeight
+28696	theorem		rationalPrimeWeight_nonneg
+28703	def		rationalPrimeTest
+28710	theorem		rationalPrimeTest_shift
+28740	theorem		rationalPrimeTest_eq_logJet
+28760	theorem	private	rationalZeroKernel_re_nonneg_of_re
+28769	theorem		rational_prime_test_sharp_with_window
+28862	def		zeroLossAt
+28864	def		zeroGramMultiplicity
+28867	def		rationalNearZeroPair
+28870	def		rationalSameZeroWeight
+28874	theorem		rationalSameZeroWeight_nonneg
+28882	theorem		rationalSameZeroWeight_diag
+28887	theorem		zeroGramMultiplicity_pos
+28891	theorem		line_real_add_imag
+28894	theorem		zeroKernel_shift_eq
+28904	theorem	private	norm_to_vertical_center_le
+28917	theorem		rational_zero_row_of_local_test
+29006	theorem	private	rationalPrime_summand_shift
+29033	theorem		rationalPrimeTest_summable
+29061	def		rationalGramWeight
+29064	def		rationalGramPhase
+29067	def		rationalGramSample
+29070	theorem		rationalGramWeight_nonneg
+29080	theorem		rationalGramSample_norm_le_one
+29086	theorem	private	rationalGramPhase_add
+29094	theorem	private	rationalGramPhase_conj
+29103	theorem		rationalGramSample_mul_conj
+29113	theorem		rationalPrime_summand_eq_gramSample
+29144	theorem	private	rationalGramSample_principal_levelOne
+29150	theorem		rationalGramWeight_summable
+29161	theorem		rationalPrimeTest_re_eq_tsum_gramSample
+29174	theorem		rationalPrimeTest_principal_levelOne_re_eq_tsum
+29192	theorem		weighted_series_cauchy
+29235	def		rationalGramTest
+29239	theorem	private	weighted_sample_summable
+29247	theorem	private	sum_re_test_eq_tsum
+29270	theorem	private	sample_combo_norm_sq
+29295	theorem		rational_prime_series_gram_cauchy
+29372	theorem		rational_zero_gram_of_tests
+29485	theorem		local_analytic_remainder_with_principal_pole
+29669	theorem		rational_prime_test_principal_one_upper
+29798	theorem	private	powerEuler_norm
+29803	theorem	private	powerEuler_bound
+29815	theorem	private	powerEuler_hasDeriv
+29832	theorem	private	powerEuler_ne_zero
+29839	def	private	deletedEulerLogDeriv
+29842	theorem	private	deletedEulerLogDeriv_eq
+29874	theorem	private	deletedEulerLogDeriv_analytic
+29887	theorem	private	deletedEulerLogDeriv_norm
+29916	theorem		principal_logDeriv_level_error
+29922	theorem	private	rationalLogJet_eventually_sub
+29935	theorem		rational_prime_test_principal_level_error
+30005	theorem		sum_log_primeFactors_le
+30019	theorem		decaying_bad_prime_log_mass_small
+30071	theorem		rational_prime_test_principal_upper_eventually
+30171	theorem	private	logHeight_le_in_polylog_window
+30195	theorem	private	double_polylog_height_le_next
+30203	theorem		rational_nonprincipal_test_eventually_at_gram_anchor
+30258	theorem		rational_principal_test_eventually_at_gram_anchor
+30311	theorem		rational_zero_gram_eventually_of_strip
+30432	def		unscaledZeroExcess
+30437	theorem		realKernel_mul_excess_eq_unscaled
+30458	theorem		rational_zero_count_excess_eventually_of_strip
+30549	theorem		bounded_conductor_strip_polynomial_log
+30659	theorem		rational_global_zero_count_excess_eventually
+30700	theorem		rational_class_zero_count_excess_eventually
+30754	theorem		ratio_conductor_le_factorial_of_conductorClass_eq
+30773	theorem		mem_fixed_modulus_zeros
+30786	def	private	packZero
+30792	theorem	private	packZero_spec
+30799	def	private	fixedToTagged
+30803	theorem	private	fixedToTagged_injective
+30820	theorem	private	packZero_mem_family
+30828	theorem	private	fixedToTagged_mem_family
+30850	theorem	private	order_packZero
+30857	theorem	private	order_fixedToTagged
+30876	theorem		eventually_fixed_modulus_order_bound
+30925	theorem		eventually_fixed_modulus_count_bound
+30950	theorem		exists_empty_dilated_height_interval
+31004	theorem		eventually_clean_modulus_height
+31032	theorem		clean_height_local_zeros
+31052	theorem		clean_height_local_leading
+31074	theorem		classMassSq_le_of_excess_tail
+31126	def	private	rationalSlope
+31129	theorem	private	hasDeriv_rationalKernel
+31149	theorem	private	rationalKernel_antitone
+31161	theorem	private	exp_over_pow_monotone
+31193	theorem	private	exp_rationalSlope_monotone
+31207	theorem	private	endpoint_max_of_crossing_derivative
+31231	theorem		rational_excess_one_threshold_le
+31304	theorem		sum_class_squares_le
+31325	theorem		sum_early_excess_bound
+31348	theorem		exp_weight_split
+31366	theorem		realRationalZeroKernel_antitone
+31384	theorem	private	rational_kernel_increment_eq
+31397	theorem		rational_kernel_increment_antitone
+31427	theorem		runner_up_gap_of_endpoints
+31443	theorem		moderate_real_class_squares_le
+31491	theorem		classMassSq_le_of_split_bounds
+31512	def		repeatTags
+31515	theorem		repeatTags_sum
+31519	theorem		repeatTags_filter
+31525	theorem		repeatTags_image
+31537	theorem		repeatTags_classMassEq
+31546	theorem		classMassSq_single_le
+31599	theorem		rational_376_mid_complex_numbers
+31620	theorem		rational_376_high_gap_numbers
+31635	theorem		rational_376_mid_gap_early_bound
+31651	theorem		rational_376_high_gap_early_bound
+31678	theorem	private	low_complex_exp_edges
+31692	theorem		rational_376_low_complex_early_global_numbers
+31709	theorem		rational_376_low_complex_early_class_numbers
+31727	theorem		rational_376_low_complex_scalar_budget
+31748	def		gapWeight
+31750	def		earlyGapWeight
+31752	def		clippedGapWeight
+31754	theorem	private	gapWeight_eq_split
+31759	theorem	private	early_low_gap_global
+31776	theorem	private	early_low_gap_class
+31792	theorem		lower_complex_class_square_budget
+31814	theorem		mid_complex_class_square_budget
+31831	theorem		high_gap_class_square_budget
+31859	def		modulusGap
+31862	def		modulusOrder
+31865	theorem		modulusZeros_subset
+31874	theorem		modulusModeMass_nonneg
+31879	theorem		modulusClassMassSquare_mono
+31888	theorem		modulusOrder_pos_of_mem
+31894	theorem		modulusGap_nonneg_of_mem
+31901	theorem		modulusModeMass_exp_eq
+31908	theorem		modulusClassMassSquare_of_repeatTags
+31920	theorem		exists_fixed_modulus_leading
+31941	theorem		repeatTags_card_eq_weighted_count
+31945	theorem		projected_repeatTags_subset
+31957	theorem		repeatTags_subset_count_and_excess
+31987	theorem		census_no_right_of_lower_gap
+32016	theorem	private	census_projected_geometry
+32036	abbrev		ModulusTag
+32039	def		CleanCensus
+32044	def		censusTagExcess
+32048	theorem	private	census_log_bounds
+32065	theorem		census_global_tag_bounds_eventually
+32097	theorem		census_class_tag_bounds_eventually
+32147	theorem		censusTagExcess_pospart_eq_sum_filter
+32167	def		CensusExcessBound
+32174	def		OneConductorClass
+32177	theorem		census_global_tag_excess_eventually
+32198	theorem		census_class_tag_excess_eventually
+32217	theorem		census_376_low_tag_global_excess_eventually
+32224	theorem		census_376_low_tag_class_excess_eventually
+32231	theorem		census_376_mid_tag_global_excess_eventually
+32238	theorem		census_376_high_tag_global_excess_eventually
+32258	def		tagCharacter
+32259	def		tagZero
+32261	theorem		census_tag_zero_geometry
+32276	theorem	private	cd_census_fiber
+32305	theorem	private	cd_census_order_sum
+32326	theorem		cd_census_rows
+32336	theorem		cd_census_small_quotients
+32358	def		CensusDensityBound
+32369	theorem		eventually_census_density_bound
+32467	theorem	private	B_mod_bound
+32480	theorem	private	B_mod_nonneg
+32488	theorem		moderate_real_own_raw_1
+32514	theorem		moderate_real_own_raw_2
+32541	theorem		moderate_real_raw_1
+32568	theorem		moderate_real_raw_2
+32596	theorem		moderate_real_raw_4
+32623	theorem		moderate_real_raw_5
+32651	theorem		moderate_real_raw_7
+32679	theorem		moderate_real_raw_9
+32707	theorem		moderate_real_near_class_number
+32722	def	private	characterPhase
+32725	theorem	private	characterPhase_mul
+32734	theorem	private	characterPhase_conj
+32747	theorem	private	characterPhase_norm_le
+32755	theorem		pair_primeSum_nonneg
+32808	theorem	private	rational_prime_term_shift
+32835	theorem	private	rational_prime_terms_summable
+32861	theorem		tendsto_rational_primeSum
+32896	theorem	private	rational_primeWeight_nat_nonneg
+32902	theorem		heathBrown_rational_primeTest_nonneg
+32932	theorem		pair_rational_primeTest_nonneg
+32948	theorem		pair_anchor_primeTest_nonneg
+32968	theorem		anchorRationalKernelReal_antitone
+32978	theorem	private	anchor_kernel_increment_eq
+32991	theorem		anchor_kernel_increment_antitone
+33013	theorem		anchor_gap_certificate_of_margin
+33026	theorem		rational_gap_certificate_of_margin
+33051	structure		PrimeTestWindow
+33060	theorem	private	same_ordinate_difference
+33064	theorem	private	normalized_gap_window
+33074	theorem		cross_secondary_gap_of_strip_at
+33181	theorem		cross_secondary_gap_53_of_strip
+33204	structure		ModulusWindowGrowth
+33216	theorem		eventually_modulus_window_growth
+33250	theorem		ModulusWindowGrowth.primeTestWindow
+33273	theorem		rational_principal_resolvent_dominated
+33306	theorem	private	scaled_line_sub
+33311	theorem	private	rational_re_ofReal
+33319	theorem	private	rational_re_le_large_ordinate
+33347	theorem		same_secondary_gap_of_strip_at
+33567	theorem		rational_scaled_line_sub
+33572	theorem		rational_kernel_ofReal_re
+33580	theorem		rational_kernel_re_le_height
+33605	theorem		rational_prime_window_upper
+33649	theorem	private	conj_LSeries_term
+33667	theorem		LFunction_inv_conj
+33694	theorem		regularizedL_inv_conj_line_zero
+33715	def	private	fourthPrimeWeight
+33722	theorem	private	norm_line_sub_line
+33731	theorem	private	power_predecessor_inv
+33741	theorem		low_order_real_part_gap_of_weighted_strip
+33909	theorem		low_order_real_part_gap_of_strip
+33929	theorem		order_three_gap_quarter
+33942	theorem		order_four_gap_228
+33955	theorem		order_four_small_square_gap
+33983	theorem	private	anchor_kernelReal_antitone
+33993	theorem	private	anchor_kernel_zero_re
+33997	theorem	private	anchor_window_im
+34005	theorem		high_order_real_part_gap_of_strip
+34115	theorem		quadratic_nonreal_leading_gap
+34327	theorem	private	tendsto_rational_primeSum_RationalFourTerm
+34363	theorem		quadratic_four_primeSum_nonneg
+34405	theorem		quadratic_four_rational_primeTest_nonneg
+34434	theorem		two_rational_primeTest_nonneg
+34471	theorem		leading_zero_simple_of_strip
+34546	theorem		line_of_coordinates
+34549	theorem		order_power_ne_one
+34554	theorem		leading_case_window
+34573	theorem		eventually_leading_gap_or_real
+34680	theorem		eventually_no_fixed_conductor_zero
+34731	theorem	private	runner_fixed_height_sub
+34735	theorem	private	runner_rational_real
+34746	theorem		rational_real_runner_up_gap_eventually
+34880	theorem		rational_kernel_defect_le_real
+34968	theorem		rational_same_character_runner_up_gap_eventually
+35158	def		modulusRivals
+35163	theorem		quadratic_mul_ratio
+35170	theorem		modulus_rival_window
+35207	theorem	private	weighted_runner_gap
+35222	theorem		eventually_modulus_real_rival_gap
+35357	structure		RealRivalTest
+35366	def		realRivalTests
+35376	theorem		eventually_modulus_moderate_rivals
+35403	theorem		strengthened_moderate_square_budgets
+35427	theorem	private	B_low_bound
+35440	theorem	private	B_low_nonneg
+35448	theorem		raw_density_376_low_complex_numbers
+35506	theorem		tiny_real_density_numbers
+35568	theorem		moderate_real_near_class_mass_le
+35604	theorem	private	tiny_real_point_square_le
+35625	theorem		tiny_real_class_square_of_rival_bounds
+35651	def		CensusClassCountBound
+35659	theorem		census_376_class_tag_count_eventually
+35682	theorem		census_376_low_class_counts_eventually
+35729	theorem		census_376_mid_class_counts_eventually
+35755	theorem		census_376_moderate_near_class_count_eventually
+35772	theorem	private	low_complex_band_pointwise
+35904	theorem	private	indicator_balance
+35909	theorem		rational_376_low_complex_clipped_le
+35973	theorem	private	class376_band_pointwise
+36004	theorem	private	scaled_indicator_sum
+36013	theorem		rational_376_class_clipped_le
+36066	theorem		census_376_low_class_clipped_eventually
+36089	theorem		census_376_mid_class_clipped_eventually
+36112	theorem		census_376_high_class_clipped_eventually
+36147	theorem		mem_modulus_conjugate
+36159	theorem		eventually_modulus_leading_simple
+36193	theorem		repeatTags_card_le_of_simple_pair
+36210	theorem		repeatTags_class_card_le_of_simple_pair
+36234	theorem		repeatTags_mem_zero
+36238	theorem		repeatTags_ne_zero_iff_fst_ne
+36251	theorem		repeatTags_card_le_of_simple_single
+36275	theorem		early_zero_eq_leading_or_conj_of_strip_localized_at
+36338	theorem		early_zero_53_eq_leading_or_conj_of_strip_localized
+36353	theorem		early_zero_60_eq_leading_or_conj_of_strip_localized
+36385	theorem		quadratic_secondary_gap_of_strip
+36646	theorem		early_zero_53_eq_quadratic_pair_localized
+36710	theorem		high_order_real_part_gap_of_weighted_strip
+36801	theorem		high_order_real_part_gap_of_mixed_strip
+36837	theorem		high_order_fixed_even_conductor_gap
+36901	theorem		order_four_fixed_square_gap
+36952	theorem		eventually_modulus_early_complex_orbit
+37017	theorem		eventually_modulus_conjugate_separate_class
+37095	theorem		fixed_real_gap_of_no_siegel
+37138	theorem		modulus_rank_of_conjugate_pair
+37162	theorem		modulus_rank_of_single_leader
+37185	theorem		eventual_real_lower_gap_for_census
+37211	theorem		mem_modulusRivals_iff
+37236	def		CensusClippedBound
+37241	theorem		clippedGapWeight_eq_of_le
+37245	theorem		CensusClippedBound.of_minimum
+37256	theorem		class_filter_is_one_class
+37261	theorem		erased_tag_mem_modulusRivals
+37271	theorem		modulus_moderate_class_square
+37303	theorem		modulus_moderate_class_square_uniform
+37342	def		exponentialAutoCoeff
+37346	def		exponentialAutoTransform
+37350	def		exponentialPulse
+37353	theorem	private	exp_pair_integrable
+37357	theorem	private	exp_pair_integral
+37365	theorem		exponential_cauchy_nonneg
+37403	theorem	private	exp_coeff_transform_sum
+37411	theorem		exponentialAutoTransform_re_nonneg
+37488	def		exponentialPrimeTest
+37492	theorem	private	shift_recip_scale
+37501	theorem		exponentialPrimeTest_eq_local
+37521	theorem		exponential_prime_remainder_re_le
+37558	theorem	private	local_logDeriv_eq_inside
+37594	theorem		exponential_prime_nonprincipal_upper
+37751	theorem	private	principal_scaled_resolvent
+37760	theorem		exponential_prime_principal_upper_with_left_zeros
+37860	theorem		exponential_prime_principal_upper_eventually
+37974	def		exponentialAutoWeight
+37977	theorem	private	complex_exp_term_Ioi
+37984	theorem		exponentialAutoWeight_eq_integral
+38014	theorem		exponentialAutoWeight_nonneg
+38023	theorem		exponentialAutoTransform_eq_integral
+38059	theorem	private	exponential_term_shift
+38074	theorem	private	weighted_exponential_terms
+38106	theorem	private	tendsto_exponential_primeSum
+38142	theorem		quadratic_four_exponential_primeTest_nonneg
+38173	def	noncomputable	exponentialAutoTransformReal
+38177	theorem		exponentialAutoTransformReal_nonneg
+38187	theorem		exponentialAutoWeight_zero
+38194	theorem		exponential_real_runner_up_gap_eventually
+38344	theorem	private	exponentialPulse_polynomial
+38359	theorem		exists_positive_exponential_pulse_approx
+38439	def	private	nearBox
+38442	theorem	private	nearBox_continuous
+38445	theorem	private	nearBox_nonneg
+38447	theorem	private	nearBox_le_one
+38450	theorem	private	nearBox_eq_one
+38456	theorem	private	nearBox_eq_zero
+38462	theorem	private	box_integral
+38474	theorem	private	box_integrable
+38481	theorem	private	exp_pulse_product_integrable
+38499	theorem		exists_exponential_box_envelope
+38601	def		exponentialAutoMoment
+38604	theorem	private	auto_complex_integrable
+38620	theorem		auto_moment_integrable
+38639	theorem		exponentialAutoTransform_defect_le
+38705	theorem	private	triangle_as_indicator
+38712	theorem	private	triangle_integrable
+38720	theorem	private	triangle_integral
+38732	theorem	private	triangle_first_moment
+38749	theorem	private	exp_first_moment
+38757	theorem	private	auto_scalar_integrable
+38764	theorem	private	auto_integral_eq_re
+38774	theorem		exists_exponential_repulsion_kernel
+38886	theorem	private	tiny_gap_numeric_power
+38897	theorem		tiny_gap_exponential_factor_le
+38920	theorem		tiny_gap_distinct_margin
+38938	theorem		tiny_real_distinct_log_repulsion
+39036	theorem	private	exponential_transform_re_le_ordinate
+39052	theorem		exponential_same_character_runner_up_gap_eventually
+39275	theorem		tiny_real_same_log_repulsion_sharp
+39359	theorem		eventually_modulus_tiny_real_rivals_of_growth
+39470	structure		CensusModerateWeights
+39484	theorem		CensusModerateWeights.class5
+39493	theorem		modulus_class_square_moderate
+39541	theorem		modulus_class_square_tiny
+39582	structure		CensusWeights
+39591	theorem		CensusDensityBound.plain_tail
+39599	theorem		eventually_census_weights
+39696	theorem		fixedModulusClassBound_of_clean
+39728	theorem		oneConductorClass_of_filter
+39733	theorem	private	class_image_mem_of_classical
+39742	theorem	private	class_tail_clipped
+39757	theorem		census_376_low_class_square_eventually
+39804	theorem		census_376_mid_class_square_eventually
+39835	theorem		census_376_high_class_square_eventually
+39878	theorem		rational_kernel_defect_le_five_inverse_sq
+39947	theorem	private	rational_phase_formula
+39976	theorem	private	rational_phase_lower_at_two
+39999	theorem	private	rational_nozero_norm_moderate
+40017	theorem		same_moderate_rival_false
+40083	theorem		same_real_leading_secondary_gap_53_of_strip
+40395	theorem		eventually_modulus_mid_real_rivals
+40501	theorem	private	tiny_cutoff_budget
+40523	theorem		fixedModulusClassBound_of_no_siegel
+40652	theorem	private	class_squared_eq_pair_sum
+40691	theorem		Conjectures.Goldbach.FixedModulusZeroClassSquare
+40746	theorem		fixedModulusClassBound_via_public_square

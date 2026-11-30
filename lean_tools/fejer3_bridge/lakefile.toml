@@ -1,0 +1,14 @@
+name = "fejer3_bridge"
+version = "0.1.0"
+defaultTargets = ["Fejer3", "AxiomsCheck"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "Fejer3"
+
+[[lean_lib]]
+name = "AxiomsCheck"

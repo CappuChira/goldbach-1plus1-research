@@ -1,0 +1,23 @@
+﻿TOTAL project modules: 6206
+target module present: True  lines=8963
+
+DIRECT dependents (1):
+  Conjectures.Goldbach.FixedModulusZeroClassSquare  lines=40784
+
+TRANSITIVE dependents (12):
+  Conjectures.Cuts.Task16efd0237886da3bd13ba9b9  lines=706
+  Conjectures.Cuts.Task285759be9e2b5cf718930dc7  lines=382
+  Conjectures.Cuts.Task36be5cd937a02576f000cc6b  lines=244
+  Conjectures.Cuts.Task3c38d8424d0c1d1166c1e09d  lines=127
+  Conjectures.Cuts.Task6a36501918cc942706aaab91  lines=298
+  Conjectures.Cuts.Taskaeb44c032e36f43f6c81b588  lines=846
+  Conjectures.Cuts.Taskc498ad5f91db46b6f87b2554  lines=2493
+  Conjectures.Goldbach.BinaryShiftExceptionUnion  lines=21647
+  Conjectures.Goldbach.DigitalMirrorExceptions  lines=2912
+  Conjectures.Goldbach.FixedModulusZeroClassSquare  lines=40784
+  Conjectures.Goldbach.GoldbachTuplesDensityOne  lines=291
+  Conjectures.Goldbach.GoldbachTwinsDensityOne  lines=102
+TOTAL dependent lines (transitive, excluding target): 70832
+
+IMPORT LINES OF TARGET:
+   ['Mathlib']

@@ -1,0 +1,104 @@
+{
+ "auditor": {
+  "huang_li_ehmu": {
+   "c_star": "499519023594000000000000/762238922334612828329557",
+   "gap_multiple": null,
+   "lp_objective": "-762238922334612828329557/500000000000000000000000",
+   "sigma2_star": null,
+   "verdict": "NO-GO (c* = 0.655331 < 1: with the single-prime weight raised to 1 the A-term cannot pay for the cover)"
+  },
+  "huang_li_ehmu_switching": {
+   "c_star": "499519023594000000000000/762238922334612828329557",
+   "gap_multiple": "31872443962000000000000/164793759645251978863163",
+   "lp_objective": "-834244287542748021136837/1000000000000000000000000",
+   "sigma2_star": [
+    "164793759645251978863163/15936221981000000000000",
+    "164793759645251978863163/15936221970000000000000"
+   ],
+   "verdict": "NO-GO (no upper-bound sieve on part of the P2 range: s <= 1 at the declared level)"
+  },
+  "li_liu_1p9": {
+   "c_star": null,
+   "gap_multiple": null,
+   "lp_objective": null,
+   "sigma2_star": null,
+   "verdict": "NO-COST (margin positive for every slack)"
+  },
+  "perfect_type2": {
+   "c_star": "9907/16012",
+   "gap_multiple": "15936221981/2860000000",
+   "lp_objective": "-49249/50000",
+   "sigma2_star": [
+    "5720000000/15936221981",
+    "572000000/1593622197"
+   ],
+   "verdict": "NO-GO (balance <= 0 under the declared slack rule)"
+  },
+  "perfect_type2_u1": {
+   "c_star": "9907/16012",
+   "gap_multiple": null,
+   "lp_objective": "-4003/2500",
+   "sigma2_star": null,
+   "verdict": "NO-GO (c* = 0.618723 < 1: with the single-prime weight raised to 1 the A-term cannot pay for the cover)"
+  },
+  "selberg_floor": {
+   "c_star": "9907/16012",
+   "gap_multiple": "15936221981/2860000000",
+   "lp_objective": "-49249/50000",
+   "sigma2_star": [
+    "5720000000/15936221981",
+    "572000000/1593622197"
+   ],
+   "verdict": "NO-GO (balance <= 0 under the declared slack rule)"
+  },
+  "visio_vanitas_k2": {
+   "c_star": "9907/16012",
+   "gap_multiple": "14515587609/178750000",
+   "lp_objective": "-49249/50000",
+   "sigma2_star": [
+    "357500000/14515587609",
+    "2860000000/116124700867"
+   ],
+   "verdict": "NO-GO (parity floor above sigma_2*)"
+  },
+  "visio_vanitas_k2_corrected": {
+   "c_star": "9907/16012",
+   "gap_multiple": "69480929319/572000000",
+   "lp_objective": "-49249/50000",
+   "sigma2_star": [
+    "1144000000/69480929319",
+    "5720000000/347397698487"
+   ],
+   "verdict": "NO-GO (parity floor above sigma_2*)"
+  },
+  "visio_vanitas_k2_u1": {
+   "c_star": "9907/16012",
+   "gap_multiple": null,
+   "lp_objective": "-4003/2500",
+   "sigma2_star": null,
+   "verdict": "NO-GO (c* = 0.618723 < 1: with the single-prime weight raised to 1 the A-term cannot pay for the cover)"
+  }
+ },
+ "projects": {
+  "cel_swar": {
+   "decls": 25,
+   "decls_sha256": "dcb6a6f43bfc456d",
+   "neg": 4
+  },
+  "clpf_floor": {
+   "decls": 7,
+   "decls_sha256": "251c8eb09496930d",
+   "neg": 3
+  },
+  "fejer3_bridge": {
+   "decls": 10,
+   "decls_sha256": "ba2a495d75a142ec",
+   "neg": 4
+  },
+  "parity_nogo": {
+   "decls": 20,
+   "decls_sha256": "b181d36524260d7d",
+   "neg": 3
+  }
+ }
+}

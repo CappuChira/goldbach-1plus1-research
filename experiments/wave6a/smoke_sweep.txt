@@ -1,0 +1,5 @@
+=== Wave 6A (K0, M) sweep at L = 70, K = 11 ===
+  4 sub-slab(s); S2_w = 8.3326e+14; D_arc = 32
+  K0= 36 M= 35: lnJ(t=1.45,key0)=  49.285 dyad_err=7.1696e-3 xmax<=0.8473 H0<=0.16854 rhs<=1.1667 margin>=-0.1667 d*=8 ci=4
+  BEST: K0=36 M=35 margin >= -0.1667 (dyad_err=7.1696e-3)
+[F2-AUDIT] polygon containment assertions: 448 calls, max vertex |z|^2 = 0.8330423244, max vertex |(z-1/5)/(4/5)|^2 = 0.7944723819, violations = 0

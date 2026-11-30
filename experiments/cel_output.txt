@@ -1,0 +1,19 @@
+CEL -- certified reciprocal-prime envelope (all primes <= 2048 exact)
+        cell             lo             hi      width
+[   16,   32)    0.221674192    0.221674192   1.00e-12
+[   32,   64)    0.148160200    0.148160200   1.00e-12
+[   64,  128)    0.143813572    0.143813572   1.00e-12
+[  128,  256)    0.125968594    0.125968594   1.00e-12
+[  256,  512)    0.117023059    0.117023059   1.00e-12
+[  512, 1024)    0.101356900    0.101356900   1.00e-12
+[ 1024, 2048)    0.093398263    0.093398263   1.00e-12
+sum over all cells in [0.951394780, 0.951394780]  (exact value 0.951394780)
+join with 0: width 2.22e-01;  scale by [1/2, 51/100]: hi[0] in [0.000000, 0.113054]
+
+wrote D:\hajimi\research_hub\experiments\CEL_Demo.lean
+lean CEL_Demo.lean
+'pi_le_envU' depends on axioms: [propext]
+'envL_le_pi' depends on axioms: [propext]
+'recip_le_envR' depends on axioms: [propext]
+'join_upper' depends on axioms: [propext]
+exit=0

@@ -1,0 +1,21 @@
+=== Wave 6A dyadic-hole uniform tail (L >= 140), K = 11 ===
+  [CHECK] pure CW: upstream(backward) vs ours(forward), key 0:
+     t=0.80: lnC_up=   31.510 lnC_fwd=   31.709 | lam_up=  1.2591 lam_fwd=  1.2591
+     t=1.10: lnC_up=   62.245 lnC_fwd=   62.634 | lam_up=  1.5764 lam_fwd=  1.5764
+     t=1.45: lnC_up=  105.610 lnC_fwd=  106.257 | lam_up=  2.1636 lam_fwd=  2.1636
+     t=1.90: lnC_up=  165.764 lnC_fwd=  166.761 | lam_up=  3.3537 lam_fwd=  3.3537
+     t=2.45: lnC_up=  241.067 lnC_fwd=  242.438 | lam_up=  6.5000 lam_fwd=  5.7970
+     t=3.10: lnC_up=  331.086 lnC_fwd=  332.362 | lam_up= 23.0000 lam_fwd= 11.0996
+     t=4.00: lnC_up=  455.176 lnC_fwd=  457.044 | lam_up= 51.0000 lam_fwd= 27.2991
+     t=5.10: lnC_up=  606.529 lnC_fwd=  609.521 | lam_up=154.0000 lam_fwd= 82.0110
+     t=6.40: lnC_up=  785.934 lnC_fwd=  789.778 | lam_up=601.4444 lam_fwd=300.9225
+  TAIL (upstream pure CW): xmax<=0.7991 H0<=0.08603 rhs<=1.0755 margin>=-0.0755
+  HOLE K0=  0 M= 52: lnC(t=1.1)=  62.634 lam=  1.5764 dyad_err@N_min=2.9386e-3 -> xmax<=0.8017 H0<=0.08944 rhs<=1.0948 margin>=-0.0948
+      dyad_err growth with N (L=140, +10, +20, +40): 1.1262e-01 4.2558e+00 5.8610e+03   => NOT monotone decreasing: uniform tail INVALID
+  HOLE K0= 60 M= 52: lnC(t=1.1)=  62.265 lam=  1.5764 dyad_err@N_min=7.2869e-3 -> xmax<=0.7993 H0<=0.08664 rhs<=1.0878 margin>=-0.0878
+      dyad_err growth with N (L=140, +10, +20, +40): 2.6073e-01 9.3133e+00 1.1705e+04   => NOT monotone decreasing: uniform tail INVALID
+  HOLE K0= 90 M= 48: lnC(t=1.1)=  61.977 lam=  1.5764 dyad_err@N_min=2.6989e+0 -> xmax<=0.7974 H0<=0.08518 rhs<=3.7645 margin>=-2.7645
+      dyad_err growth with N (L=140, +10, +20, +40): 9.5082e+01 3.3394e+03 4.0717e+06   => NOT monotone decreasing: uniform tail INVALID
+  HOLE K0= 36 M= 35: lnC(t=1.1)=  61.955 lam=  1.5764 dyad_err@N_min=1.1399e+8 -> xmax<=0.7972 H0<=0.08469 rhs<=113991027.4762 margin>=-113991026.4762
+      dyad_err growth with N (L=140, +10, +20, +40): 4.1234e+09 1.4810e+11 1.8761e+14   => NOT monotone decreasing: uniform tail INVALID
+[F2-AUDIT] polygon containment assertions: 520 calls, max vertex |z|^2 = 0.7359852770, max vertex |(z-1/5)/(4/5)|^2 = 0.7330447855, violations = 0

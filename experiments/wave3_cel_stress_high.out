@@ -1,0 +1,8 @@
+==============================================================================
+Wave 3 / CEL : certified reciprocal-prime envelopes -- cross-range stress test
+==============================================================================
+        P  cells  #primes    max width       KB    lean s  exit  axioms
+     4096     10      564     8.00e-02      5.0      11.2     0  propext
+    negative test (envHi[0] - 1): exit = 0 (FAIL: kernel accepted)
+    16384     12     1900     6.90e-02     13.6      31.4     0  propext
+    65536     14     6542     6.06e-02     45.5     194.4     0  propext

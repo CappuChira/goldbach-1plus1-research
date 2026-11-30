@@ -1,0 +1,83 @@
+====================================================================================================
+FFSS -- Function-Field Switching Sandbox: Chen switching in F_q[t], exact counts
+====================================================================================================
+
+q = 3, n = 8, dz = 1, dy = 3  (n < 3*dy = 9: True)
+  |A| universe: irreducibles of degree < n = 508;  mid primes = 6;  y-primes = 6
+  sampled 40 monic N of degree 8
+   N(enc) |A| sm good1 good2 semiB triB sumU   B  B_r   P2  P2_r  bal2ex bal1ex bal1ro  sigB  sig2  sig2*
+     9525  508  6    52   291   239  217  690  106  144  396  574   104.0 -292.0 -489.0  1.36  1.45  0.263
+     7346  508  6    39   293   254  215  709   94  135  415  609   100.5 -314.5 -529.0  1.44  1.47  0.242
+    10431  508  6   255   485   230   23   68   31   38  596  839   452.5 -143.5 -390.0  1.23  1.41  0.759
+    11171  508  6    44   282   238  226  708  101  141  403  584    97.5 -305.5 -506.5  1.40  1.45  0.242
+     6994  508  6    50   285   235  223  695  110  138  394  576    99.5 -294.5 -490.5  1.25  1.46  0.253
+    10796  508  6    59   311   252  197  638  102  157  426  612   132.0 -294.0 -507.5  1.54  1.44  0.310
+    10388  508  6    28   211   183  297  954   73   99  243  371   -11.5 -254.5 -395.5  1.36  1.53 -0.047
+    11155  508  6    48   289   241  219  699  100  139  409  580   102.5 -306.5 -497.0  1.39  1.42  0.251
+    10434  508  6    51   289   238  219  696  104  142  405  580   102.0 -303.0 -497.0  1.37  1.43  0.252
+     8222  508  6    47   281   234  227  694  113  146  389  570    98.5 -290.5 -488.0  1.29  1.47  0.253
+    11005  508  6   124   385   261  123  379  107  169  575  829   259.0 -316.0 -601.0  1.58  1.44  0.450
+     7423  508  6   103   362   259  146  444  107  165  554  804   226.5 -327.5 -606.5  1.54  1.45  0.409
+  --- aggregates over the sample ---
+    good_1 (true Goldbach count, restricted to A)        min   18.000  mean   59.325  max  255.000
+    exact balance, target Omega<=2                       min  -18.000  mean  108.513  max  452.500
+    exact balance, target Omega<=1 (sigma=1)             min -378.500  mean -293.038  max -143.500
+    y-rough (sieve-visible) balance, target Omega<=1     min -656.500  mean -493.325  max -390.000
+    realised slack sigma_B = B_rough/B                   min    1.226  mean    1.417  max    1.815
+    realised slack sigma_2 = P2_rough/P2                 min    1.394  mean    1.452  max    1.542
+    required slack sigma_2* (architecture)               min   -0.072  mean    0.220  max    0.759
+    identity check: bal2 > good2 in 0/40 cases; bal1 > good1 in 0/40 cases (must be 0)
+    N with good_1 > 0                     : 40/40
+    N with positive exact 1+1 balance      : 0/40
+    N with positive y-rough 1+1 balance    : 0/40
+    verdict: sigma_2 (what a level-y upper-bound sieve sees) vs sigma_2* (what the architecture needs)
+
+q = 3, n = 10, dz = 1, dy = 4  (n < 3*dy = 12: True)
+  |A| universe: irreducibles of degree < n = 3502;  mid primes = 14;  y-primes = 14
+  sampled 8 monic N of degree 10
+   N(enc) |A| sm good1 good2 semiB triB sumU   B  B_r   P2  P2_r  bal2ex bal1ex bal1ro  sigB  sig2  sig2*
+    75135 3502 14  1166  2955  1789  547 2237  220  309 4554 6289  2259.5 -2294.5 -4074.0  1.40  1.38  0.496
+   105063 3502 14   278  1858  1580 1644 5897  403  585 2402 3303   338.0 -2064.0 -3056.0  1.45  1.38  0.141
+    78212 3502 14   133  1282  1149 2220 7667  310  411 1516 2110  -500.5 -2016.5 -2661.0  1.33  1.39 -0.330
+    62952 3502 14   556  2434  1878 1068 4132  431  658 3606 4882  1206.5 -2399.5 -3789.0  1.53  1.35  0.335
+    76406 3502 14   260  1802  1542 1700 5927  458  585 2430 3343   295.5 -2134.5 -3111.0  1.28  1.38  0.122
+   101756 3502 14   310  1945  1635 1557 5443  503  652 2553 3537   515.0 -2038.0 -3096.5  1.30  1.39  0.202
+    77573 3502 14   151  1305  1154 2197 7515  328  408 1538 2153  -433.5 -1971.5 -2626.5  1.24  1.40 -0.282
+    74003 3502 14   147  1310  1163 2192 7599  296  419 1501 2076  -459.5 -1960.5 -2597.0  1.42  1.38 -0.306
+  --- aggregates over the sample ---
+    good_1 (true Goldbach count, restricted to A)        min  133.000  mean  375.125  max 1166.000
+    exact balance, target Omega<=2                       min -500.500  mean  402.625  max 2259.500
+    exact balance, target Omega<=1 (sigma=1)             min -2399.500  mean -2109.875  max -1960.500
+    y-rough (sieve-visible) balance, target Omega<=1     min -4074.000  mean -3126.375  max -2597.000
+    realised slack sigma_B = B_rough/B                   min    1.244  mean    1.368  max    1.527
+    realised slack sigma_2 = P2_rough/P2                 min    1.354  mean    1.381  max    1.400
+    required slack sigma_2* (architecture)               min   -0.330  mean    0.047  max    0.496
+    identity check: bal2 > good2 in 0/8 cases; bal1 > good1 in 0/8 cases (must be 0)
+    N with good_1 > 0                     : 8/8
+    N with positive exact 1+1 balance      : 0/8
+    N with positive y-rough 1+1 balance    : 0/8
+    verdict: sigma_2 (what a level-y upper-bound sieve sees) vs sigma_2* (what the architecture needs)
+
+q = 5, n = 8, dz = 1, dy = 3  (n < 3*dy = 9: True)
+  |A| universe: irreducibles of degree < n = 14569;  mid primes = 15;  y-primes = 15
+  sampled 6 monic N of degree 8
+   N(enc) |A| sm good1 good2 semiB triB sumU   B  B_r   P2  P2_r  bal2ex bal1ex bal1ro  sigB  sig2  sig2*
+   509565 14569 15  2286  9750  7464 4819 16995 6675 9912 24960 37836  2719.0 -22241.0 -36735.5  1.48  1.52  0.109
+   641626 14569 15  2418  9863  7445 4706 16375 6887 10143 25202 38386  2923.0 -22279.0 -37091.0  1.47  1.52  0.116
+   768524 14569 15  1296  7771  6475 6798 24278 5520 8372 18045 27485  -345.0 -18390.0 -29256.0  1.52  1.52 -0.019
+   643029 14569 15  1721  8726  7005 5843 20648 6266 9271 21407 32494  1097.0 -20310.0 -32899.5  1.48  1.52  0.051
+   639878 14569 15  1316  7769  6453 6800 24267 5657 8383 17951 27356  -408.0 -18359.0 -29127.0  1.48  1.52 -0.023
+   458864 14569 15  2401  9921  7520 4648 16367 6814 10108 25324 38463  2963.5 -22360.5 -37146.5  1.48  1.52  0.117
+  --- aggregates over the sample ---
+    good_1 (true Goldbach count, restricted to A)        min 1296.000  mean 1906.333  max 2418.000
+    exact balance, target Omega<=2                       min -408.000  mean 1491.583  max 2963.500
+    exact balance, target Omega<=1 (sigma=1)             min -22360.500  mean -20656.583  max -18359.000
+    y-rough (sieve-visible) balance, target Omega<=1     min -37146.500  mean -33709.250  max -29127.000
+    realised slack sigma_B = B_rough/B                   min    1.473  mean    1.487  max    1.517
+    realised slack sigma_2 = P2_rough/P2                 min    1.516  mean    1.520  max    1.524
+    required slack sigma_2* (architecture)               min   -0.023  mean    0.059  max    0.117
+    identity check: bal2 > good2 in 0/6 cases; bal1 > good1 in 0/6 cases (must be 0)
+    N with good_1 > 0                     : 6/6
+    N with positive exact 1+1 balance      : 0/6
+    N with positive y-rough 1+1 balance    : 0/6
+    verdict: sigma_2 (what a level-y upper-bound sieve sees) vs sigma_2* (what the architecture needs)

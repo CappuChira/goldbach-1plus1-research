@@ -1,0 +1,60 @@
+==============================================================================
+FSS -- Finite Simplex Sieve : parity budget of Chen-type switching
+==============================================================================
+cV  = 2 e^-gamma A  in [0.839828783, 0.839845580]
+kappa = 11 cV       in [9.238117, 9.238301]
+model totals (v=w=1):  sum U_i = 1.299283  (= log(11/3) = 1.299283)
+                       sum b_i = 0.124945   (K2 certified B_ub = 0.3688)
+                       sum t_i = 0.216313   (semiprime switched set, model)
+
+calibration (K2 v2 East Track):  sigma_U = 1.232372   sigma_B = 2.951374
+constant-weight (u=v=1/2) balance = 0.005720  (K2 certified net margin 0.0056)
+
+[K=2 target]  LP status optimal;  optimal balance = 0.005720   (0.3s)
+   u profile: 0.500 0.500 0.500 0.500 0.500 0.500 0.500 0.500
+   v profile: 0.500 0.500 0.500 0.500 0.500 0.500 0.500 0.500
+   LP optimum - constant-weight balance = 0.000000
+
+[K=1 target, semiprime cost switched off]  optimal balance = 0.005720
+   total semiprime switched mass T2 = (1/kappa) int_(1/11)^(1/2) log((1-x)/x) dx/x = 0.232249
+   => critical slack sigma_2* = 0.024629   (parity floor is sigma_2 >= 2;
+      even a *sharp* upper bound sigma_2 = 1 is ~40.603042x too weak)
+
+sigma_2 sweep (sigma_U, sigma_B fixed at the K2 calibration):
+   sigma_2 = 0.00   balance = 0.005720
+   sigma_2 = 0.25   balance = -0.052342
+   sigma_2 = 0.50   balance = -0.110405
+   sigma_2 = 1.00   balance = -0.226529
+   sigma_2 = 2.00   balance = -0.458779
+   sigma_2 = 3.00   balance = -0.691028
+
+required B-side slack for the 1+1 target with a *sharp* semiprime bound (sigma_2 = 1):
+   sigma_B = 1.00   balance = -0.104622
+   sigma_B = 1.50   balance = -0.135858
+   sigma_B = 2.00   balance = -0.167095
+   sigma_B = 2.50   balance = -0.198331
+   sigma_B = 3.00   balance = -0.229567
+
+Type-II split: semiprime cost sigma_II on x < 1/5, sigma_2 on x >= 1/5
+   sigma_II = 1.00   balance = -0.300536
+   sigma_II = 2.00   balance = -0.458779
+   sigma_II = 3.00   balance = -0.617022
+
+sharp-sieve regime (sigma_B = sigma_2 = 1): balance vs sigma_U
+   sigma_U = 1.000   balance = 0.046337
+   sigma_U = 1.020   balance = 0.033344
+   sigma_U = 1.050   balance = 0.013854
+   sigma_U = 1.100   balance = -0.018628
+   sigma_U = 1.200   balance = -0.083592
+
+mass of the semiprime switched set by first-factor scale:
+   x_1 < 0.200 : 0.6626 of the model semiprime mass
+   x_1 < 0.250 : 0.8532 of the model semiprime mass
+   x_1 < 0.333 : 1.0000 of the model semiprime mass
+
+K=2 balance vs sigma_U (sigma_B fixed):
+   sigma_U = 1.00   balance = 0.156679
+   sigma_U = 1.20   balance = 0.026750
+   sigma_U = 1.25   balance = -0.005732
+   sigma_U = 1.50   balance = -0.168142
+   sigma_U = 2.00   balance = -0.492963

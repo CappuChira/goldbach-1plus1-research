@@ -1,0 +1,11 @@
+'Goldbach173808.packWholeSlots' depends on axioms: [propext, Quot.sound]
+'Goldbach173808.mediumBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach173808.emptyThirdCap' depends on axioms: [propext, Quot.sound]
+'Goldbach173808.rootReserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach173808.fiveSlotExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach173808.numericalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach173808.eventualRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m1.788s
+user	0m0.015s
+sys	0m0.015s

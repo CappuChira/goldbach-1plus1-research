@@ -1,0 +1,67 @@
+{
+ "repo": "audit_clones/goldbach-frontier",
+ "n_lean_files": 6376,
+ "total_lines": 912354,
+ "counts": {
+  "admit": 29,
+  "unsafe": 1
+ },
+ "hits": {
+  "admit": [
+   [
+    "lean.Goldbach.DoubleSieve5Defs",
+    2
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5MeanAuxPrime",
+    6
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5PiecesColumns",
+    2
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5PiecesGeometry",
+    1
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5PiecesGrid",
+    2
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5PiecesNorm",
+    1
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5ProfilesAuxCells",
+    1
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5ProfilesAuxPhysical",
+    3
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5ProfilesAuxPointwise",
+    2
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5ProfilesAuxSymmetry",
+    5
+   ],
+   [
+    "lean.Goldbach.DoubleSieve5Score",
+    4
+   ]
+  ],
+  "unsafe": [
+   [
+    "scripts.ReplayRoots",
+    1
+   ]
+  ]
+ },
+ "roots": [],
+ "closure_size": 0,
+ "closure_counts": {},
+ "closure_hits": {}
+}

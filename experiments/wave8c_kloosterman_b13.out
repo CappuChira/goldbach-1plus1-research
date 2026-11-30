@@ -1,0 +1,106 @@
+================================================================================================================
+Wave 8C / B : shift-average and Type-I^2 modulus decoupling vs the B13 far-product hard core
+================================================================================================================
+
+[0] regression against Wave 7A (96 x 64 grid, kappa grid + the crossover kappa_0)
+    (scan loaded from cache D:\hajimi\research_hub\experiments\wave8c_kloosterman_b13_scan.json)
+    far-region cells 4151 (Wave 7A: 4151), hard-core cells 3066 (Wave 7A: 3066)
+    hybrid row+DFI+2026 opens 1085 cells, hard core 0 (Wave 7A: 1085 / 0)
+    DFI conjecture opens 4151 cells, hard core 3066 (Wave 7A: 4151 / 3066)
+    regression: OK
+
+[1] full scan: cells where every frequency block is o(n) (pointwise target b < 1) and
+    cells where the mean square over the shift is o(n^2) (L2 target b < 1/2)
+    scheme                           far<1  far<1/2   hc<1  hc<1/2  best hc b  median hc b  worst hc b
+    trivial (l2)                         0        0      0       0     1.0406       1.1356      1.2435
+    repo Weil row bound               1085        0      0       0     1.0000       1.0596      1.1526
+    row + 2026                        1085        0      0       0     1.0000       1.0596      1.1526
+    row + DFI + 2026 (baseline)       1085        0      0       0     1.0000       1.0559      1.1188
+    + DFI conjecture                  4151        0   3066       0     0.7666       0.7946      0.8327
+    A shift-average LS (rigorous)     1085        0      0       0     1.0000       1.0384      1.0781
+    B modulus LS (hypothetical)       1085        0      0       0     1.0000       1.0559      1.1188
+    C q-peel, Cauchy-Schwarz          1085        0      0       0     1.0000       1.0559      1.1188
+    D Titchmarsh conj (index-robust)    4151        0   3066       0     0.7515       0.8631      0.9544
+    E completion+Weil (Type-I level)       0        0      0       0          -            -           -
+    counterfactual: row with mu -> mu-1/16    2897        0   1812       0     0.9297       0.9893      1.0823
+
+    => A, B, C open 0 hard-core cells.  A is rigorous but is an L2 bound: at the crossover it gives
+       exactly n^{mu + 1/2} (mu <= 1/2) resp. worse (mu > 1/2), and its L2 target b < 1/2 is never met.
+       D (a conjecture) opens every cell: the Titchmarsh-type power saving IS the missing input.
+       The counterfactual row-peel shows what a Type-I level of distribution for the left-step weight
+       would buy (see [5]).
+
+[2] block ledger at three hard-core points (block exponent, must be < 1 pointwise / < 1/2 in L2)
+    --- lam = 0.6000, mu = 0.5000  (kappa_0 = 0.1000; index |th|A/MN = n^+0.0000)
+        kappa  trivial     row  hybrid |  A shift-avg  B modulus L  C q-peel (t  D Titchmars  E completio     conj
+        0.0000   1.0000   0.9157   0.9157 |       0.9500       1.0000       1.0230       0.7500            -   0.7500
+        0.0250   1.0250   0.9407   0.9407 |       0.9625       1.0125       1.0469       0.7750            -   0.7625
+        0.0500   1.0500   0.9657   0.9657 |       0.9750       1.0250       1.0744       0.8000            -   0.7750
+        0.0750   1.0750   0.9907   0.9907 |       0.9875       1.0375       1.1062       0.8250            -   0.7875
+        0.1000   1.1000   1.0157   1.0157 |       1.0000       1.0500       1.1362       0.8500            -   0.8000
+        0.1500   1.1000   1.0157   1.0157 |       0.9750       1.0250       1.1462       0.8500            -   0.7750
+        0.4000   1.1000   1.0157   1.0125 |       0.8500       0.9000       1.1963       0.8500            -   0.6500
+        0.5000   1.1000   1.0157   1.0000 |       0.8000       0.8500       1.2163       0.8500            -   0.6000
+    --- lam = 0.5500, mu = 0.5500  (kappa_0 = 0.1000; index |th|A/MN = n^+0.0000)
+        kappa  trivial     row  hybrid |  A shift-avg  B modulus L  C q-peel (t  D Titchmars  E completio     conj
+        0.0000   1.0000   0.9344   0.9344 |       1.0000       1.0000       1.0125       0.7250            -   0.7250
+        0.0250   1.0250   0.9594   0.9594 |       1.0125       1.0125       1.0344       0.7500            -   0.7375
+        0.0500   1.0500   0.9844   0.9844 |       1.0250       1.0250       1.0619       0.7750            -   0.7500
+        0.0750   1.0750   1.0094   1.0094 |       1.0375       1.0375       1.0938       0.8000            -   0.7625
+        0.1000   1.1000   1.0344   1.0344 |       1.0500       1.0500       1.1238       0.8250            -   0.7750
+        0.1500   1.1000   1.0344   1.0323 |       1.0250       1.0250       1.1338       0.8250            -   0.7500
+        0.4000   1.1000   1.0344   1.0010 |       0.9000       0.9000       1.1838       0.8250            -   0.6250
+        0.5500   1.1000   1.0344   0.9823 |       0.8250       0.8250       1.2138       0.8250            -   0.5500
+    --- lam = 0.5000, mu = 0.5781  (kappa_0 = 0.0781; index |th|A/MN = n^+0.0000)
+        kappa  trivial     row  hybrid |  A shift-avg  B modulus L  C q-peel (t  D Titchmars  E completio     conj
+        0.0000   1.0000   0.9504   0.9504 |       1.0391       1.0391       1.0078       0.7109            -   0.7500
+        0.0195   1.0195   0.9700   0.9700 |       1.0488       1.0488       1.0262       0.7305            -   0.7598
+        0.0391   1.0391   0.9895   0.9895 |       1.0586       1.0586       1.0477       0.7500            -   0.7695
+        0.0586   1.0586   1.0090   1.0090 |       1.0684       1.0684       1.0703       0.7695            -   0.7793
+        0.0781   1.0781   1.0286   1.0286 |       1.0781       1.0781       1.0938       0.7891            -   0.7891
+        0.1281   1.0781   1.0286   1.0286 |       1.0531       1.0531       1.1038       0.7891            -   0.7641
+        0.4000   1.0781   1.0286   0.9965 |       0.9172       0.9172       1.1581       0.7891            -   0.6281
+        0.5781   1.0781   1.0286   0.9743 |       0.8281       0.8281       1.1938       0.7891            -   0.5391
+
+[3] why both routes fail: the index is invariant
+    A (shift average).  sum_{n in [X,2X]} |S(n)|^2 = sum_{xi,xi'} c_xi conj(c_xi') T(xi - xi'),
+      T(eta) = sum_n e(n eta) << min(X, ||eta||^{-1}).  The frequencies xi = k g^{-1}/h have
+      denominators <= H, so the large sieve constant is X + H^2 = n + n^{2mu}: t = max(1/2, mu).
+      The diagonal n = n' contributes X * sum |c|^2, i.e. the l2 pointwise bound: averaging over n
+      can never beat the l2 bound at a single n, and exploiting the signs of mu(b), Lambda(q) in the
+      off-diagonal is the same bilinear Kloosterman-fraction problem with index (n - n') k.
+      lam=0.600 mu=0.500: crossover block of A = n^1.0000 (target n^1 pointwise, n^{1/2} in L2); H^2/X = n^+0.0000
+      lam=0.550 mu=0.550: crossover block of A = n^1.0500 (target n^1 pointwise, n^{1/2} in L2); H^2/X = n^+0.1000
+      lam=0.500 mu=0.578: crossover block of A = n^1.0781 (target n^1 pointwise, n^{1/2} in L2); H^2/X = n^+0.1562
+    B/C (modulus decoupling).  h = b q with q <= n^{1/16} = U.  The left-step weight is
+      w_g = (mu_{>U} * 1)(g) with g = d m, d in (U, n^{1/4}].  Two facts:
+      (i) the q-part can be completed (G = n^lam >> q) and is BV-accessible (q <= n^{1/16} <= G^{1/2}),
+          but the CRT phase e(a g_b^{-1} B_q / b) carries q through B_q = b^{-1} mod q, i.e. through
+          s_0(q) = (q q_b^{-1} - 1)/b: the peeled q-sum is itself a Kloosterman-fraction sum with
+          modulus b and index a g_b^{-1} s_0(q) -- the index is unchanged (|index| >= n^{1+kappa});
+      (ii) the remaining cofactor b ~ n^{mu - t} exceeds the Type-I range G^{1/2} = n^{lam/2} in the
+          whole hard core: mu - 1/16 >= 0.4336 > 0.3327 >= lam/2.  So neither completion mod b nor
+          Bombieri-Vinogradov for w_g in progressions mod b is available; Cauchy-Schwarz over q
+          (scheme C) costs n^{tq} and makes the index-to-length ratio |th|A/(M B) = n^{tq} > 1 at kappa_0.
+      Even the strongest conceivable large sieve over the modulus (scheme B) leaves the crossover
+      block at n^{1/2 + (mu + max(lam,mu))/2} > n.
+
+[4] exceptional-set reading.  If the B13 block bound for the shift n is n^{b(kappa)}, then
+    #{n <= X : |S_kappa(n)| > n} <= X^{2 b - 1}.  Best and worst hard-core exponents:
+      A shift-average LS (rigorous)  exception exponent 2b - 1 in [+1.0000, +1.1562]  (trivial bound: 1)
+      B modulus LS (hypothetical)    exception exponent 2b - 1 in [+1.0001, +1.2376]  (trivial bound: 1)
+      C q-peel, Cauchy-Schwarz       exception exponent 2b - 1 in [+1.0001, +1.2376]  (trivial bound: 1)
+      D Titchmarsh conj (index-robust) exception exponent 2b - 1 in [+0.5030, +0.9089]  (trivial bound: 1)
+      + DFI conjecture               exception exponent 2b - 1 in [+0.5333, +0.6654]  (trivial bound: 1)
+      row + DFI + 2026 (baseline)    exception exponent 2b - 1 in [+1.0001, +1.2376]  (trivial bound: 1)
+    => no unconditional improvement of the exceptional-set exponent follows from A, B or C; the best
+       conceivable (DFI conjecture) still gives only 2b - 1 >= 0.53 > 1/2, i.e. L2-B13 alone cannot
+       beat the X^{1/2} circle-method barrier either.
+
+[5] counterfactual: what a Type-I level of distribution for the left-step weight would buy
+    region 2 lam + 3 mu < 1361/512 + 3/16 = 2.845703: 2897 far cells (scan: 2897), 1812 hard-core cells (scan: 1812)
+    Type-I level needed, theta_I = (mu - 1/16)/lam: min 0.6536, median 0.8737, max 1.1150; cells with theta_I > 1 (cofactor b > G, peel not even formulable): 185
+    => a Type-I level of distribution >= 0.6536 for w_g = mu_{>U} * 1 (instead of 1/2)
+       would open 1812 of 3066 hard-core cells (59.1%).  This is a concrete,
+       checkable target for a 'Type-I^2 large sieve' -- and it is not a Kloosterman-fraction bound.
+SVG written to D:/hajimi/research_hub/experiments/wave8c_kloosterman_b13.svg (1172 elements)

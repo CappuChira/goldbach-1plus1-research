@@ -1,0 +1,32 @@
+section                            up_code gp_code  gp-up  up-gp
+VaughanDyadic                          117     117      0      0
+VaughanIdentity                        135     130      0      5
+VaughanHyperbola                       112     106      0      6
+VaughanWeighted                         83      73      0     10
+FirstDerivativeSum                      91      14      0     77
+ThreePrimePartialSummation              93      34      0     59
+VaughanTypeI                           136     136      0      0
+VaughanDecomposition                    90      61      0     29
+DivisorSquareMean                      131     125      0      6
+VaughanDyadicDecomposition              75      56      0     19
+HyperbolaCorrelation                    80      51      0     29
+VaughanBilinear                        256     167      0     89
+HyperbolaTypeII                        133      49      0     84
+GeometricCharacterBound                131      59      0     72
+RationalPhaseSpacing                   339     320      0     19
+VaughanNearRational                    236      89      0    147
+VaughanHyperbolicNearRational           43      43      0      0
+VaughanDyadicEstimate                   81      81      0      0
+TypeIIBlockScalar                       36      36      0      0
+HyperbolaDyadicBridge                   65      25      0     40
+VaughanDyadicUniform                   112     112      0      0
+VaughanCutoff                          161     148      0     13
+VaughanOptimized                        70      70      0      0
+RationalPhaseHyperbola                 205     205      0      0
+RealPhaseEnvelope                       82      82      0      0
+RealTypeI                              208      23      0    185
+VaughanRealTypeIHyperbolic              80      80      0      0
+VaughanTypeINormalized                  89      89      0      0
+VaughanEstimate                        122     122      0      0
+TOTAL                                 3592    2703
+gp code lines with no exact upstream counterpart: 0 / 2703 (0.00%)

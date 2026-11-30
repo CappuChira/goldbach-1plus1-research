@@ -1,0 +1,7 @@
+'Goldbach1738Corrected.rationalMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach1738Corrected.allThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach1738Corrected.eventualRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m1.668s
+user	0m0.000s
+sys	0m0.015s

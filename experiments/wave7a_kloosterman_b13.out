@@ -1,0 +1,218 @@
+================================================================================================================
+Wave 7A / A : 2026 Kloosterman fractions vs the B13 far-product hard core
+================================================================================================================
+
+[0] indicator kernel 1_{r<=X} - X/h' : |c_k| <= min(X/h', 1/(2k))  (exact geometric sums)
+    h'= 4096 X= 37: max|c_k|=0.00903 (X/h'=0.00903), violations for 1<=k<=h'/2: 0;  max||c_k|-|c_h'-k|| = 1.27e-15;  #k<=h'/X with |c_k| >= X/(4h'): 87/110
+    h'= 8192 X= 53: max|c_k|=0.00647 (X/h'=0.00647), violations for 1<=k<=h'/2: 0;  max||c_k|-|c_h'-k|| = 4.95e-15;  #k<=h'/X with |c_k| >= X/(4h'): 121/154
+    => for k <= h'/X the coefficients are of size X/h' = n^{1-lam-mu} ('low' frequencies),
+       for k > h'/X they decay like 1/(2k); the crossover is k ~ h'g/n = n^{lam+mu-1}.
+       (c_{h'-k} = conj(c_k): only reduced frequencies 1 <= k <= h'/2 occur; the dyadic blocks
+        k ~ n^kappa below are blocks of reduced frequencies.)
+
+[1] self-checks of the exponent functions against the papers' headline savings
+    balanced M = N = X, single small index a = 1, trivial bound X^1:
+      DFI 1997 Thm 2                 saving X^+0.020833   expected X^+0.020833   OK
+      Bettin-Chandee 2018 Thm 1      saving X^+0.050000   expected X^+0.050000   OK
+      DRZ 2026 Thm 1.1               saving X^+0.062500   expected X^+0.062500   OK
+      Pascadi Thm 3.10 (Weil)        saving X^+0.050000   expected X^+0.050000   OK
+      Pascadi Thm 4.7 (spectral)     saving X^+0.083333   expected X^+0.083333   OK
+      Pascadi Thm 4.7 (theta-free)   saving X^+0.083333   expected X^+0.083333   OK
+      Pascadi Thm 4.7, A = N^0.0250: saving N^+0.083333 A^0.3333   (Thm 1.2 claims N^{1/12}A^{1/3}; discrepancy +0.000000)
+      BC,            A = N^0.0250: saving N^+0.050000 A^0.1500   (BC claims N^{1/20}A^{3/20})
+      DRZ Thm 1.1,   A = N^0.0250: saving N^+0.062500 A^0.1250   (DRZ claims N^{1/16}A^{1/8})
+      Pascadi Thm 4.7, A = N^0.0714: saving N^+0.083333 A^0.3333   (Thm 1.2 claims N^{1/12}A^{1/3}; discrepancy +0.000000)
+      BC,            A = N^0.0714: saving N^+0.050000 A^0.1500   (BC claims N^{1/20}A^{3/20})
+      DRZ Thm 1.1,   A = N^0.0714: saving N^+0.062500 A^0.1250   (DRZ claims N^{1/16}A^{1/8})
+      DRZ Thm 3.2 (free L), A = N^0.0250: t = 0.946875   (Thm 1.1 gives 15/16 + 3A/8 = 0.946875)   OK
+      DRZ Thm 3.2 (free L), A = N^0.1000: t = 0.975000   (Thm 1.1 gives 15/16 + 3A/8 = 0.975000)   OK
+      cross-check vs tools/kloosterman_fraction_budget.py on 525 parameter points x 10 bounds: 5250 agree, 0 disagree
+      index range (Cor 4.9): saving = max(N^{-1/12}, |th|^{1/32}N^{-1/8}, |th|^{1/2}/N)
+        |th| = N^1.3333: saving N^+0.083333
+        |th| = N^1.5000: saving N^+0.078125
+        |th| = N^1.9900: saving N^+0.005000
+        |th| = N^2.0000: saving N^+0.000000
+      (Thm 1.1: uniform saving N^{1/12} for |a| << N^{4/3}; the saving vanishes as |a| -> N^2 = MN.)
+      DFI Thm 2 at large index (a = N^gamma, M = N = X): saving X^{1 - 3gamma/8 - 11/48}, positive up to gamma = 37/18
+        gamma = 1.5000: saving X^+0.208333
+        gamma = 2.0000: saving X^+0.020833
+        gamma = 2.0556: saving X^+0.000000
+
+[2] the index budget: B13's phase has index vartheta*a = k*n, lengths M = n^lam, N = n^mu
+    crossover frequency kappa_0 = lam + mu - 1 (k ~ h'g/n);  index-to-length ratio |th|A/(MN) = n^{1+kappa-lam-mu}
+    lam=0.6000 mu=0.5000  hard core: True   kappa_0 = 0.1000   trivial block size n^{min(1+kappa, lam+mu)}
+        kappa=0.0000: trivial n^1.0000, needed saving n^0.0000, |th|A/(MN) = n^-0.1000  index <= MN
+        kappa=0.0333: trivial n^1.0333, needed saving n^0.0333, |th|A/(MN) = n^-0.0667  index <= MN
+        kappa=0.1000: trivial n^1.1000, needed saving n^0.1000, |th|A/(MN) = n^+0.0000  index <= MN
+        kappa=0.1500: trivial n^1.1000, needed saving n^0.1000, |th|A/(MN) = n^+0.0500  INDEX EXCEEDS MN
+        kappa=0.5000: trivial n^1.1000, needed saving n^0.1000, |th|A/(MN) = n^+0.4000  INDEX EXCEEDS MN
+    lam=0.5500 mu=0.5500  hard core: True   kappa_0 = 0.1000   trivial block size n^{min(1+kappa, lam+mu)}
+        kappa=0.0000: trivial n^1.0000, needed saving n^0.0000, |th|A/(MN) = n^-0.1000  index <= MN
+        kappa=0.0333: trivial n^1.0333, needed saving n^0.0333, |th|A/(MN) = n^-0.0667  index <= MN
+        kappa=0.1000: trivial n^1.1000, needed saving n^0.1000, |th|A/(MN) = n^+0.0000  index <= MN
+        kappa=0.1500: trivial n^1.1000, needed saving n^0.1000, |th|A/(MN) = n^+0.0500  INDEX EXCEEDS MN
+        kappa=0.5500: trivial n^1.1000, needed saving n^0.1000, |th|A/(MN) = n^+0.4500  INDEX EXCEEDS MN
+    lam=0.5000 mu=0.5781  hard core: True   kappa_0 = 0.0781   trivial block size n^{min(1+kappa, lam+mu)}
+        kappa=0.0000: trivial n^1.0000, needed saving n^0.0000, |th|A/(MN) = n^-0.0781  index <= MN
+        kappa=0.0260: trivial n^1.0260, needed saving n^0.0260, |th|A/(MN) = n^-0.0521  index <= MN
+        kappa=0.0781: trivial n^1.0781, needed saving n^0.0781, |th|A/(MN) = n^+0.0000  index <= MN
+        kappa=0.1281: trivial n^1.0781, needed saving n^0.0781, |th|A/(MN) = n^+0.0500  INDEX EXCEEDS MN
+        kappa=0.5781: trivial n^1.0781, needed saving n^0.0781, |th|A/(MN) = n^+0.5000  INDEX EXCEEDS MN
+    lam=0.6654 mu=0.5781  hard core: True   kappa_0 = 0.2435   trivial block size n^{min(1+kappa, lam+mu)}
+        kappa=0.0000: trivial n^1.0000, needed saving n^0.0000, |th|A/(MN) = n^-0.2435  index <= MN
+        kappa=0.0812: trivial n^1.0812, needed saving n^0.0812, |th|A/(MN) = n^-0.1623  index <= MN
+        kappa=0.2435: trivial n^1.2435, needed saving n^0.2435, |th|A/(MN) = n^+0.0000  index <= MN
+        kappa=0.2935: trivial n^1.2435, needed saving n^0.2435, |th|A/(MN) = n^+0.0500  INDEX EXCEEDS MN
+        kappa=0.5781: trivial n^1.2435, needed saving n^0.2435, |th|A/(MN) = n^+0.3346  INDEX EXCEEDS MN
+
+[3] frequency-block ledger (block bound exponent, must be < 1); trivial = n^{min(1+kappa, lam+mu)}
+    --- lam = 0.6000, mu = 0.5000   (S2 row bound 1.01567; hard core: True)
+        kappa  trivial  needed |    row(W) |   DFI 1997    BC 2018 DRZ Thm1.1 DRZ Thm3.2   Wright I  Wright II Pascadi We Pascadi sp Pascadi th   conj DFI
+        0.0000   1.0000  0.0000 |    0.9157 |     1.0000     0.9850          -          -     0.9850     0.9850     0.9850     0.9781     0.9781     0.7500
+        0.0250   1.0250  0.0250 |    0.9407 |     1.0125     1.0063          -          -     1.0088     1.0063     1.0025     0.9977     0.9977     0.7625
+        0.0500   1.0500  0.0500 |    0.9657 |     1.0250     1.0275          -          -     1.0325     1.0275     1.0250     1.0250     1.0250     0.7750
+        0.0667   1.0667  0.0667 |    0.9823 |     1.0333     1.0417          -          -     1.0483     1.0417     1.0500     1.0500     1.0500     0.7833
+        0.1000   1.1000  0.1000 |    1.0157 |     1.0500     1.0700          -          -     1.0800     1.0700     1.1000     1.1000     1.1000     0.8000
+        0.1500   1.1000  0.1000 |    1.0157 |     1.0437     1.0875          -          -     1.0900     1.0875     1.1250     1.1250     1.1250     0.7750
+        0.4000   1.1000  0.1000 |    1.0157 |     1.0125     1.1875          -          -     1.1400     1.1875     1.2500     1.2500     1.2500     0.6500
+        0.5000   1.1000  0.1000 |    1.0157 |     1.0000     1.2375          -          -     1.1600     1.2375     1.3000     1.3000     1.3000     0.6000
+        (row(W) = repo Weil row bound on the kernel truncated to this block: max(diag,off) for kappa > kappa_0,
+         max(diag,off) - (kappa_0 - kappa) for kappa <= kappa_0)
+        accessible kappa range (block bound < 1), kappa_0 = 0.1000, grid step mu/48 = 0.0104:
+            DFI 1997         none
+            BC 2018          [0.0000, 0.0104]  (2/49 grid points)
+            DRZ Thm1.1       none
+            DRZ Thm3.2       none
+            Wright I         [0.0000, 0.0104]  (2/49 grid points)
+            Wright II        [0.0000, 0.0104]  (2/49 grid points)
+            Pascadi Weil     [0.0000, 0.0208]  (3/49 grid points)
+            Pascadi spec     [0.0000, 0.0208]  (3/49 grid points)
+            Pascadi thfree   [0.0000, 0.0208]  (3/49 grid points)
+            conj DFI         [0.0000, 0.5000]  (49/49 grid points)
+    --- lam = 0.5500, mu = 0.5500   (S2 row bound 1.03442; hard core: True)
+        kappa  trivial  needed |    row(W) |   DFI 1997    BC 2018 DRZ Thm1.1 DRZ Thm3.2   Wright I  Wright II Pascadi We Pascadi sp Pascadi th   conj DFI
+        0.0000   1.0000  0.0000 |    0.9344 |     0.9885     0.9725          -          -     0.9725     0.9725     0.9725     0.9636     0.9625     0.7250
+        0.0250   1.0250  0.0250 |    0.9594 |     1.0010     0.9938          -          -     0.9962     0.9938     0.9900     0.9875     0.9875     0.7375
+        0.0500   1.0500  0.0500 |    0.9844 |     1.0135     1.0150          -          -     1.0200     1.0150     1.0250     1.0250     1.0250     0.7500
+        0.0667   1.0667  0.0667 |    1.0011 |     1.0219     1.0292          -          -     1.0358     1.0292     1.0500     1.0500     1.0500     0.7583
+        0.1000   1.1000  0.1000 |    1.0344 |     1.0385     1.0575          -          -     1.0675     1.0575     1.1000     1.1000     1.1000     0.7750
+        0.1500   1.1000  0.1000 |    1.0344 |     1.0323     1.0750          -          -     1.0775     1.0750     1.1250     1.1250     1.1250     0.7500
+        0.4000   1.1000  0.1000 |    1.0344 |     1.0010     1.1812          -          -     1.1275     1.1812     1.2500     1.2500     1.2500     0.6250
+        0.5500   1.1000  0.1000 |    1.0344 |     0.9823     1.2563          -          -     1.1575     1.2563     1.3250     1.3250     1.3250     0.5500
+        (row(W) = repo Weil row bound on the kernel truncated to this block: max(diag,off) for kappa > kappa_0,
+         max(diag,off) - (kappa_0 - kappa) for kappa <= kappa_0)
+        accessible kappa range (block bound < 1), kappa_0 = 0.1000, grid step mu/48 = 0.0115:
+            DFI 1997         [0.0000, 0.5500]  (15/49 grid points)
+            BC 2018          [0.0000, 0.0229]  (3/49 grid points)
+            DRZ Thm1.1       none
+            DRZ Thm3.2       none
+            Wright I         [0.0000, 0.0229]  (3/49 grid points)
+            Wright II        [0.0000, 0.0229]  (3/49 grid points)
+            Pascadi Weil     [0.0000, 0.0229]  (3/49 grid points)
+            Pascadi spec     [0.0000, 0.0229]  (3/49 grid points)
+            Pascadi thfree   [0.0000, 0.0229]  (3/49 grid points)
+            conj DFI         [0.0000, 0.5500]  (49/49 grid points)
+    --- lam = 0.5000, mu = 0.5781   (S2 row bound 1.02856; hard core: True)
+        kappa  trivial  needed |    row(W) |   DFI 1997    BC 2018 DRZ Thm1.1 DRZ Thm3.2   Wright I  Wright II Pascadi We Pascadi sp Pascadi th   conj DFI
+        0.0000   1.0000  0.0000 |    0.9504 |     0.9977     0.9828          -          -     0.9867     0.9828     0.9867     0.9761     0.9761     0.7500
+        0.0195   1.0195  0.0195 |    0.9700 |     1.0075     0.9994          -          -     1.0033     0.9994     1.0005     0.9913     0.9913     0.7598
+        0.0391   1.0391  0.0391 |    0.9895 |     1.0173     1.0160          -          -     1.0199     1.0160     1.0195     1.0195     1.0195     0.7695
+        0.0521   1.0521  0.0521 |    1.0025 |     1.0238     1.0271          -          -     1.0310     1.0271     1.0391     1.0391     1.0391     0.7760
+        0.0781   1.0781  0.0781 |    1.0286 |     1.0368     1.0492          -          -     1.0531     1.0492     1.0781     1.0781     1.0781     0.7891
+        0.1281   1.0781  0.0781 |    1.0286 |     1.0305     1.0667          -          -     1.0581     1.0667     1.1031     1.1031     1.1031     0.7641
+        0.4000   1.0781  0.0781 |    1.0286 |     0.9965     1.1766          -          -     1.1254     1.1766     1.2391     1.2391     1.2391     0.6281
+        0.5781   1.0781  0.0781 |    1.0286 |     0.9743     1.2656          -          -     1.1699     1.2656     1.3281     1.3281     1.3281     0.5391
+        (row(W) = repo Weil row bound on the kernel truncated to this block: max(diag,off) for kappa > kappa_0,
+         max(diag,off) - (kappa_0 - kappa) for kappa <= kappa_0)
+        accessible kappa range (block bound < 1), kappa_0 = 0.0781, grid step mu/48 = 0.0120:
+            DFI 1997         [0.0000, 0.5781]  (19/49 grid points)
+            BC 2018          [0.0000, 0.0120]  (2/49 grid points)
+            DRZ Thm1.1       none
+            DRZ Thm3.2       none
+            Wright I         [0.0000, 0.0120]  (2/49 grid points)
+            Wright II        [0.0000, 0.0120]  (2/49 grid points)
+            Pascadi Weil     [0.0000, 0.0120]  (2/49 grid points)
+            Pascadi spec     [0.0000, 0.0241]  (3/49 grid points)
+            Pascadi thfree   [0.0000, 0.0241]  (3/49 grid points)
+            conj DFI         [0.0000, 0.5781]  (49/49 grid points)
+
+[4] full far-region scan (96 x 64 grid): does any 2026 bound open a new feasible region?
+    far-region cells: 4151;  hard-core cells: 3066
+    theorem alone (every frequency block o(n), i.e. max_kappa block bound < 1):
+      DFI 1997          105/4151 cells;  best max-block exponent 0.9896 at lam=0.5005, mu=0.4999
+      BC 2018             0/4151 cells;  best max-block exponent 1.1867 at lam=0.5030, mu=0.4974
+      DRZ Thm1.1          0/4151 cells
+      DRZ Thm3.2          0/4151 cells
+      Wright I            0/4151 cells;  best max-block exponent 1.0753 at lam=0.4980, mu=0.5025
+      Wright II           0/4151 cells;  best max-block exponent 1.1867 at lam=0.5030, mu=0.4974
+      Pascadi Weil        0/4151 cells;  best max-block exponent 1.2489 at lam=0.5030, mu=0.4974
+      Pascadi spec        0/4151 cells;  best max-block exponent 1.2489 at lam=0.5030, mu=0.4974
+      Pascadi thfree      0/4151 cells;  best max-block exponent 1.2489 at lam=0.5030, mu=0.4974
+      conj DFI         4151/4151 cells;  best max-block exponent 0.7487 at lam=0.5030, mu=0.5025
+    hybrids (per block: min of trivial, repo row bound, and the listed theorems):
+      row+2026               1085/4151 cells, hard-core cells opened: 0
+      row+DFI+2026           1085/4151 cells, hard-core cells opened: 0
+      row+DFI+2026+conj      4151/4151 cells, hard-core cells opened: 3066
+    => 'row+DFI+2026' is exactly the S2 region (2lam+3mu < 1361/512); no hard-core cell opens
+       without the conjecture.  Frequency gap of the proven hybrid on hard-core cells:
+       3066 hard-core cells have a gap; smallest worst-in-gap exponent: 1.0000 at lam=0.5081, mu=0.5474; median 1.0554; largest 1.1176
+         lam=0.5081 mu=0.5474: gap kappa in [0.0684, 0.2224], worst proven exponent in the gap 1.0000 (kappa_0 = 0.0555, lambda - lambda_S2 = 0.0001)
+         lam=0.5538 mu=0.5781: gap kappa in [0.0723, 0.5781], worst proven exponent in the gap 1.0554 (kappa_0 = 0.1319, lambda - lambda_S2 = 0.0919)
+         lam=0.6654 mu=0.5781: gap kappa in [0.1084, 0.5781], worst proven exponent in the gap 1.1176 (kappa_0 = 0.2435, lambda - lambda_S2 = 0.2035)
+
+    low-frequency blocks (kappa <= kappa_0): best proven 2026 bound vs repo row bound
+      lam=0.6000 mu=0.5000  kappa_0=0.1000  row(full)=1.0157
+        kappa=0.0000: trivial 1.0000 | row 0.9157 | best 2026 0.9781 (Pascadi spec) | conjecture 0.7500
+        kappa=0.0250: trivial 1.0250 | row 0.9407 | best 2026 0.9977 (Pascadi spec) | conjecture 0.7625
+        kappa=0.0500: trivial 1.0500 | row 0.9657 | best 2026 1.0250 (Pascadi Weil) | conjecture 0.7750
+        kappa=0.0750: trivial 1.0750 | row 0.9907 | best 2026 1.0488 (BC 2018) | conjecture 0.7875
+        kappa=0.1000: trivial 1.1000 | row 1.0157 | best 2026 1.0700 (BC 2018) | conjecture 0.8000
+      lam=0.5500 mu=0.5500  kappa_0=0.1000  row(full)=1.0344
+        kappa=0.0000: trivial 1.0000 | row 0.9344 | best 2026 0.9625 (Pascadi thfree) | conjecture 0.7250
+        kappa=0.0250: trivial 1.0250 | row 0.9594 | best 2026 0.9875 (Pascadi spec) | conjecture 0.7375
+        kappa=0.0500: trivial 1.0500 | row 0.9844 | best 2026 1.0150 (BC 2018) | conjecture 0.7500
+        kappa=0.0750: trivial 1.0750 | row 1.0094 | best 2026 1.0362 (BC 2018) | conjecture 0.7625
+        kappa=0.1000: trivial 1.1000 | row 1.0344 | best 2026 1.0575 (BC 2018) | conjecture 0.7750
+      lam=0.5000 mu=0.5781  kappa_0=0.0781  row(full)=1.0286
+        kappa=0.0000: trivial 1.0000 | row 0.9504 | best 2026 0.9761 (Pascadi spec) | conjecture 0.7500
+        kappa=0.0195: trivial 1.0195 | row 0.9700 | best 2026 0.9913 (Pascadi spec) | conjecture 0.7598
+        kappa=0.0391: trivial 1.0391 | row 0.9895 | best 2026 1.0160 (BC 2018) | conjecture 0.7695
+        kappa=0.0586: trivial 1.0586 | row 1.0090 | best 2026 1.0326 (BC 2018) | conjecture 0.7793
+        kappa=0.0781: trivial 1.0781 | row 1.0286 | best 2026 1.0492 (BC 2018) | conjecture 0.7891
+
+[5] what would be needed: an index-robust bilinear Kloosterman-fraction bound
+    needed saving over trivial for the block k ~ n^kappa:  s = min(1+kappa, lam+mu) - 1;
+    index |th|A = n^{1+kappa}, lengths M = n^lam, N = n^mu.  BC / Wright / Pascadi give at most
+    (lam+mu-1-kappa)/2 (the (1+|th|A/(MN))^{1/2} resp. |th|A^2 index term), so they reach only
+    kappa < (lam+mu-1)/3 and are worse than trivial for kappa >~ kappa_0 + 0.09.  DFI 1997 has a
+    different shape (a + MN)^{3/8}(M+N)^{11/48}: its saving over the l^2-trivial is
+    13lam/48 + mu/2 - 3/8 + kappa/8, which grows with kappa and covers the top of the frequency
+    range, but leaves a middle gap.  The gap width is proportional to the distance from S2:
+    row covers kappa < kappa_0 - (row - 1), DFI covers kappa > kappa_0 + 8(29lam/48 + 3mu/8 - 1/2),
+    and on the S2 boundary these two intervals just touch.
+      lam=0.6000 mu=0.5000: kappa_0=0.1000;  row covers kappa < 0.0843;  DFI covers kappa > 0.5000;  gap width 0.4157 = 26.52 x (row - 1);  conjectural DFI block exponent at kappa_0 0.8000
+      lam=0.5500 mu=0.5500: kappa_0=0.1000;  row covers kappa < 0.0656;  DFI covers kappa > 0.4083;  gap width 0.3428 = 9.96 x (row - 1);  conjectural DFI block exponent at kappa_0 0.7750
+      lam=0.5000 mu=0.5781: kappa_0=0.0781;  row covers kappa < 0.0496;  DFI covers kappa > 0.2292;  gap width 0.1796 = 6.29 x (row - 1);  conjectural DFI block exponent at kappa_0 0.7891
+
+[6] reusable value: level of distribution for convolutions with a FIXED residue (Q = x^{1/2+delta})
+    (the residue a is small in all four papers; the Goldbach / B13 residue is the target n ~ x)
+    Wright I  Cor 2.2(i) : N <= Q^{-33/28} x^{17/28}       -> N <= x^{1/56 - (33/28) delta}, delta <= 1/66
+    Wright I  Cor 2.2(ii): N <= x^{7/90}, Q <= x^{45/89}    -> delta = 45/89 - 1/2 = 1/178
+    Wright II Thm 2.2    : N = x^{1/2+delta}, 0 < delta < 1/68  (nearly balanced)
+    DRZ       Thm 1.4    : |a|^6 Q^{27} N^{35} <= x^{14}     -> Q <= x^{14/27} N^{-35/27} (a = 1)
+    Pascadi   Cor 1.4    : Q <= x^{207/389} N^{-468/389}, |a| <= x^{175/389}
+      Wright I (i)       delta_max at N = x^{o(1)}: 0.01515;   N <= x^0.0061 at delta = 0.01
+      Wright I (ii)      delta_max at N = x^{o(1)}: 0.00562;   N <= x^0.0778 at delta = 0.01   (stated at delta = 1/178 with N <= x^{7/90})
+      Pascadi Cor 1.4    delta_max at N = x^{o(1)}: 0.03213;   N <= x^0.0184 at delta = 0.01
+      DRZ Thm 1.4        delta_max at N = x^{o(1)}: 0.01852;   N <= x^0.0066 at delta = 0.01
+      Wright II: delta < 1/68 = 0.01471 in the nearly balanced range N = x^{1/2+delta}
+      => beyond-1/2 distribution is available for N <= x^{0.006} (delta = 0.01), for N <= x^{7/90} at
+         delta = 1/178, and for N within 1/68 of x^{1/2}; the Track A Type-II band N in [x^{1/3}, x^{1/2}]
+         is covered only in its top sliver [x^{1/2-1/68}, x^{1/2}].
+    Track A parity budget (tools/parity_auditor.py):
+      --case huang_li_ehmu_switching: theta'* = 9/10 (sweep hits the upper end of the search range);
+      --case huang_li_ehmu: 'no level of distribution of the P2 term can help'.
+      => the 2026 best theta' = 207/389 = 0.5321 is far below what the 1+1 parity budget needs;
+         the parity barrier is not a level-of-distribution problem.
+
+[7] SVG preview written to D:/hajimi/workspaces/job_m78_wave7a_kloosterman_fractions_and_siegel_audit/job_m78_wave7a_kloosterman_fractions_and_siegel_audit_att_1/out/previews/wave7a_kloosterman_b13.svg (361 elements)

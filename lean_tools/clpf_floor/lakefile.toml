@@ -1,0 +1,14 @@
+name = "clpf_floor"
+version = "0.1.0"
+defaultTargets = ["Clpf", "AxiomsCheck"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "Clpf"
+
+[[lean_lib]]
+name = "AxiomsCheck"

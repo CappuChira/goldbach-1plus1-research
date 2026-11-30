@@ -1,0 +1,50 @@
+﻿=== (b1) restricted-delta Mellin moments M0,M1,M2 of g_d(u)=sin^2(pi u) sin^2(pi(u+d)) ===
+    upstream certified range: d in [0, 101/800]  (bridge alignment c = 101/800)
+    central block needs:      d = 1 - r/2 in (0, 1/2]  (r in [1,2))
+  d <=          0:  M0 <= 0.559309   M1 <= 1.428385   M2 <= 6.467619
+  d <=    101/800:  M0 <= 0.578867   M1 <= 1.481318   M2 <= 6.696568
+  d <=        1/4:  M0 <= 0.590262   M1 <= 1.530291   M2 <= 6.909794
+  d <=        1/3:  M0 <= 0.596648   M1 <= 1.561336   M2 <= 7.050489
+  d <=        2/5:  M0 <= 0.601659   M1 <= 1.585263   M2 <= 7.159331
+  d <=        1/2:  M0 <= 0.610812   M1 <= 1.618898   M2 <= 7.319779
+
+=== (b2) zero-sum constant C_0(q) = sum_rho |M_w(rho)| for w = sin^2(pi t/N) ===
+    (unconditional BMOR 2021 + Amberger 2026 route; NOT needed under GRH)
+  q =   1e4:  C_0 <= 15.180769
+  q =   1e6:  C_0 <= 22.214118
+  q =   1e8:  C_0 <= 29.132917
+  q =  1e10:  C_0 <= 35.986068
+  q =  1e12:  C_0 <= 42.796596
+
+=== (b3) GRH budget for the central fourth-moment route (T2-L2 + T2-L3 under GRH) ===
+  Weight on the block: w_j(n) = sin^2(pi (n-a)/(b-a)) 1_{[a,b]},  E_2 = (3/8)(b-a).
+  Exact identity (the transferable 'zero boundary loss' device, cf. Fejer/Visio Thm 1B):
+      rho_j(beta) := M_{w_j}(beta)^2 e(-(a+b) beta) / E_2  >= 0  is a probability density,
+      E_{rho_j}[|e(beta) - 1|^2] = (4/3) sin^2(pi/(b-a)) <= 4 pi^2 / (3 (b-a)^2).
+  Major arcs Q = X^{1/2-eps} under GRH  psi(x;q,a) = x/phi(q) + O(C_1 x^{1/2} log^2(qx)):
+      cross error  <= 2 C_1 X^{1/2} log^2 X * sum_{q<=Q} |c_q(n)|/phi(q)^2 * int|M_w|
+                   <= 2 C_1 X^{1/2} log^3 X * (int|M_w| / (b-a))          [sum 1/phi(q) << log Q]
+      quad  error  <= 2 Q C_1^2 log^4 X * sum_{q} 1/(q phi(q))  << C_1^2 X^{1/2-eps} log^4 X
+      => T2-L2 holds under GRH with main term  >= (2 C_2 - O(1/Q)) * E_2 * (1 - O(1/Q)),
+         since the error is o(X) while E_2 ~ (3/8)(b-a) ~ X/8.
+  Minor arcs (GRH + smooth weight), CORRECTED error term: on alpha = a/q + beta the character
+  expansion gives  S_w = (mu(q)/phi(q)) M_w(beta) + (1/phi(q)) sum_chi tau(chi_bar) chi(a) E_chi,
+  |E_chi| <= C_1 X^{1/2} log^2 X (1 + |beta| X)^{1/2}, |tau(chi)| <= q^{1/2}; with q <= Q and
+  Dirichlet |beta| <= 1/(q X^{1/2}) this is  <= C_1 X^{1/2} log^2 X * q^{1/2} * (X^{1/2}/q)^{1/2}
+      =>  U := sup_m |S_{w_j}|  <=  C_1 X^{3/4} log^2 X   (NOT X^{1/2}: the q^{1/2} and |beta|X factors
+          are exactly what the classical GRH minor-arc bound X^{3/4+eps} encodes).
+      T2-L3:  int_m |S_{w_j}|^4 <= U^2 * int |S_{w_j}|^2 <= C_1^2 X^{3/2} log^4 X * (3/8)(b-a) log X
+      T2-L4:  |E_c cap block| <= C_1^2 X^{3/2} (3/8)(b-a) log^5 X / (c (b-a))^2
+                          = (3 C_1^2 / (8 c^2)) * X^{1/2} * (log X)^5 * (X/(3(b-a)))
+  C_1 = 8.0:  c_main = 2 C_2 (3/8)^2 /2 >= 0.092795   =>   |E_c cap block| <= 2787.3 * X^(1/2) * (log X)^5
+  C_1 = 6.7814:  c_main = 2 C_2 (3/8)^2 /2 >= 0.092795   =>   |E_c cap block| <= 2002.8 * X^(1/2) * (log X)^5
+  PRIOR ART (gate): the same conclusion is classical under GRH -- E(X) << X^{1/2} log^3 X (Goldston;
+  Hardy-Littlewood X^{1/2+eps}); the fourth-moment route itself is Li-Liu arXiv:2610.26756
+  (quasi-RH: E_+-(N) << N^{1/2} (log N)^100).  => NO headroom: this is a reproduction, not a new bound.
+
+=== (b4) where the Fejer-3 LACUNARY disc kernel does NOT transfer ===
+  G~_L(alpha) = (1/(L-2)) sum_{m<=L-2} F_3(2^m alpha) is a convex combination of F_3 evaluated on
+  the LACUNARY orbit 2^m alpha.  The central exceptional-set generating function is the prime sum
+  S_j(alpha) = sum_{p in I_j} log p e(p alpha): no lacunary orbit, no disc D_{1/5} to exploit.
+  => fejer3_universal_disk itself has NO direct purchase on T2-L2/L3; what transfers is the
+     sin^2 self-convolution weight (exact rho_j >= 0) and the restricted-delta Mellin engine above.

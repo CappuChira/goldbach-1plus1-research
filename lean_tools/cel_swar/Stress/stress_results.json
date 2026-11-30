@@ -1,0 +1,529 @@
+{
+ "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "threads": 4,
+ "runs": [
+  {
+   "P": 4096,
+   "component": "axioms",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 7.22,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "declarations": 7,
+   "non_standard": [],
+   "output": [
+    "'CelSwar.Cert4096.checks' depends on axioms: [propext]",
+    "'CelSwar.Cert4096.primes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CelSwar.Cert4096.recip_ge_envLo' depends on axioms: [propext]",
+    "'CelSwar.Cert4096.recip_le_envHi' depends on axioms: [propext]",
+    "'CelSwar.Cert4096.join_upper' depends on axioms: [propext]",
+    "'CelSwar.Cert4096.meet_lower' depends on axioms: [propext]",
+    "'CelSwar.Cert4096.count_cell_0' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "P": 4096,
+   "component": "checks",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 5.14,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 4096,
+   "component": "count0",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 2.568,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 16.9
+  },
+  {
+   "P": 4096,
+   "component": "full",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 7.397,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "emit_s": 0.001,
+   "pi_P": 564,
+   "small_len": 18,
+   "file_bytes": 3171
+  },
+  {
+   "P": 4096,
+   "component": "join",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 4.097,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 4096,
+   "component": "meet",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 4.081,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 4096,
+   "component": "neg_composite",
+   "exit": 1,
+   "timeout": false,
+   "wall_s": 2.776,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "error_head": "C:\\Users\\LEMUED~1\\AppData\\Local\\Temp\\cel_swar_stress_z7f0zkei\\P4096_badcomposite.lean:29:52: error: Tactic `decide` proved that the proposition\n  checkAll mask small P = true\nis false",
+   "expected_exit": 1
+  },
+  {
+   "P": 4096,
+   "component": "recip_hi",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 4.612,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 4096,
+   "component": "recip_lo",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 3.994,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 8192,
+   "component": "axioms",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 12.413,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 16.9,
+   "declarations": 7,
+   "non_standard": [],
+   "output": [
+    "'CelSwar.Cert8192.checks' depends on axioms: [propext]",
+    "'CelSwar.Cert8192.primes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CelSwar.Cert8192.recip_ge_envLo' depends on axioms: [propext]",
+    "'CelSwar.Cert8192.recip_le_envHi' depends on axioms: [propext]",
+    "'CelSwar.Cert8192.join_upper' depends on axioms: [propext]",
+    "'CelSwar.Cert8192.meet_lower' depends on axioms: [propext]",
+    "'CelSwar.Cert8192.count_cell_0' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "P": 8192,
+   "component": "checks",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 7.351,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 16.9
+  },
+  {
+   "P": 8192,
+   "component": "count0",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 2.759,
+   "peak_ws_mb": 28.1,
+   "peak_commit_mb": 16.9
+  },
+  {
+   "P": 8192,
+   "component": "full",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 15.401,
+   "peak_ws_mb": 28.4,
+   "peak_commit_mb": 17.2,
+   "emit_s": 0.002,
+   "pi_P": 1028,
+   "small_len": 24,
+   "file_bytes": 4240
+  },
+  {
+   "P": 8192,
+   "component": "join",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 5.271,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 8192,
+   "component": "meet",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 5.487,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 8192,
+   "component": "neg_composite",
+   "exit": 1,
+   "timeout": false,
+   "wall_s": 3.03,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "error_head": "C:\\Users\\LEMUED~1\\AppData\\Local\\Temp\\cel_swar_stress_z7f0zkei\\P8192_badcomposite.lean:29:52: error: Tactic `decide` proved that the proposition\n  checkAll mask small P = true\nis false",
+   "expected_exit": 1
+  },
+  {
+   "P": 8192,
+   "component": "recip_hi",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 5.239,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 8192,
+   "component": "recip_lo",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 5.194,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 16384,
+   "component": "axioms",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 23.562,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "declarations": 7,
+   "non_standard": [],
+   "output": [
+    "'CelSwar.Cert16384.checks' depends on axioms: [propext]",
+    "'CelSwar.Cert16384.primes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CelSwar.Cert16384.recip_ge_envLo' depends on axioms: [propext]",
+    "'CelSwar.Cert16384.recip_le_envHi' depends on axioms: [propext]",
+    "'CelSwar.Cert16384.join_upper' depends on axioms: [propext]",
+    "'CelSwar.Cert16384.meet_lower' depends on axioms: [propext]",
+    "'CelSwar.Cert16384.count_cell_0' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "P": 16384,
+   "component": "checks",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 23.27,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 16384,
+   "component": "count0",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 2.727,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 16384,
+   "component": "full",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 23.465,
+   "peak_ws_mb": 28.4,
+   "peak_commit_mb": 17.2,
+   "emit_s": 0.004,
+   "pi_P": 1900,
+   "small_len": 31,
+   "file_bytes": 6348
+  },
+  {
+   "P": 16384,
+   "component": "join",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 8.221,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 16384,
+   "component": "meet",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 8.324,
+   "peak_ws_mb": 28.1,
+   "peak_commit_mb": 16.9
+  },
+  {
+   "P": 16384,
+   "component": "neg_composite",
+   "exit": 1,
+   "timeout": false,
+   "wall_s": 3.566,
+   "peak_ws_mb": 28.1,
+   "peak_commit_mb": 16.9,
+   "error_head": "C:\\Users\\LEMUED~1\\AppData\\Local\\Temp\\cel_swar_stress_z7f0zkei\\P16384_badcomposite.lean:29:52: error: Tactic `decide` proved that the proposition\n  checkAll mask small P = true\nis false",
+   "expected_exit": 1
+  },
+  {
+   "P": 16384,
+   "component": "recip_hi",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 8.145,
+   "peak_ws_mb": 28.1,
+   "peak_commit_mb": 16.9
+  },
+  {
+   "P": 16384,
+   "component": "recip_lo",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 9.968,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 32768,
+   "component": "axioms",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 48.197,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "declarations": 7,
+   "non_standard": [],
+   "output": [
+    "'CelSwar.Cert32768.checks' depends on axioms: [propext]",
+    "'CelSwar.Cert32768.primes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CelSwar.Cert32768.recip_ge_envLo' depends on axioms: [propext]",
+    "'CelSwar.Cert32768.recip_le_envHi' depends on axioms: [propext]",
+    "'CelSwar.Cert32768.join_upper' depends on axioms: [propext]",
+    "'CelSwar.Cert32768.meet_lower' depends on axioms: [propext]",
+    "'CelSwar.Cert32768.count_cell_0' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "P": 32768,
+   "component": "checks",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 31.514,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 32768,
+   "component": "count0",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 2.631,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 32768,
+   "component": "full",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 48.593,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 16.9,
+   "emit_s": 0.012,
+   "pi_P": 3512,
+   "small_len": 42,
+   "file_bytes": 10520
+  },
+  {
+   "P": 32768,
+   "component": "join",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 14.528,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 32768,
+   "component": "meet",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 13.802,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 32768,
+   "component": "neg_composite",
+   "exit": 1,
+   "timeout": false,
+   "wall_s": 5.688,
+   "peak_ws_mb": 28.1,
+   "peak_commit_mb": 16.9,
+   "error_head": "C:\\Users\\LEMUED~1\\AppData\\Local\\Temp\\cel_swar_stress_z7f0zkei\\P32768_badcomposite.lean:29:52: error: Tactic `decide` proved that the proposition\n  checkAll mask small P = true\nis false",
+   "expected_exit": 1
+  },
+  {
+   "P": 32768,
+   "component": "recip_hi",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 16.061,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 16.9
+  },
+  {
+   "P": 32768,
+   "component": "recip_lo",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 14.112,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 65536,
+   "component": "axioms",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 110.917,
+   "peak_ws_mb": 28.1,
+   "peak_commit_mb": 16.9,
+   "declarations": 7,
+   "non_standard": [],
+   "output": [
+    "'CelSwar.Cert65536.checks' depends on axioms: [propext]",
+    "'CelSwar.Cert65536.primes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CelSwar.Cert65536.recip_ge_envLo' depends on axioms: [propext]",
+    "'CelSwar.Cert65536.recip_le_envHi' depends on axioms: [propext]",
+    "'CelSwar.Cert65536.join_upper' depends on axioms: [propext]",
+    "'CelSwar.Cert65536.meet_lower' depends on axioms: [propext]",
+    "'CelSwar.Cert65536.count_cell_0' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "P": 65536,
+   "component": "checks",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 52.298,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 65536,
+   "component": "count0",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 3.814,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 65536,
+   "component": "full",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 99.237,
+   "peak_ws_mb": 28.5,
+   "peak_commit_mb": 17.3,
+   "emit_s": 0.014,
+   "pi_P": 6542,
+   "small_len": 54,
+   "file_bytes": 18794
+  },
+  {
+   "P": 65536,
+   "component": "join",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 26.524,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 65536,
+   "component": "meet",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 27.903,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 65536,
+   "component": "neg_composite",
+   "exit": 1,
+   "timeout": false,
+   "wall_s": 10.943,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0,
+   "error_head": "C:\\Users\\LEMUED~1\\AppData\\Local\\Temp\\cel_swar_stress_z7f0zkei\\P65536_badcomposite.lean:29:52: error: Tactic `decide` proved that the proposition\n  checkAll mask small P = true\nis false",
+   "expected_exit": 1
+  },
+  {
+   "P": 65536,
+   "component": "recip_hi",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 26.508,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  },
+  {
+   "P": 65536,
+   "component": "recip_lo",
+   "exit": 0,
+   "timeout": false,
+   "wall_s": 26.792,
+   "peak_ws_mb": 28.2,
+   "peak_commit_mb": 17.0
+  }
+ ],
+ "scaling": {
+  "full": {
+   "points": [
+    [
+     4096,
+     7.397
+    ],
+    [
+     8192,
+     15.401
+    ],
+    [
+     16384,
+     23.465
+    ],
+    [
+     32768,
+     48.593
+    ],
+    [
+     65536,
+     99.237
+    ]
+   ],
+   "exponent": 0.915
+  }
+ },
+ "verdict": {
+  "full_runs": 5,
+  "full_failures": 0,
+  "negative_probes": 5,
+  "negative_not_rejected": 0
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "repo": "audit_clones/goldbach-wide-signed-unconditional",
+ "n_lean_files": 2,
+ "total_lines": 26239,
+ "counts": {},
+ "hits": {},
+ "roots": [],
+ "closure_size": 0,
+ "closure_counts": {},
+ "closure_hits": {}
+}

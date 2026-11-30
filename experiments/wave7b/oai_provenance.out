@@ -1,0 +1,30 @@
+sections: 29  identical: 10  differing: 19
+  IDENTICAL  VaughanDyadic                      upstream_lines=  126 gp_lines=  126
+  IDENTICAL  VaughanHyperbolicNearRational      upstream_lines=   47 gp_lines=   47
+  IDENTICAL  VaughanDyadicEstimate              upstream_lines=   85 gp_lines=   85
+  IDENTICAL  TypeIIBlockScalar                  upstream_lines=   38 gp_lines=   38
+  IDENTICAL  VaughanDyadicUniform               upstream_lines=  114 gp_lines=  114
+  IDENTICAL  VaughanOptimized                   upstream_lines=   74 gp_lines=   74
+  IDENTICAL  RationalPhaseHyperbola             upstream_lines=  216 gp_lines=  216
+  IDENTICAL  RealPhaseEnvelope                  upstream_lines=   92 gp_lines=   92
+  IDENTICAL  VaughanTypeINormalized             upstream_lines=   92 gp_lines=   92
+  IDENTICAL  VaughanEstimate                    upstream_lines=  128 gp_lines=  128
+  DIFFERS    VaughanIdentity                    upstream_lines=  146 gp_lines=  141  first_diff_at_norm_line=125
+  DIFFERS    VaughanHyperbola                   upstream_lines=  122 gp_lines=  114  first_diff_at_norm_line=94
+  DIFFERS    VaughanWeighted                    upstream_lines=   90 gp_lines=   79  first_diff_at_norm_line=23
+  DIFFERS    FirstDerivativeSum                 upstream_lines=   96 gp_lines=   15  first_diff_at_norm_line=13
+  DIFFERS    ThreePrimePartialSummation         upstream_lines=   98 gp_lines=   35  first_diff_at_norm_line=4
+  DIFFERS    VaughanTypeI                       upstream_lines=  145 gp_lines=  145  first_diff_at_norm_line=13
+  DIFFERS    VaughanDecomposition               upstream_lines=   95 gp_lines=   64  first_diff_at_norm_line=61
+  DIFFERS    DivisorSquareMean                  upstream_lines=  136 gp_lines=  129  first_diff_at_norm_line=108
+  DIFFERS    VaughanDyadicDecomposition         upstream_lines=   81 gp_lines=   60  first_diff_at_norm_line=28
+  DIFFERS    HyperbolaCorrelation               upstream_lines=   94 gp_lines=   60  first_diff_at_norm_line=57
+  DIFFERS    VaughanBilinear                    upstream_lines=  281 gp_lines=  184  first_diff_at_norm_line=70
+  DIFFERS    HyperbolaTypeII                    upstream_lines=  143 gp_lines=   52  first_diff_at_norm_line=34
+  DIFFERS    GeometricCharacterBound            upstream_lines=  143 gp_lines=   64  first_diff_at_norm_line=18
+  DIFFERS    RationalPhaseSpacing               upstream_lines=  367 gp_lines=  346  first_diff_at_norm_line=57
+  DIFFERS    VaughanNearRational                upstream_lines=  251 gp_lines=   93  first_diff_at_norm_line=19
+  DIFFERS    HyperbolaDyadicBridge              upstream_lines=   72 gp_lines=   27  first_diff_at_norm_line=24
+  DIFFERS    VaughanCutoff                      upstream_lines=  173 gp_lines=  159  first_diff_at_norm_line=156
+  DIFFERS    RealTypeI                          upstream_lines=  219 gp_lines=   24  first_diff_at_norm_line=17
+  DIFFERS    VaughanRealTypeIHyperbolic         upstream_lines=   88 gp_lines=   88  first_diff_at_norm_line=6

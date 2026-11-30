@@ -1,0 +1,25 @@
+=== Wave 6A (K0, M) sweep at L = 70, K = 11 ===
+  4 sub-slab(s); S2_w = 8.3326e+14; D_arc = 32
+  K0=  0 M= 33: lnJ(t=1.45,key0)=  51.585 dyad_err=1.1162e-2 xmax<=0.8642 H0<=0.21361 rhs<=1.4805 margin>=-0.4805 d*=8 ci=4
+  K0=  0 M= 34: lnJ(t=1.45,key0)=  51.585 dyad_err=3.0176e-3 xmax<=0.8642 H0<=0.21361 rhs<=1.4700 margin>=-0.4700 d*=8 ci=4
+  K0=  0 M= 35: lnJ(t=1.45,key0)=  51.585 dyad_err=8.4601e-4 xmax<=0.8642 H0<=0.21361 rhs<=1.4672 margin>=-0.4672 d*=8 ci=4
+  K0= 20 M= 33: lnJ(t=1.45,key0)=  50.055 dyad_err=3.3954e-2 xmax<=0.8551 H0<=0.18306 rhs<=1.2972 margin>=-0.2972 d*=8 ci=4
+  K0= 20 M= 34: lnJ(t=1.45,key0)=  50.107 dyad_err=1.0657e-2 xmax<=0.8557 H0<=0.18421 rhs<=1.2757 margin>=-0.2757 d*=8 ci=4
+  K0= 20 M= 35: lnJ(t=1.45,key0)=  50.156 dyad_err=3.5410e-3 xmax<=0.8562 H0<=0.18529 rhs<=1.2738 margin>=-0.2738 d*=8 ci=4
+  K0= 36 M= 33: lnJ(t=1.45,key0)=  49.081 dyad_err=6.1717e-2 xmax<=0.8453 H0<=0.16460 rhs<=1.2065 margin>=-0.2065 d*=8 ci=4
+  K0= 36 M= 34: lnJ(t=1.45,key0)=  49.179 dyad_err=2.0422e-2 xmax<=0.8463 H0<=0.16651 rhs<=1.1686 margin>=-0.1686 d*=8 ci=4
+  K0= 36 M= 35: lnJ(t=1.45,key0)=  49.285 dyad_err=7.1696e-3 xmax<=0.8473 H0<=0.16854 rhs<=1.1667 margin>=-0.1667 d*=8 ci=4
+  K0= 46 M= 33: lnJ(t=1.45,key0)=  48.925 dyad_err=8.5756e-2 xmax<=0.8437 H0<=0.16181 rhs<=1.2154 margin>=-0.2154 d*=8 ci=4
+  K0= 46 M= 34: lnJ(t=1.45,key0)=  49.070 dyad_err=2.9754e-2 xmax<=0.8451 H0<=0.16454 rhs<=1.1654 margin>=-0.1654 d*=8 ci=4
+  K0= 46 M= 35: lnJ(t=1.45,key0)=  49.211 dyad_err=1.1277e-2 xmax<=0.8466 H0<=0.16723 rhs<=1.1612 margin>=-0.1612 d*=8 ci=4
+  K0= 56 M= 33: lnJ(t=1.45,key0)=  48.925 dyad_err=1.2887e+0 xmax<=0.8406 H0<=0.15566 rhs<=2.3865 margin>=-1.3865 d*=8 ci=4
+  K0= 56 M= 34: lnJ(t=1.45,key0)=  49.069 dyad_err=1.0746e+0 xmax<=0.8420 H0<=0.15828 rhs<=2.1885 margin>=-1.1885 d*=8 ci=4
+  K0= 56 M= 35: lnJ(t=1.45,key0)=  49.211 dyad_err=9.7573e-1 xmax<=0.8435 H0<=0.16087 rhs<=2.1061 margin>=-1.1061 d*=8 ci=4
+  K0= 66 M= 33: lnJ(t=1.45,key0)=  48.925 dyad_err=1.2298e+3 xmax<=0.8406 H0<=0.15566 rhs<=1230.9145 margin>=-1229.9145 d*=8 ci=4
+  K0= 66 M= 34: lnJ(t=1.45,key0)=  49.069 dyad_err=1.2227e+3 xmax<=0.8420 H0<=0.15828 rhs<=1223.8558 margin>=-1222.8558 d*=8 ci=4
+  K0= 66 M= 35: lnJ(t=1.45,key0)=  49.211 dyad_err=1.2192e+3 xmax<=0.8435 H0<=0.16087 rhs<=1220.3716 margin>=-1219.3716 d*=8 ci=4
+  K0= 70 M= 33: lnJ(t=1.45,key0)=  48.925 dyad_err=2.1699e+4 xmax<=0.8406 H0<=0.15566 rhs<=21700.1518 margin>=-21699.1518 d*=8 ci=4
+  K0= 70 M= 34: lnJ(t=1.45,key0)=  49.069 dyad_err=2.1668e+4 xmax<=0.8420 H0<=0.15828 rhs<=21669.4907 margin>=-21668.4907 d*=8 ci=4
+  K0= 70 M= 35: lnJ(t=1.45,key0)=  49.211 dyad_err=2.1653e+4 xmax<=0.8435 H0<=0.16087 rhs<=21654.2990 margin>=-21653.2990 d*=8 ci=4
+  BEST: K0=46 M=35 margin >= -0.1612 (dyad_err=1.1277e-2)
+[F2-AUDIT] polygon containment assertions: 9408 calls, max vertex |z|^2 = 0.9097399952, max vertex |(z-1/5)/(4/5)|^2 = 0.8888124924, violations = 0

@@ -1,0 +1,33 @@
+﻿Conjectures.Goldbach.FrontierNoSiegelZero : ∃ c,
+  0 < c ∧
+    ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q) (β : ℝ),
+      χ ^ 2 = 1 → 1 - c / Real.log (↑q + 2) < β → β < 1 → DirichletCharacter.LFunction χ ↑β ≠ 0
+'Conjectures.Goldbach.FrontierNoSiegelZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GoldbachResearch.PrimitiveSiegel.no_siegel_zero_of_primitive_gap : GoldbachResearch.PrimitiveSiegel.PrimitiveGap →
+  ∃ c,
+    0 < c ∧
+      ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q) (β : ℝ),
+        χ ^ 2 = 1 → 1 - c / Real.log (↑q + 2) < β → β < 1 → DirichletCharacter.LFunction χ ↑β ≠ 0
+'GoldbachResearch.PrimitiveSiegel.no_siegel_zero_of_primitive_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.dirichletRealZeroBound_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.dirichlet_real_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.source_real_zero_uniform_master_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.source_character_global_greedy_determinant_master_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.source_analytic_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.exists_contrary_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemma3.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.Siegel.combined_logDeriv_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach.Siegel.dirichlet_disk_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachGrhLogDerivative.logDeriv_partial_fraction_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachGrhGrowth.LFunction_eq_remainderMellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.SiegelZeros.WeightedTorusJets.Mertens.prime_log_div_bounded_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

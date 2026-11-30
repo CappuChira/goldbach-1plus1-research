@@ -1,0 +1,29 @@
+grid: den=3600 rough=464 typeILimit=2032 shortLimit=566
+      exponent=29/225 = 0.128889  (29/225 = 0.128889)
+      primeKnots=[464, 566, 928, 1104, 1466, 1800, 1916]
+      groupKnots=[1104, 1568, 1800, 2032]
+      aggregateKnots=[1104, 1568, 1800]
+      sideKnots=[1104, 1568, 1800, 2032]
+D1: scale=10000000 entries=34 constant=1
+D2: scale=10000000 entries=38 constant=1
+D3: scale=10000000 entries=13 constant=0
+D4: scale=10000000 entries=30 constant=0
+
+=== (T) terminal bound  state.left x <= peak = 6, for open left types ===
+  sampled open types: 6605   max state.left = 2.000000 (k=5, u=(0.1606, 0.1636, 0.1651, 0.1664, 0.3444))   peak = 6
+  prime: state.left = 0.000000
+  (T) PASS
+
+=== (S) off-prime sign  tensorValue terms x y <= 0 ===
+  checked off-prime pairs: 2417   violations: 0
+  (S) PASS
+
+=== prime-prime value (must be > 0 for a positive mean) ===
+  tensor(prime,prime) = 1.000000
+
+=== (S2) off-prime sign on wall-adjacent types (y_i or group sums within 1e-4 of a knot) ===
+  checked wall-adjacent pairs: 109   violations: 0
+  (S2) PASS
+
+=== distinct score vectors visited (sanity: sample is not degenerate) ===
+  distinct (k, D1..D4) score vectors: 220

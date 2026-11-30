@@ -1,0 +1,15 @@
+﻿[PASS] C2 225*|F3-1/5|^2 == -240c^4+200c^3+280c^2-130c+34 (exact, Q[c]) (deg 4)
+[PASS] C1 (4/5)^2-|F3-1/5|^2 == (2/45)(1-c)[24(1-c)(c+5/8)^2+2(c+27/32)^2+103/512] (exact, Q[c]) (deg 4)
+[PASS] C1b 512*P(c) == (1-c)(192(1-c)(8c+5)^2+(32c+27)^2+103) (exact, Z[c]) 
+[PASS] C1c script's 11-point rational sampling is a proof (deg(gap-rhs) <= 8 < 11) (deg -1)
+[PASS] C3 W_L(s) correlation lemma for ALL L in [10,400] (script checks [10,140]) []
+[PASS] C4 unsplittable DP counts == brute force (K=12, j<=5) dp=[1, 4, 13, 35, 70, 117] brute=[1, 4, 13, 35, 70, 117]
+[PASS] C4 unsplittable DP counts == brute force (K=11, j<=5) dp=[1, 4, 13, 29, 54, 87] brute=[1, 4, 13, 29, 54, 87]
+[PASS] C4 unsplittable DP counts == brute force (K=10, j<=5) dp=[1, 4, 11, 23, 44, 56] brute=[1, 4, 11, 23, 44, 56]
+[PASS] C4 unsplittable DP counts == brute force (K=8, j<=5) dp=[1, 3, 8, 17, 19, 16] brute=[1, 3, 8, 17, 19, 16]
+[PASS] C5 splittability: sum 2^{m_i} >= 2K  <=>  exactly K positive powers (K<=6, j<=7) []
+[PASS] C6a zero float literals in AST []
+[PASS] C6b no Decimal(<float literal>) []
+[PASS] C6c imports == {decimal, fractions} only ['decimal', 'fractions']
+
+ALL AUDIT CHECKS PASSED

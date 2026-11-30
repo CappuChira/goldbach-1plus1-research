@@ -1,0 +1,454 @@
+﻿=== TOKEN COUNTS (comments/strings stripped) ===
+by_contra: 29
+
+=== TOKEN HITS ===
+--- by_contra ---
+  651: by_contra h
+  755: by_contra hOutside
+  1037: by_contra! h
+  1233: by_contra hc
+  2074: by_contra hne
+  2078: by_contra! hk2
+  3242: by_contra! hlt
+  3293: by_contra! hle
+  6350: by_contra hq
+  6565: by_contra h
+  6967: by_contra hpos
+  7159: by_contra hem
+  7169: by_contra hc
+  7389: by_contra h
+  7466: by_contra h
+  7603: by_contra hne
+  7628: by_contra hne
+  7656: by_contra hcon
+  7731: by_contra hns
+  7744: by_contra hS
+  7747: by_contra hn
+  7826: by_contra hc'
+  7836: by_contra hne
+  8027: by_contra hne
+  8036: by_contra h
+  8373: by_contra hne
+  8385: by_contra h
+  8797: by_contra hnot
+  8863: by_contra! h
+
+=== DECLARATIONS ===
+TOTAL DECLS: 417
+32	def		charMean
+36	theorem		charMean_eq
+44	theorem	private	level_mul_charMean
+49	theorem		norm_charMean_le_one
+58	def		charPartialSum
+62	theorem		norm_charPartialSum_le
+69	theorem	private	sum_character_block
+82	def		integerRemainder
+85	theorem		integerRemainder_periodic
+95	theorem		norm_integerRemainder_le
+109	def		periodicRemainder
+112	theorem		norm_periodicRemainder_le
+139	theorem	private	measurable_partialSum_floor
+143	theorem	private	measurable_centeredCharSum
+147	theorem		measurable_periodicRemainder
+152	def		remainderMellin
+155	theorem		remainderMellin_eq_integral
+168	theorem	private	norm_weightedRemainder_le
+178	theorem	private	weightedRemainder_integrableOn
+192	theorem		norm_remainderMellin_le
+204	theorem		differentiableAt_remainderMellin
+226	def	private	seriesCoefficient
+230	theorem	private	sum_seriesCoefficient_eq
+235	theorem	private	integral_centeringTerm
+258	theorem		LFunction_eq_centeredMellin_of_one_lt_re
+336	theorem	private	eq_on_right_halfPlane
+357	theorem		LFunction_eq_remainderMellin
+369	theorem		LFunctionTrivChar₁_eq_remainderMellin
+392	theorem		norm_regularizedLFunction_le
+446	theorem	private	summable_inv_sq_shift
+451	theorem	private	inv_sq_tail_le_three_fourths
+483	theorem		one_fourth_le_norm_LFunction_anchor
+530	theorem	private	exists_normalizedLog_on_ball
+571	theorem		norm_logDeriv_of_zeroFree_ball
+614	theorem	private	factor_inner_divisor
+673	theorem	private	logDeriv_finset_zeroFactors
+693	theorem		logDeriv_partial_fraction_unit
+862	theorem		logDeriv_partial_fraction_disk
+991	theorem		dirichlet_disk_expansion
+1079	theorem		poleTerm_re_nonneg
+1090	theorem		logDeriv_re_lower
+1134	lemma		riemannZeta₁_ne_zero_of_one_le_re
+1143	lemma		logDeriv_riemannZeta₁
+1152	theorem		exists_bound_zeta_logDeriv
+1171	theorem		exists_upper_bound_zeta_logDeriv_re
+1190	theorem		combined_logDeriv_upper
+1221	theorem		finrank_sup_quadratic
+1241	theorem		biquadratic_monomials_integral
+1250	theorem		span_pair_sqrt
+1259	theorem		span_biquadratic_monomials
+1273	def	noncomputable	biquadraticBasis
+1284	theorem		biquadraticBasis_apply
+1292	theorem		finrank_adjoin_sqrt
+1318	theorem		adjoin_pair_generators
+1344	theorem		finrank_adjoin_pair_sqrt
+1353	def	noncomputable	sqrtPairBasis
+1367	theorem		coe_sqrtPairBasis_apply
+1376	def	noncomputable	biquadraticLinearMap
+1379	lemma		biquadraticLinearMap_basis
+1383	lemma		biquadraticLinearMap_mul
+1418	def	noncomputable	biquadraticSignEquiv
+1444	lemma		biquadraticSignEquiv_basis
+1453	lemma		biquadratic_algEquiv_ext
+1463	lemma		quadratic_algEquiv_dichotomy
+1469	lemma		biquadratic_automorphism_eq_sign
+1491	lemma		biquadraticSignEquiv_injective
+1517	lemma		biquadratic_card_automorphisms
+1529	lemma		biquadratic_isGalois
+1538	lemma		biquadraticSignEquiv_mul
+1555	lemma		biquadratic_automorphisms_commute
+1564	lemma		biquadraticSignEquiv_identity
+1574	lemma		biquadratic_four_automorphisms
+1587	lemma		sqrtPair_isGalois
+1609	lemma		sqrtPair_four_automorphisms
+1650	theorem		ringOfIntegers_map_dvd_iff
+1684	theorem		frobenius_congruence_descends
+1712	lemma		sqrtPair_frobenius_directions
+1761	theorem		mem_map_of_forall_mem_primesOver
+1781	theorem		arithFrobAt_eq_of_under_eq
+1791	theorem		arithFrobAt_sub_pow_mem_map
+1809	theorem		prime_dvd_pow_sub_arithFrobAt
+1826	theorem		ringOfIntegers_isInvariant
+1837	theorem		exists_integer_frobenius_congruence
+1864	theorem		cyclotomic_isUnramifiedIn
+1872	theorem		exists_cyclotomic_frobenius_congruence
+1887	theorem		not_isSquare_rat_two
+1890	theorem		real_character_inv
+1897	theorem		real_character_isQuadratic
+1927	theorem		quadratic_factorsThrough_of_odd_kernel
+1942	theorem		card_unitsMap_kernel_mul_totient
+1956	theorem		card_unitsMap_kernel_prime_mul
+1964	theorem		primitive_quadratic_no_odd_prime_square
+1988	theorem		unitsMap_sixteen_mul_kernel_square
+2015	theorem		quadratic_factorsThrough_eight_mul
+2029	theorem		primitive_quadratic_not_sixteen_dvd
+2039	theorem		quadratic_factorsThrough_odd_two_mul
+2050	theorem		primitive_quadratic_mod_four_ne_two
+2064	theorem		square_divisor_of_primitive_quadratic
+2085	theorem		primitive_quadratic_radicand_eq_or_four_mul
+2106	theorem		odd_divisor_primitive_quadratic_squarefree
+2117	theorem		primitive_quadratic_conductor_shape
+2154	theorem		primitive_gaussSum_mul_inv
+2183	theorem		primitive_quadratic_gaussSum_sq
+2193	theorem		primitive_gaussSum_ne_zero
+2202	theorem		primitive_quadratic_gaussSum_integer_square
+2214	theorem		factorsThrough_ringHomComp_iff
+2227	theorem		conductor_ringHomComp
+2236	def	noncomputable	integerCharacter
+2254	theorem		integerCharacter_cast
+2259	theorem		integerCharacter_ringHomComp
+2265	theorem		integerCharacter_isPrimitive
+2273	theorem		integerCharacter_isQuadratic
+2282	theorem		cyclotomic_gaussSum_action
+2309	def	noncomputable	characterField
+2312	theorem		characterField_finrank
+2318	theorem		mem_characterField_fixingSubgroup
+2334	theorem		characterField_changeLevel
+2368	theorem		mem_adjoin_fixingSubgroup_iff
+2377	theorem		gaussSum_adjoin_eq_characterField
+2400	theorem		exists_squarefree_generator
+2428	theorem		not_isSquare_of_quadratic_adjoin
+2448	theorem		exists_squarefree_characterField_generator
+2496	theorem		galEquivZMod_arithFrob
+2519	theorem		arithFrob_map_character_eigenvector
+2536	theorem		exists_squarefree_generator_frobenius_sign
+2563	def	noncomputable	cyclotomicDivisorField
+2568	theorem		cyclotomicDivisorField_isCyclotomicExtension
+2576	theorem		primitive_eighth_root_difference_sq
+2599	theorem		combined_vonMangoldt_LSeries
+2616	theorem		combined_vonMangoldt_summable
+2624	theorem		re_combined_vonMangoldt_term
+2636	theorem		prime_sum_rpow_le_logDeriv
+2665	theorem		log_rpow_compare
+2684	theorem		positive_prime_mass_le_logDeriv_floor
+2711	theorem		reciprocal_gap_identity
+2718	theorem		reciprocal_gap_le
+2730	theorem		primebias_sampling_point
+2741	theorem		positive_prime_mass_of_logDeriv_upper
+2770	theorem		real_values_iff_quadratic
+2787	theorem		apply_prime_eq_zero_iff
+2795	theorem		sum_log_le
+2808	lemma		integral_log_le
+2819	theorem		sum_log_ge
+2848	theorem		sum_log_eq_sum_mangoldt
+2853	abbrev	noncomputable	E₁Λ
+2855	theorem		E₁Λ.ge
+2871	theorem		E₁Λ.le
+2892	abbrev	noncomputable	E₁p
+2894	theorem		E₁p.le_E₁Λ
+2903	abbrev	noncomputable	E₁
+2905	lemma		E₁.summand_nonneg
+2912	theorem		E₁.summable
+2936	theorem		E₁.nonneg
+2939	theorem		E₁Λ.le_E₁p_add_E₁
+2982	theorem		prime_log_div_bounded_error
+3006	theorem		sum_log_primeFactors_le
+3018	theorem		sum_log_div_primeFactors_le
+3025	theorem		sum_log_div_filter_dvd_le
+3036	theorem		sum_log_div_filter_le_cutoff
+3045	theorem		prime_mass_partition_le
+3081	theorem		good_mass_of_estimates
+3096	theorem		good_prime_mass_of_primebias
+3134	theorem		source_analytic_lemma
+3202	theorem		exists_radius_LFunction_ne_zero
+3215	theorem		exists_radius_LFunction_ne_zero_fixed_modulus
+3234	theorem		exists_gap_fixed_modulus
+3247	theorem		exists_gap_bounded_moduli
+3270	theorem		exists_small_gap_large_modulus
+3299	theorem		exists_contrary_sequence
+3336	theorem		source_good_prime_mass_with_chebyshev_constant
+3374	theorem		good_prime_filter_max_two
+3386	theorem		good_prime_mass_extend_small_parameters
+3413	theorem		source_good_prime_mass_all_parameters
+3453	theorem		trace_norm_quadratic_basis
+3479	theorem		rat_int_of_squarefree_mul_sq_eq_int
+3498	theorem		integral_quadratic_half_coordinates
+3521	theorem		even_coordinates_of_four_dvd
+3528	theorem		even_sub_coordinates_of_four_dvd
+3535	theorem		integral_quadratic_eq_int_add_int_mul
+3559	theorem		integral_quadratic_eq_int_add_int_mul_half
+3580	theorem		integral_quadratic_half_generator
+3593	theorem		exists_ringOfIntegers_pair_basis
+3621	theorem		discr_quadratic_pair
+3644	theorem		coe_discr_eq_pair_of_integer_basis
+3656	theorem		numberField_discr_quadratic_eq_four_mul
+3670	theorem		numberField_discr_quadratic_eq_self
+3686	theorem		isFundamentalDiscr_quadratic
+3701	theorem		isUnramifiedIn_two_iff_radical_mod_four
+3724	theorem		isUnramifiedIn_of_numberField_extension
+3734	theorem		quadratic_radical_mod_four_of_odd_cyclotomic_overfield
+3745	def	noncomputable	quadraticAdjoinBasis
+3753	theorem		quadraticAdjoinBasis_apply
+3761	theorem		primitive_odd_quadratic_signed_level_mod_four
+3817	def	noncomputable	crtUnits
+3822	theorem		crtUnits_fst
+3830	theorem		crtUnits_snd
+3837	def	noncomputable	crtCharacterLeft
+3842	def	noncomputable	crtCharacterRight
+3848	theorem		crtCharacterLeft_apply_unit
+3854	theorem		crtCharacterRight_apply_unit
+3859	theorem		crtCharacter_decomposition
+3877	theorem		crtCharacterLeft_isPrimitive
+3891	theorem		crtCharacterRight_isPrimitive
+3906	theorem		changeLevel_neg_one
+3912	theorem		crtCharacter_neg_one
+3934	theorem		primitive_mod_four_character_neg_one
+3949	theorem		primitive_four_mul_exists_odd_part
+3958	theorem		primitive_four_mul_quadratic_signed_part_mod_four
+3971	theorem		fundamentalDiscr_eight_odd_case
+3990	theorem		fundamentalDiscr_four_parity_case
+4011	theorem		exists_signed_squarefree_characterField_generator
+4071	theorem		normalized_signed_conductor_isFundamentalDiscr
+4089	theorem		characterField_discr_eq_signed_conductor
+4129	theorem		characterField_changeLevel_discr_eq_signed_conductor
+4145	theorem		characterField_changeLevel_discr_natAbs
+4159	theorem		quadraticAdjoin_discriminant
+4197	def	noncomputable	sourceSqrtTwoField
+4203	theorem		sourceSqrtTwoField_root_sq
+4214	theorem		exists_auxiliary_sqrt_pair_of_field_ne
+4271	theorem		source_biquadratic_arithmetic_of_field_ne
+4348	theorem		source_biquadratic_arithmetic_canonical_of_field_ne
+4395	theorem		exists_lower_triangular_replacement
+4422	theorem		determinant_dvd_of_earlier_row_replacement
+4445	theorem		replacement_row_expansion
+4461	theorem		replacement_row_sub_mem
+4482	theorem		weighted_interpolation_determinant_dvd
+4516	theorem		weighted_interpolation_determinant_dvd_of_frobenius_choice
+4539	theorem		galois_derivative_determinant_mem_prime_power
+4574	theorem		integral_jet_matrix_lift
+4615	theorem		exists_integral_jet_determinant_divisible
+4657	theorem		frobenius_action_choice_iff_mapRingHom
+4667	theorem		frobenius_action_choice_quotient
+4702	theorem		pivot_floor_square_bound
+4710	theorem		pivot_second_sum_bound
+4719	theorem		pivot_lower_bound_quarter
+4728	theorem		pivot_lower_constant
+4742	theorem		pivot_scale_ge_one
+4754	theorem		pivot_dimension_eq_cube
+4759	theorem		pivot_scale_cube
+4767	theorem		pivot_primary_scale
+4774	theorem		pivot_count_threshold
+4778	theorem		pivot_primary_scale_ge_N
+4786	theorem		pivot_floor_count_eventually
+4799	theorem		pivot_coordinates_of_weight
+4813	theorem		pivot_weight_of_rectangle
+4826	theorem		card_filter_lt_le_mul
+4840	theorem		card_sq_le_twice_mul_sum_add
+4877	theorem		sum_lower_of_bounded_multiplicity
+4888	theorem		coordinate_fiber_card_le
+4909	theorem		first_coordinate_sum_lower
+4917	theorem		weighted_pivot_bounds
+4962	def	noncomputable	greedyPivots
+4971	theorem		greedyPivots_subset_range
+4983	theorem		greedyPivots_linearIndepOn
+4994	theorem		span_greedyPivots
+5008	theorem		mem_greedyPivots_succ_self
+5019	theorem		greedyPivots_mono
+5028	theorem		mem_greedyPivots_iff
+5051	theorem		card_greedyPivots
+5060	theorem		earlier_row_mem_span_greedyPivots
+5065	theorem		smaller_weight_row_mem_span_greedyPivots
+5071	theorem		card_greedyPivots_of_span_eq_top
+5076	theorem		greedyPivots_eq_of_span_eq_top
+5089	def		extendFiniteFamily
+5092	theorem		image_extendFiniteFamily_range
+5103	theorem		monotone_extendFiniteFamily
+5133	def		weightedJetIndices
+5137	theorem		mem_weightedJetIndices_iff
+5156	theorem		extendFiniteFamily_injOn_range
+5166	def	noncomputable	finiteGreedyPivots
+5173	theorem		finiteGreedyPivots_spec
+5217	theorem		finiteGreedyPivots_sum
+5230	theorem		sum_embedding_eq_sum_of_range
+5247	theorem		weightedJetIndices_real_weight
+5255	theorem		mem_weightedJetIndices_of_rectangle
+5266	theorem		span_cutoff_eq_top_of_rectangle
+5286	theorem		det_ne_zero_of_linearIndepOn_rows
+5297	theorem		finite_weighted_greedy_package
+5382	theorem		greedyPivots_filter_lt
+5393	theorem		span_greedyPivots_eq_span_earlier_rows
+5419	theorem		smaller_weight_mem_span_earlier_retained_rows
+5430	theorem		jet_weight_ball_span_eq_top
+5478	theorem		basis_nat_sum_injective
+5487	theorem		basis_nat_sum_mul_injective
+5497	theorem		basis_fin_sum_mul_injective
+5505	theorem		exists_first_greedy_jet_rows_of_sorted_enumeration
+5553	theorem		source_character_fixed_greedy_determinant_divisibility_of_field_ne
+5632	theorem		greedyPivots_congr_prefix
+5649	theorem		weight_sorted_equiv_mem_iff_lt_card
+5672	def	noncomputable	restrictWeightSortedEquiv
+5681	theorem		restrictWeightSortedEquiv_apply
+5686	theorem		restrictWeightSortedEquiv_monotone
+5693	theorem		extend_restrictWeightSortedEquiv_eq
+5701	theorem		greedyPivots_restrictWeightSortedEquiv
+5714	theorem		weight_sorted_equiv_image_range
+5729	theorem		span_global_weight_cutoff_eq_top
+5741	theorem		source_character_global_greedy_determinant_divisibility
+5841	theorem		norm_det_le_prod_norm
+5864	theorem		norm_det_le_of_entry_bound
+5888	theorem		log_norm_det_le_of_entry_bound
+5903	theorem		log_norm_det_archimedean
+5919	theorem		log_norm_map_det_archimedean
+5957	theorem		norm_of_sq_eq_real
+5961	theorem		norm_biquadratic_box_le
+5988	theorem		norm_embedding_biquadratic_box_le
+6001	theorem		norm_three_powers_le
+6008	theorem		norm_embedding_basis_sum_le
+6018	theorem		norm_embedding_derivative_entry_le
+6037	theorem		abs_field_norm_eq_prod_embeddings
+6042	theorem		log_abs_field_norm_eq_sum_embeddings
+6048	theorem		quarter_log_field_norm_le_of_embeddings
+6059	theorem		archimedean_jet_determinant_bound
+6086	theorem		archimedean_bound_of_integral_jet_determinant
+6116	theorem		quarter_log_field_norm_lower
+6143	theorem		prime_floor_sum_lower_raw
+6167	theorem		finite_place_raw_norm_bounds
+6181	theorem		prime_floor_sum_lower
+6197	theorem		finite_place_bounds_of_source_determinant
+6235	theorem		source_character_global_greedy_determinant_local_bounds
+6327	theorem		finite_place_lower_of_source_determinant
+6348	theorem		three_le_level_of_nonprincipal
+6364	theorem		source_given_determinant_finite_lower_of_real_zero
+6419	theorem		source_character_global_greedy_determinant_full_local_bounds
+6523	theorem		normalized_master_bound
+6560	theorem		greedyPivots_weight_le_of_low_span
+6580	theorem		span_low_sequence_eq_top_of_coverage
+6596	theorem		finite_sorted_greedy_weight_le_of_spanning_cutoff
+6631	theorem		finiteGreedyPivots_weight_le_of_spanning_cutoff
+6646	theorem		fixed_first_greedy_rectangle_weight_bound
+6673	theorem		finiteGreedyPivots_restrictWeightSortedEquiv_map
+6690	theorem		finiteGreedyPivots_restrictWeightSortedEquiv
+6700	theorem		sum_embedding_eq_sum_finset_of_range
+6723	theorem		global_source_rectangle_pivot_bounds
+6776	def		biquadraticDirections
+6779	def		biquadraticCoefficients
+6782	def		biquadraticForm
+6785	theorem		biquadraticForm_apply
+6790	theorem		biquadraticForm_direction
+6794	theorem		biquadraticDirections_linearIndependent
+6811	theorem		finrank_ker_biquadraticForm
+6821	theorem		span_biquadraticDirections_eq_ker
+6833	theorem		biquadraticCoefficients_linearIndependent
+6852	theorem		map_biquadraticCoefficients
+6857	theorem		biquadraticCoefficients_linearIndependent_map
+6865	def	noncomputable	biquadraticDirectionBasis
+6871	theorem		coe_biquadraticDirectionBasis
+6878	theorem		source_same_witness_hyperplane
+6936	def		zR
+6939	def		zC
+6942	def		emb
+6945	def		sqd
+6948	def		Pt
+6954	lemma		p1_dot_self_nonneg
+6957	lemma		p1_coord_le_sqd
+6964	lemma		p1_var_ineq
+6996	theorem		exists_nearest
+7058	theorem		quarter_mem_face
+7119	theorem		p2_dot_expand
+7126	theorem		p2_dot_self_nonneg
+7133	theorem		exists_heavy_vertex
+7209	theorem		closer_point
+7250	def		p3_g
+7260	theorem		p3_g_apply
+7263	theorem		p3_clear
+7279	theorem		exists_int_hyperplane
+7341	theorem		int_comb_ne_zero
+7353	def		p4_linP
+7356	theorem		p4_eval_linP
+7363	theorem		p4_deg_linP
+7370	def		p4_rL
+7373	theorem		p4_rL_apply
+7380	theorem		exists_lagrange
+7498	def		p5_PtSub
+7517	theorem		p5_eval_aeval
+7527	theorem		exists_annihilator
+7566	theorem		four_hull_subset_cube
+7586	theorem		exists_vanishing
+7643	theorem		exists_lattice_nonvanishing
+7675	theorem		exists_translate
+7720	theorem		interpolation
+7902	lemma		cor4_rpow_nat
+7906	lemma		cor4_cube
+7909	lemma		cor4_real
+7947	lemma		cor4_budget
+7973	theorem		rectangle
+8021	theorem		bridge_descent
+8068	theorem		bridge_main
+8164	theorem		actual_biquadratic_rectangle_span
+8189	theorem		source_character_global_greedy_determinant_master_bounds
+8345	theorem		exists_weight_sorted_equiv
+8400	theorem		exists_global_weight_sorted_jet_equiv
+8430	theorem		not_eventually_master
+8458	theorem		tendsto_log_natCeil_rpow_div_log
+8477	theorem		tendsto_log_scale_natCeil_rpow_div_log
+8490	theorem		tendsto_natCeil_rpow_atTop
+8494	theorem		tendsto_scale_natCeil_rpow_atTop
+8499	theorem		exists_gamma_second_term_bound
+8506	theorem		log_degree_four_eq_three_log_scale
+8511	theorem		log_eq_three_quarters_log_scale
+8520	theorem		weight_rpow_shift
+8525	theorem		pivot_ratio_le
+8540	theorem		pivot_ratio_le_one_twelfth
+8555	theorem		normalized_error_component_bounds
+8577	theorem		determinant_error_le
+8595	theorem		uniform_master_bound
+8628	theorem		exists_fixed_parameters_not_eventually_uniform_bound
+8684	theorem		characterField_ne_sourceSqrtTwoField_of_ne_eight
+8715	theorem		source_real_zero_uniform_master_bound
+8791	theorem		dirichlet_real_zero_bound
+8827	theorem		WeightedTorusJets.dirichletRealZeroBound_proof
+8846	def		PrimitiveGap
+8852	theorem	private	real_of_square_one
+8861	theorem	private	level_lower_bound
+8874	theorem	private	changeLevel_nonzero
+8898	theorem	private	principal_window
+8912	theorem		no_siegel_zero_of_primitive_gap
+8957	theorem		Conjectures.Goldbach.FrontierNoSiegelZero
