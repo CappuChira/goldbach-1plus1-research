@@ -1321,3 +1321,182 @@ Wave 8B（10:05 CST）记「`29/225` 在 arXiv 全文 / Zenodo / MathOverflow / 
 **Wave 10A 补记（12:20 一小查 · `5c1fd22` 审计结论）**：`Conjectures.Goldbach.ChenSparseCubicTargets` 的主定理是**稀疏三次值域** `{6n³+4 : n ∈ [X,2X]}` 上的例外集幂节省（`ch p` = `p` 素数且 `p+2` 至多两个素因子；`∃δ ∈ (0,1), C > 0, T, #{n ∈ [X,2X] : 6n³+4 不是两陈素数之和} ≤ C·X^{1−δ}`，证明实际给出 `δ = κ/3 ≤ 1/12`、`C = max(3200·C_Hua, 1)`）。**形式上零假设形参**（闭包 11 模块 / 177,837 行，12 类禁用构造在代码与注释中均 0，`#print axioms` 0 次，`GRH` 的 14 次命中全是 `section GoldbachGRH…` 标识符对），**但依赖追链经 12 跳、2 个文件到达 `Taskbce67d4a088a33fc40a0cd0d.lean:17873` 的真实消费** `obtain ⟨b,hb,hsiegel⟩ := Conjectures.Goldbach.FrontierNoSiegelZero`（该文件 sha256 `bdc406db680a0d18…` = Wave 7A/8A/9A 审计的同一份）——**实质条件于「无 Siegel 零点」**（死路 10A-E6）。与 `ChenSquareTargets` 的真实差异：闭包 = 平方闭包**减去** 4 个平方专用 Cut（196 行）+ 1,180 行**模块内** Fourier/Hua 机械（三次 Hua 八次矩 `∫₀¹‖Σe(n³x)‖⁸ ≤ C·X^{5+ε}` 从零证出、二阶差分纤维界 `rep(x,h,k) = 3hk(2x+h+k)`、仿射传递、Hölder 探测、62 窗口尺度分解），**完全绕开** `large_quadratic_convolutions` / `chen_convolution_zero` / `indices_of_blocks` / `exceptionalIndices`（0 命中）。**稀疏性承重且不可迁移到全体偶数**（`choose_window` 需要 `t³ ≍ X³`；指数 `1−κ/3` 是 `N ≍ X³` 的产物；结论只界参数个数）。审计注意：闭包内 11 个模块中 **7 个的「头条定理」从未被导入者引用**——这些 frontier 模块是因内部引理被导入，不能只看头条名字判断信任面。
 
 **Wave 10A 补记二（level-3 证书独立重算收尾）**：`scripts/level3/recompute_nets.py`（`--jobs 4`，纯标准库精确有理）在 `c4d6a49c12` 上**两条轨全部从零重算通过**（exit 0，末行「FULL END-TO-END INDEPENDENT RECOMPUTATION OF BOTH CERTIFICATES SUCCEEDED.」）：① Dirichlet 轨 `d128418win` 917.76 s——独立 `Q = 10²⁶` 相关下网 `2.9978268394851063e-06`（> `2/10⁶`）、外向下网 `2.6841875135416564e-06`；② 谱轨 `last66c` 996.8 s——相关下网 `6.69724397893729e-05`（> `66/10⁶`）、外向下网 `6.59006309508628e-05`。逐次数腔室/单纯形计数：Dirichlet 21/286/1,467/4,778/12,595/9,382（k=2..7，累计 **28,529 / 1,735,672**）、谱轨 38/839/5,903/15,315/15,718/7,491/**3**（k=2..8，累计 **45,307 / 2,030,921**，k=8 恰为 3 腔室 / 15 单纯形，与 companion `COMP:3662` 所述一致）——**与 `certificates/README.md` 存档逐位一致**。**再次强调**：这只证明证书的**有限部分**；四族准入不等式（LM-3 / FM-1 / KW-1 / KW-1c）与 cap 裁剪 / 次数-8 传递的**解析部分仍未发布、无 Lean**（死路 10A-E2）。
+
+## 定时一小查 · 2026-11-30 13:20（北京时间 · 仅 4 个重点链接 · Wave 11A 补录）
+
+> 执行者：`job_f56d127c_att_1`（MiniMax-M78 max）。13:20 一小查按 GitHub 提交时间戳**回溯重建**（`gh api repos/…/commits` + 临时克隆 `C:/temp/w11a_gp`，`-c core.longpaths=true -c core.autocrlf=false --depth 80`）；14:00 一小查为实测（`curl` + 纯标准库解析，两轮共 80 次抓取）。**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。完整报告 `explorations/WAVE11A_PATROL_AND_PRESCRIBED_CHEN.md`；死路 `explorations/DEAD_ENDS_AND_EXPLORATIONS.md` §26。
+
+1. **`CGandGameEngineLearner/goldbach-proofs` —— 13:20 时 HEAD 为 `89e6439`（13:04:25，`Task7e5ff200…`）；13:20–13:55 窗口内 6 个提交**：`14328f4`（13:27:17，sponsor marquee）、`a27f633`（13:30:21，`square-packing-cut-cd246ba7…`）、`dfe6c0e`（13:36:38，sponsor desk list）、`09b77a9`（13:43:37，sponsor button）、**`b38e6fa`（13:53:41，`Conjectures.Cuts.Refutedc1688472446b3e54b1bbea3`）**、**`31688da`（13:54:58，`Conjectures.Goldbach.ChenPrescribedProgressions`）**；13:59:22 另有 `4090531`（`square-packing-cut-5b650934…`）——即 14:00 时 HEAD。**三项审计结论见 14:00 一小查与报告 §2–§4。**
+2. **`Visio-Vanitas/buchstab-switching` —— `main` 仍 `bf1bf3fa`（11:17:03），但 PR 侧 12:20 后新增 3 个**：`#17`（Qmhou，12:26:54，open，+152 行文档：**Linux 全新检出全库从源码构建成功 2h35m35s + 公理检查 6 s + leanchecker 回放 9 s 全通过**——更新 Wave 9A「四份复现均部分、无一全量构建」的旧结论）、`#18`（SomeoneKong，12:55:14，open，5 文件 +5,699 行：**无条件有限证书 `1+4` 到 `17·40000⁴ = 4.352×10¹⁹`、`1+14` 到 `4.56×10⁶⁵`；拼接 `chen_above_4e18_pure_grh` 得（GRH）全体偶数 `1+4`（唯一假设 `External.DirichletLNonvanishingRightOfHalf`）**）、`#19`（someone114514，**13:21:47 创建 / 13:23:14 closed 未合入**，「Windows 低占用部分复现报告」）。分支 `paper/ourproof-reproduction` `b86e6fe949`（10:01:23，`zenodo version 2.1.3-interim`）。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**：`main` 仍 `d5de7d82`（`pushed_at 2026-11-28T18:20:59Z`），连续第五轮无变化。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**：HTTP 200，75,641 字节；与 Wave 9A 快照逐行 diff 仅 Cloudflare 质询 nonce 一行；进度条仍 35%（评估于 2026-11-24 22:51），动态面板仍「正在读取…」；`robots.txt` / `sitemap.xml` 均 404。
+
+## 定时一小查 · 2026-11-30 14:00（北京时间 · 仅 4 个重点链接 · Wave 11A）
+
+1. **`goldbach-proofs` —— HEAD `4090531bbee9e62e0a857e20a5483786ce0e6693`（13:59:22），`pushed_at 05:59:25Z`，stars 146 / forks 319 / open issues 394。三项 L1+L3 审计结论（未跑 L2）**：
+   - **`ChenPrescribedProgressions`（`31688da`，1,970 行，sha256 `16c28e1e…`）= 指定等差数列上的陈氏定理**：`∀k ∃δ∈(0,1) ∃T ∀X≥T ∀d,a,b`（`(d,6)=1`、`d ≤ (log X)^k`、`a,b<d`、`gcd(a(a+2)b(b+2),d)=1`），`[X,2X]` 中 `n≡4 (6)`、`n≡a+b (d)` 且不是「`p≡a`、`q≡b (d)` 的两陈素数（`Ω(p+2) ≤ 2`）之和」的个数 `≤ (X/d)^{1−δ}`；实际 `δ = κ/2 ≤ 1/8`。**闭包 11 模块 / 178,616 行（扫描 178,013），0 禁用构造**，且**与 `ChenSparseCubicTargets` 的闭包是同一组 10 个上游模块**（真实 176,646 行）——**零新解析输入**；**形式上零假设、实质条件于 NSZ**（11 跳链：`dyadic_of_boxes_mod:1864 → box_exceptions_mod:1729 → block_saving_mod:1554 → Taskbce67:36500 physical_block → … → :17869 nonprincipal_log_region`（`:17873` 真实 `obtain ⟨b,hb,hsiegel⟩ := Conjectures.Goldbach.FrontierNoSiegelZero`，文件 sha256 `bdc406db680a0d18…` 与 Wave 7A–10A 同一份））。**可复用工具（全部无条件）**：`affine_density`（AP 上筛密度 `∏_{p≤y, p∤d}(1−localMass R p)`）、`fourier_mask`（`FourierBound` 对 `n≡r (d)` 掩码的传递）、**`l2_conv_bound`（`sup_x|Σ u e(nx)| ≤ M ⇒ Σ_{T≤4N}(u∗g)(T)² ≤ M²Σ g²`）**、`lower_sieve_pair_asym`、`rank_sum`、`log_power_le`。
+   - **`Refutedc1688472446b3e54b1bbea3`（`b38e6fa`，16,367 行）反驳的是父 Cut `Cutfdfa1293b57603c4da6bfd99`（18 行、2 子题）的子题 1**：「冻结裙带（`frozenSkirt X = ((arcs U wide \ arcs U narrow) \ (arcs Q wide \ arcs Q narrow)) ∩ arcs U near`，`U=⌊X^{1/3}⌋`、`Q=log₂²(X+2)`）上的哥德巴赫积分（素数对数权）是 `o(n)`」。**反例不是数值反例**：`N=3·2^k`、`P=primorial((log N)^{1/10})`；`1/φ` 加权除数质量 `Σ_{d|P} 1/φ(d) = P/φ(P)` 中**分母 `> log⁴N` 的尾占正比例**（`primorial_tail_for_frozen_spine`），这些弧（`log⁴N < q ≤ P ≪ N^{1/3}`）**几何上全在裙带内** ⇒ 网格均值 `≥ (c/2)N`；再经「运动引理」（裙带对称差能量 `o(N)`）+「换波引理」（截断 `N→n` 改 `O(N/log⁸N)`）搬到 `(n,n,skirt n)`，与 `≤ εn` 矛盾。**我方独立三层复核（精确有理 / 对数空间 DP / 鞍点）给出 `c ≈ 10^{−75}`，解析极限 `tail/M → e^{−175.2} ≈ 10^{−76.1}`**——即**命题确实假，但只差天文小常数**；`≪ n/log^A n` 同样假，真命题是 `≤ C·n`。**该反驳自身也条件于 NSZ**（闭包 17 模块 / 207,098 行，0 禁用构造；11 跳到 `primitive_low_gap:24`，`:30` 真实消费 `FrontierNoSiegelZero`）。父 Cut 在仓内**无其他消费者**。
+   - **`9ed9c82`（12:37:58）= 纯恒等式 / 工程重构**：`ResidueASumRamanujan.lean`（286 行）只做 `Σ_{a∈(ℤ/q)*} e((r+s)a/q) = c_q(r+s)` 的有限恒等式 + 对角/非对角拆分 + **三角不等式**上界（docstring 明说非对角「没有证明抵消」）；`MajorArcTotalExpansion.lean`（453 行）只把主弧积分**精确地**写成各弧剩余类展开的有限和 + `‖majorU‖ ≤ 4Q²/n·(Σ|u|)²` 的弧长界。**无任何非平凡奇异级数或 Ramanujan 和新数学**；闭包 8 模块 / 2,451 行，只依赖 Mathlib，0 禁用构造。**文档 off-by-one**：commit 说「twenty-three tool modules」，笔记表格实际 22 → **24** 行。
+   - **12:20 后的其他 issue/PR**：**issue #6797（13:58:03，liuyiliang1）「Counterexample: `L-goldbach-mertens-mid-range-bjv16` is false as stated」**（见证 `x = 22026.5`，`M0 = 0.2614972128476427837554268386086958590515666482612`，两条独立筛到 `10⁷` + `mpmath` 60 位累加，违反余量 `> 1700×`——**与我方 `job_r11/r13/r15/r17/r19/r21/r23_mertens_*` 同族，建议直接引用**）；issue #6794（13:51:24，拆题冻结 + 2 MiB 上限下无提交通道）；PR #6795 / #6796 / #6798 / #6784 / #6780 / #6775 / #6772 / #6782 / #6768 / #6766。
+2. **`Visio-Vanitas/buchstab-switching` —— `main` 仍 `bf1bf3fa`（`pushed_at 03:17:05Z`）**；PR `#14`（11:20，AaronZhu-dev，Windows 部分复现）open、`#17` open、`#18` open、`#19` closed 未合入。**`#18` 的有限证书（`1+4` 到 `4.352×10¹⁹`、`1+14` 到 `4.56×10⁶⁵`，1,306 处 `decide +kernel`、无 `native_decide`）在有限段上比 Our-Proof 的 `4×10¹⁸` 验证上限更远，但素因子数从 2 放宽到 4**；其框架（轮模 `30030` 十二基类各一张宽 `262144` 的固定素数表 + Kuhn–Richert 型正权 `2 − #{q:q∣s} − #{q:q²∣s}`）来自 `goldbach-proofs` RFC1（@NanachiKyubey）。
+3. **`Our-Proof/…` —— 无变化**（`d5de7d82`，连续第五轮）。
+4. **`our-proof.com/goldbach` —— 无内容变化**（md5 `756740f2167d95a139db50ed59b4eac0`，仅 nonce 一行）。
+
+## 第 11 轮全网广度深潜巡检 · 2026-11-30 14:00（北京时间 · Wave 11A）
+
+> 原始落盘 `workspaces/job_f56d127c/job_f56d127c_att_1/work/net/`（80 次 HTTP 抓取 + `_fetch_log*.txt`），机器可读摘要 `work/audit/patrol_digest.md` / `patrol_digest2.md`。
+
+* **arXiv 仍未开馆**：`list/math.NT/recent`（70,914 字节）公告日仍停在 **Thu 26 Nov 2026**（31 条；总计 207 条 / 5 天）；`rss.arxiv.org/atom/math.NT` 在 `2026-11-30T05:13:27Z` **0 条**；API（`cat:math.NT`）最新提交 `2611.37261` @ `2026-11-27T11:03:10Z`（已进入下一公告队列）。`abs:"goldbach" AND cat:math.NT` 最新仍是 `2611.18825`（11-13）——**11-13 之后无新 Goldbach 提交**。**11-26 是感恩节**，下一公告预期 **11-30 20:00 ET = 12-01 09:00 CST**。其余 5 组定向查询（sieve / linnik+siegel+exceptional / parity / almost prime / ramanujan sum）**被 429/503 限流未取得**（已用 5–25 s 退避重试两轮）。
+* **Zenodo**：Wave 9A（03:20Z）之后创建的 Goldbach 相关记录**只有 1 条**——`10.5281/zenodo.24671262`（12:52 CST，Chur Chin，《Multiplicative Stability of the Goldbach Confinement Operator…》，思辨性「素数纠缠 / Navier–Stokes 谱集中」合集，无定理、无可核验内容）。已归档记录时间戳复核无变化（`24667774` 02:07Z、`24665102`、`24664893`、`24664170`/`24664004`/`24658988` Droll 三件套、`24659384`/`24659380`/`24659388`/`24656865` KenRui Lin、`24660098` Stout、`24658313`…`24658303` Yi Yu 六件套、`24654493` Vynohradov、`24653682`、`24648411`、`24631100`）。⚠️ **`q=sieve prime` 最新条目是单一作者（Zixuan He）在 11-30 06:05–06:06Z 每分钟数条的批量无关论文**——Zenodo 关键词检索噪声比显著上升，后续巡检应改用 `created:[…]` + 类型过滤。
+* **MathOverflow**（改用 StackExchange API）：`q=goldbach` 最新一条仍是 **2026-11-27 的 Q518247《Liouville–Goldbach with distinct summands》**（0 回答）；`tagged=goldbach-conjecture` **0 题**（该 tag 不存在）；`q=siegel zero` 最新 Q516950（11-17，0 回答）；`q=parity problem sieve` 仅 5 条老题；`q=linnik goldbach` **0 条**。**Q501900（我方 Wave 9A 核验债）仍 0 回答**（307 次浏览，13 个月）。11-29 以来 100 条新题中无 Goldbach 相关；值得注意的周边：Q518252《Best practices for human + AI Polymath projects?》（11-27，0 回答，421 浏览）、Q518275《No more AI！Purely human proofs》（score −11）。
+* **Tao 博客 / Polymath**：博客最新 **11-25《G.R.H. Polymath》**（无新文）；`tag/parity-problem`、`tag/goldbach-conjecture` feed 无新条目；**`polymath8b.wordpress.com` 已被 WordPress 接管**（跳 `wordpress.com/typo/?subdomain=polymath8b`），原站点内容不再可直接访问——**巡检基础设施变更**，后续引用需改 archive.org 或 Tao 博客标签页。
+* **Lean Zulip**：**本轮未取得数据**（API `401 UNAUTHORIZED`；公开静态镜像 `leanprover-community.github.io/archive/` 是 2020 年旧快照、无 Goldbach 话题；`leansearch.net` 403）。以 GitHub `language:lean` 搜索替代。
+* **GitHub 生态（12:20–14:00 CST 新动向）**：**我方 `CappuChira/goldbach-1plus1-research` 于 13:34:40 CST 公开**（`e0f24a299`「Initial public release: Goldbach 1+1 barrier research, zero-Mathlib Lean 4 tools & audits」）；新仓 `kangheng-trulyform/goldbach-ultrashort`（12:34，Oppermann 型硬度归约 + 条件证明）、`wufangsihan-bit/goldbach-lean-work`（13:20，16 条已接受 Cut 引理 + Linnik 十二幂加权筛脚手架）、`FarhadBanazadeh/prime-number-theory`（13:17）、`alingse/goldbach-subproblems`（13:51）、`UyNewNas/goldbach-formalization`（13:57，imbalanced Chen 草稿的 Lean 验证）、`gfhdhytghd/goldbach-conjecture`（13:49，README 声称无条件 `E(Z) ≤ C·Z^{21/26}`、`θ ≥ 2773/5000` 的中心化 1+1、Li–Liu 窗口算子 `‖T_N^win‖ ≤ 761·𝔖(N)` 等——**全部未核验**，指数 `0.5546` 若真对 Guth–Maynard 水平有影响，**登记为待核验声明**）、`lluiseriksson/frontier-knowledge-hub`（13:06，声称把 Our-Proof 的 1+2 验证下界从 `log N ≥ 4600` 压到 `1400`，未核验）、`davidlueng986-alt/math-open-to-closed-compute`（12:32，GRH → Nodes B1/B2 桥）、`NOELOO6/lean-conjecture-proofs`（14:01，「Disprove strict increase of Goldbach counts at highly composite numbers」——生态里又一个「Refuted」先例）。`goldbach-frontier`（属主 `2batsloverandomartifactromps-dotcom`）仍 **`c4d6a49c12`（09:21）**，无变化。
+
+
+## 定时一小查 · 2026-11-30 15:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 17）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已静默同步（`hajimi_d6d4bf`：Wave 11A `job_f56d127c` 已 `SUBMITTED` 待验收，Wave 11B `job_83fb47ae` 与 Wave 11C `job_51603f0a` 均 `RUNNING`）。
+
+1. **`Visio-Vanitas/buchstab-switching` —— 有实质更新（分支 `paper/ourproof-reproduction` 定稿数值复现并新开 PR #20）**
+   - `main` 仍 `bf1bf3fa`（11:17:03 CST）；PR `#14`、`#17`、`#18` 仍 open，`#19` closed 未合入。
+   - **新 PR `#20`**（open，`Visio-Vanitas`，`2026-11-30T07:20:30Z` = 15:20:30 CST）：《Our Proof 同行复现：论文复现小节定稿（数值部分）与祝贺》，关联分支 `paper/ourproof-reproduction` 新推送 `252122a1`（15:17:05，`zenodo version 2.1.3-interim` + 重编译 `paper/k2/main.pdf`）与 `ced444ba`（15:20:12）：
+     - 作者代码重算：**104/104 个 run 全部复现**（Wave 9A 时仅完成 22/104）；
+     - 独立重新实现（`peer-reproductions/our-proof-global-1plus2/indep-verifier/`）：在 **`189 ≤ log N ≤ 4600`** 全区间共 **910 个连续格子全部为正**，最小 net `0.00997`（位于 `[200, 201]`，Wave 9A 时仅完成 `189..269` 的 91 格）；
+     - 第 2、3 节 Lean 重建仍标注为**「进行中」**。后续待 Lean 结果补齐或 Wave 11B/11C 交卷腾出槽位后再安排 `MiniMax-M78 (max)` 对 `indep-verifier/` 与 Lean 复现做独立抽核。
+2. **`CGandGameEngineLearner/goldbach-proofs` —— 仅站点工程更新（无数学/Lean 新增）**
+   - `main` HEAD 由 `4090531b`（13:59:22 CST）推进至 **`283c9e5c`**（14:36:33 CST），仅两笔 `deploy/*` 站点提交：`c54fd9ca`（14:14:44，`#6764` `feat(site): draw the community invite codes in the browser from their URLs`，15 个文件）与 `283c9e5c`（14:36:33，`#6788` `Use GitHub device authorization for contributor sign-in`，10 个文件）。14:00 后无新 Lean 证明或 Cut。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**
+   - `main` 仍 `d5de7d82`（`2026-11-28T18:20:59Z`），连续第六轮无变化。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**
+   - HTTP 200，75,641 字节（sha256 `4ac238b99e12c3c3f93a826bc243828a81cc241f610608e6aafeebd67e05e384`，md5 `f4689d494f03d355a7b70d2f23d69d7b`），评估时间戳与进度仍为 `2026年11月24日 22:51` / `35%`，动态面板仍 `正在读取…`。
+
+
+## 定时一小查 · 2026-11-30 16:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 18）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`/`contents`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已同步（Wave 11A `job_f56d127c` 与 Wave 11B `job_83fb47ae` 均已 `SUBMITTED`，Wave 11C `job_51603f0a` `RUNNING`）。
+
+1. **`Visio-Vanitas/buchstab-switching` —— 有实质更新（新分支修复 `1+2` 平凡 `m=1` 漏洞 + 数值复现与新 PR #21）**
+   - `main` 仍 `bf1bf3fa`（11:17:03 CST），但分支与 PR 出现三项关键更新：
+   - **新分支 `fix/k2-statement-m-gt-1`（`08193098`，15:57:30 CST）**：将 `AllEvenPrimePlusAlmostPrime K`（及 `chen_4e18_to_1e25000_of_switched`、`chen_above_4e18_of_switched`、`all_even_one_plus_two_of_switched`、`chen_above_4e18_pure_grh`）的 `0 < m` **加强为 `1 < m`**，明确排除平凡情形 `m = 1`（`Ω 1 = 0`，即 `N = p + 1`）；旧版 `0 < m` 被降格命名为 `AllEvenPrimePlusAlmostPrimeWeak` 并同步更新 `k2/README.md` 与 `paper/k2/main.tex` 摘要。
+   - **分支 `paper/ourproof-reproduction`（`a6438f1d`，15:28:32 CST）与 PR `#20`**（open，15:28:35 CST 更新）：补充对照常数谁更紧的标记约定。
+   - **新 PR `#21`**（open，`LiChenguang6`，15:45:50 CST）：`ea6997f5` 干净检出 Linux 全库复现报告（`CHECKSUMS` 7/7、官方 Mathlib 缓存 + `k2/` 从零构建 6,754 oleans / 21,731 jobs exit 0、`AxiomsCheckK2` 250 条仅 challenge 占位符含 `sorryAx`、`quick_verify` 6,959 文件全过、`leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` exit 0，以及树外独立陈述一致性与 12 条核心公理核查）。
+2. **`CGandGameEngineLearner/goldbach-proofs` —— 有重大更新（合并 PR #6782 大规模迁移库入 `lean/Migrated/`）**
+   - `main` HEAD 由 `283c9e5c` 推进至 **`e85a5524`**（16:03:44 CST），15:20–16:20 共合入 3 个 PR：
+     - **`ab4ce21b`（15:36:23 CST，`#6782`）**：《Migrate the GRH adaptation and the sieve and circle-method libraries into lean/Migrated》——合入 **31,011 文件 / +8,439,024 行**（字节级对应 `e0078bd`），`lean/Migrated/` 顶层包含 `Adapter/`（`GRH.lean`、`SmallEvenInputBinaryGoldbach.lean`）、`Visio-Vanitas/`（`buchstab-switching`）、`abc/`、`calr3/`、`lixiang90/`、`lsernau/`、`subfish-zhou/` 及 `编译报告.md`。⚠️ 注意时序错位：`#6782` 合入的 `Visio-Vanitas/buchstab-switching` 快照早于 `fix/k2-statement-m-gt-1`（15:57:30），故 `lean/Migrated/` 内仍沿用旧的 `0 < m` 表述；
+     - `f72ce3ac`（15:49:36，`#6819`）：网站发布脚本 git 调用超时延至 4 分钟；
+     - `e85a5524`（16:03:44，`#6826`）：站点打赏链接由爱发电改为 B 站充电。
+   - 开放 PR 另见 `#6798`（`gunohaozheum`，14:05，端点参数单调性与精确逆像参考证明）、`#6807`、`#6812`。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，连续第七轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**（HTTP 200，75,641 字节，sha256 `a9abe6e7eeb2b3444ce625cdccb06ab880ec1d943466b2991081c57dd05fea24`，评估时间戳与进度仍为 `2026年11月24日 22:51` / `35%`）。
+
+- 已借 Wave 11B 交卷空闲出的第 2 个 `MiniMax-M78 (max)` 槽位派发 **Wave 12A** 跟进审计 `goldbach-proofs#6782`（`lean/Migrated/` 全部 7 个子目录、`Adapter/`、`编译报告.md`）及 Visio `fix/k2-statement-m-gt-1` / PR `#20` / `#21`。
+
+
+## 定时一小查 · 2026-11-30 17:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 19）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已同步（Wave 11A / 11B / 11C / 12A 均已 `SUBMITTED`）。
+
+1. **`CGandGameEngineLearner/goldbach-proofs` —— 重大制度与命题更新（主站开放 GRH 模块准入门控 + 新命名定理与 Cut）**
+   - `main` HEAD 由 `e85a5524` 推进至 **`da00c4e5`**（17:06:56 CST），本小时合入 3 笔关键提交：
+     - **`da00c4e5`（17:06:56，`#6836`）**：《Open the judged proof gate to the completed GRH module》——将 `#6782` 迁入的 `lean/Migrated/lsernau/grh-lean/grh_show_term/src`（`Lib.*`、`New.*`、`Main`、`Statements`，明确排除 `compact edition` 与 comparator）以 `[[lean_lib]] name = "GRH"` 纳入 `lean/lakefile.toml`，并在 `outside-guard.mjs` / `verdict_manifest.py` / `verify_proof.py` / `prepare_proof.py` 中允许 judged proof 直接导入（受全局 GRH 开关控制）；
+     - **开放 PR `#6841`**（`17:09:12`，`Send the GRH modules through the kernel again`）：揭示上述接法若不把 `Lib`/`New`/`Main`/`Statements` 加入 `CheckLemma` 的 `projectRoots`，验证器会把 GRH `.olean` 当锁定三方库直接信任，导致**不重放内核且漏查 `sorryAx`**；
+     - **`7c8c923a`（16:22:51）**：新命名定理 `Conjectures.Goldbach.ChenPairAdmissibleShifts`；
+     - **`d46b3760`（17:00:59，`#6837`）**：`abc任务拆分 #2`；**`f2fde0ca`（17:06:25）**：`Conjectures.Cuts.Taska94d632967570e9e5d4aeac8`。
+2. **`Visio-Vanitas/buchstab-switching` —— 重大更新（PR #20 并入 `main` + `Our-Proof` 2–3 节 GRH 版 Lean 重建通过 + 新开 `feat/twin-chen` 分支）**
+   - `main` HEAD 由 `bf1bf3fa` 推进至 **`fd72934e`**（17:19:13 CST，合并 PR `#20`）：
+     - 含提交 `83a689c5`（17:05:44 CST）：完成 **`Our-Proof` 第 2–3 节（GRH 条件版）Lean 重建**（`lake build ChenSections` 通过，`section_two_under_grh` / `section_three_under_grh` 仅依赖 `propext, Classical.choice, Quot.sound`），同时**明确未复现其基于 `grh-lean` 的无条件变体**；
+   - **新分支 `feat/twin-chen`（`446f6ce7`，17:09:10 CST）**：`twin: port Chen switching engine and remainder layer to p+2; conditional twin Chen theorem`；
+   - **新 PR `#22`**（open，`jianchang167`，16:29:57 CST）：中英双语 Linux 独立复现报告（`#17`、`#18`、`#21` 仍 open）。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，连续第八轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**（HTTP 200，75,641 字节，sha256 `b4b23b88...`，评估时间与进度仍为 `2026年11月24日 22:51` / `35%`）。
+
+- 已派发 **Wave 12B**（`claudecode:MiniMax-M78:default`）深度审计 `goldbach-proofs#6836`/`#6841`（GRH 门控信任边界）、`ChenPairAdmissibleShifts` 与 `Visio` `Our-Proof` Lean 重建及 `feat/twin-chen`。
+
+
+## 定时一小查 · 2026-11-30 18:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 20）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已同步（双免费槽位满载：`Wave 12C` `job_4316c702` 与 `Wave 13A` `job_f5bb972e` 均 `RUNNING`）。
+
+1. **`Visio-Vanitas/buchstab-switching` —— 有实质更新（PR #23 正式提交 `1<m` 修复 + `feat/twin-chen` 新增全范围组装）**
+   - `main` 仍 `fd72934e`（17:19:13 CST），但两条分支均有新提交：
+   - **新开 PR `#23`**（open，`Visio-Vanitas`，17:54:47 CST）：基于刷新后的 `fix/k2-statement-m-gt-1`（`eda75c55`），正式提议将 `k2` 的 `AllEvenPrimePlusAlmostPrime` 由 `0 < m` 加强为 `1 < m`（排除 `N = p + 1` 平凡解）；
+   - **`feat/twin-chen` 推进至 `7db0462a`**（18:07:12 CST）：在 `twin-ourproof/` 下新增 `TwinSections/External/GmPsiAp.lean`（+25 行，复用 `mygo-math` 的 Grenié–Molteni $\psi(x;d,a)$ 界 `Prop`）与 `TwinSections/FullRange.lean`（+58 行，显式前提出发的全范围组装）。
+2. **`CGandGameEngineLearner/goldbach-proofs` —— 有新增主弧工具模块 + 客户端 GRH 修复 PR #6855**
+   - `main` HEAD 由 `da00c4e5` 推进至 **`8eef6bc0`**（18:09:36 CST），新增 2 个基于 Mathlib `fc4f59e5`、仅标准三公理的主弧工具模块：
+     - `3580c405`（17:51:05）：`MajorArcRamanujanExpansion.lean`（+617 行）与研究笔记；
+     - `8eef6bc0`（18:09:36）：`MajorArcModelTransfer.lean`（+356 行）与研究笔记；
+   - **开放 PR `#6855`**（`cyanseek`，17:45:49 CST）：修复 `submit_private` 本地仍拒收 `#6836` 已开放的 `Main`/`Statements`/`Lib.*`/`New.*` GRH 导入的问题（与 Wave 12B 诊断一致）。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，连续第九轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**（HTTP 200，75,641 字节，sha256 `00022a73...`，评估时间与进度仍为 `2026年11月24日 22:51` / `35%`）。
+
+
+## 定时一小查 · 2026-11-30 19:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 21）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已同步（Wave 12C 已 `SUBMITTED` 并经核验过审；Wave 13A 运行中；正启用 `antigravity:gemini-4-neon:default` 派发 Wave 13B 主攻 Top 1）。
+
+1. **`Visio-Vanitas/buchstab-switching` —— 有实质更新（合并 PR #24：Our Proof Lean 条件版全量审计）**
+   - `main` 推进至 **`9ec62da6`**（18:57:34 CST，合并 PR **`#24`**），含提交 `14ca809e`（18:34:26 CST）：完成 `Our-Proof`（Shen–Li）第 2–3 节 **GRH 条件版**的 Lean 全量审计（`ChenSections` 下 2,061 条导出定理全部仅依赖 `propext, Classical.choice, Quot.sound`；`leanchecker` 逐模块 374/374 通过约 48 min；GRH 语句对对齐上游 `lsernau/grh-lean@72fead1`）；
+   - **`fix/k2-statement-m-gt-1`** 推进至 `747986f0`（PR `#23` 仍 open）；
+   - **`feat/twin-chen`** 推进至 `cb3dd74c`（含 `00035558` 明确声明孪生 Chen 为 GRH 条件版，无条件入口未复现）。
+2. **`CGandGameEngineLearner/goldbach-proofs` —— 有重要更新（合并 `#6855`、`dep-lib-v1.2.0` 发布及 `4/7` 例外集 PR `#6882`）**
+   - `main` HEAD 推进至 **`58d2255e`**（19:16:58 CST）：合并 **`#6855`**（参与者 CLI 正式放行 `#6836` GRH 基础模块），并合入 4 个已核验 Cut（`3d3705e8`、`b81fa66e`、`32a809eb`、`8367173d`，18:46:08）及新发布 **`dep-lib-v1.2.0`**（18:57:24 CST）；
+   - **开放 PR `#6882`**（`Crescent12138`，19:04:30 CST）：`Prove L-goldbach-exception-four-sevenths-unconditional`——⚠️ 虽题名为 `unconditional`，但 PR 自述基于 `GrhGoldbachExceptionDensity.olean`，且自报公理含 **`[LFunction_eq_zero_re, propext, Classical.choice, Quot.sound]`**，即实际依赖未评审 GRH 公理；
+   - **开放 PR `#6875`**（`m-rui001`，19:15:14 CST）：新增区间三次 Hua 引理、稀疏双参数与 Hughes–Wooley 三次八次矩三个已核验工具模块。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，连续第十轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**（HTTP 200，75,641 字节，sha256 `784e5c87...`，评估时间与进度仍为 `2026年11月24日 22:51` / `35%`）。
+
+## 第 12 轮全网广度巡检 · 2026-11-30 18:00（北京时间 · Wave 13A）
+
+> 原始落盘 `workspaces/job_f5bb972e/job_f5bb972e_att_1/work/net/`（78 次 HTTP 抓取 + `_fetch_log.txt`），机器可读摘要 `work/audit/patrol_digest.md`；外部高调仓克隆到 `C:\temp\w13a_*`（只读审计，不改受保护仓）。
+
+* **arXiv 已开馆（11-26 感恩节停摆结束）**：`list/math.NT/recent` 公告日推进到 **Mon, 30 Nov 2026（74 条新条目，总计 247 条 / 5 天）**，`rss.arxiv.org/atom/math.NT` 111 条（11-30 07:54Z 更新）。API（`cat:math.NT`）最新提交 `2611.37951` @ `2026-11-27T18:59Z`（已全部进入 11-30 公告）。`abs:"goldbach" AND cat:math.NT` 最新仍是 **`2611.18825`（11-13）——11-13 之后仍无新 Goldbach 提交**；`sieve` 最新 `2611.36944`（11-27）、`linnik/siegel` 最新 `2610.31402v2`（10-26）、`kloosterman` 最新 `2611.37138`（11-27）、`carmichael` 最新 `2611.33446`（11-24）、`lcm/divisor` 最新 `2611.28981`（11-21）——**本轮 6 组定向检索全部 200 取得（无 429）**。11-30 公告里与本项目相邻的 5 条：**`2611.37453`《A Counterexample to Beurling's Conjecture》**（Pavlenkov：删去 2,3,5 并把一列素数换成其平方根，得 `N(x)=x+O((log x)^β)`，`β=log2/log(201/100)<1`，用 Gafni–Tao 短区间 PNT 例外集估计 ⇒ **Beurling 猜想为假**）、**`2611.36417`《Cramér's Conjecture and Beurling's Conjecture Are Incompatible》**（同作者：若素数间隙 `O(p_n^θ)`、`θ<1/2` 则 Beurling 猜想为假；反之 Beurling 成立 ⇒ `(p_{n+1}-p_n)/p_n^{1/2-ε}` 无界）、**`2611.37224`《Fixed-endpoint triple singular series along a dyadic family》**（Uğurdoğan：`h=3·2^k` 端点三元奇异级数和的对数主项 `𝔖({0,h})(h−log h)+O_ε((log h)^{8/9+ε})`——与我方 T1+T2 的奇异级数涨落分析直接相邻）、`2611.37138`（Wan：高阶 Kloosterman 和半单代数渐近，平方根误差）、`2611.35240`（素数间隙格梯形）。
+* **Zenodo**（`created` ≥ `2026-11-30T05:00Z`）：Goldbach 相关新增 **13 条**，其中值得登记的：**`24676275`（16:25，Wang Jianzhao）《The (1+1.74602) Bound in Goldbach's Problem via a Quadratic Refinement of Chen's Weight》**——摘要实为「至少 `1.98805·H_N` 个素数 `p` 使 `N−p` 至多两个素因子；其中至少 `(3/5000)·H_N` 个满足 `N=p+rq`、`r=1` 或素数且 `r ≤ q^{0.74602}`」，即 **Chen 型显式常数 + 弱尺寸限制（`r ≤ q^{0.74602} ⇔ r ≤ N^{0.427}`，远弱于 Chen 自身的 `q₁ ≤ N^{0.2695}`）**，不是通常意义的 `1+a` 纪录，登记为"标题夸大、待核验"；`24679633`（17:56，Chur Chin《Multiplicative Stability of the Goldbach Confinement Operator》，即 Wave 11A 登记的 `24671262` 的新版本，仍属思辨）；**`24677873`（17:54，Maliki）《The parity barrier on the eight-level wheel…》**——用 Selberg 奇偶例子在 mod 30 轮上给出「波数据（wave data）无法区分 `1±λ` 权重」的数值确认（10⁷ 窗口、d ≤ 10⁴，RMS 0.99–1.03σ），是**独立的奇偶墙确认**；`24676993`/`24676952`/`24676904`（16:18–16:19，KenRui Lin 三连）、`24674735`（15:54，Muzzini）、`24678417`（17:08，Rathod）、`24667804`（10:06，Lluis Eriksson《Power-Law Pillai Sandwiches, Parity-Split Pólya–Vinogradov Envelopes…》）。⚠️ **Zixuan He 批量灌水仍在继续**（13:35–14:45 约 50 条无关论文），`q=prime` 检索 157 条中绝大多数为噪声——必须加 `created:[…]` + 类型过滤。
+* **MathOverflow**（StackExchange API）：`q=goldbach` 最新仍是 **Q518247（11-27，0 回答，score −5）**；**Q501900 仍 0 回答**（307 浏览）；`q=sieve` 最新 Q518076（11-22）；`q=siegel zero` 最新 Q516950（11-17）；`q=linnik` 无新题。11-29 以来 100 条新题中无 Goldbach 相关（最接近的是 Q518319《Is ∫|ζ(1/2+it)|^{it}dt = o(1)?》，11-30 16:16）。
+* **Tao 博客 / Polymath / Lean 生态**：博客最新仍是 **11-25《G.R.H. Polymath》**；`tag/parity-problem`、`tag/goldbach-conjecture` 无新条目；`polymath8b.wordpress.com` 仍被 WordPress 接管。**Lean Zulip 仍 401**（未取得）；GitHub `goldbach language:lean` 67 仓、`goldbach created:>2026-11-29` 6 仓。
+* **外部激进声明四仓 L1/L3 审计（详见 `explorations/WAVE13A_PATROL12_AND_JOINT_T1T2.md`）**：
+  - **`gfhdhytghd/goldbach-conjecture`**（18:00 前 20 次提交、76 个 Lean 包、1,660 文件 / 175,112 行 / 9,304 定理）：静态扫描 **0 `sorry` / 0 `axiom` / 0 `native_decide` / 0 `opaque`**（`partial` 仅 8 处 VerifyAxioms 辅助）。但**旗舰"无条件"结论在 Lean 里都是带解析前提的有限归约**：`AJ3.centered_goldbach` / `centered_power_windows` 以 `Sandwich`（素数质量的 CRT 桶分布 = Bombieri–Vinogradov 型输入）+ `ArcGrid.uniform`（次弧 Fourier 谱上界）+ `pairCap` 为前提；`effective_21_26_goldbach` 以逐二进块的 `ClassEvidence`（主/次弧分解与能量预算）为前提；`Grid.parameters_exact`（"θ ≥ 2773/5000"）只是 Nat 常数相除的有理恒等式。**L3 复算通过**：`tracks/wave14…/unconditional_sub56_lab.py --verify` 独立重放证书（指数 2773/5000、根电荷 `999050651742/10^12 < 1`，23.2 s），`tracks/wave15…/effective_sub56_lab.py --verify` 通过（纯指数算术，0.19 s）。仓内 `THEOREMS.md` 自述"**The package does not contain a Lean formalization of the published analytic estimates or a closed unconditional asymptotic Goldbach declaration**"——即 2773/5000 中心化 `1+1` 与有效 `E(Z) ≤ C·Z^{21/26}` 是**未评审的 AI 撰写解析证明**（Coordinator: Gemini 4 Carbon / gpt-6.2-astra），README 表格以"无条件推进结果"呈现属**隐藏前提式夸大**。`‖T_N^win‖ ≤ 761·𝔖(N)` 则是**真实无条件 Lean 定理**（`Window.Sieve.natural_scale` / `all_even_natural`，基于 Selberg 上界筛对 Goldbach 对数目的平凡上界）。
+  - **`lluiseriksson/frontier-knowledge-hub`** Contribution #11（`log N ≥ 4600 → 1400`）：独立复算（自写 50 位 Decimal 脚本）确认其引理 1.1 的有限部分——`U₁/(log p·∏_{3≤q<p}(1−g(q)))` 在 `{7} ∪ [13, 50000]` 的 5,129 个素数上最小值 **1.000150（p = 19373）**、仅 p = 3,5,11 低于 0.9970、`{5,11}` 合计亏损 **0.1405 < 0.15**；其 `verify_global_chen_sharpenings.py` 0.8 s 复现（证书 SHA-256 不变）。但 Lean 稿自述"**Compile Pending**"，且 1400 的结论是 **Li–Shen 第 3 节链在同前提（Dirichlet GRH + 其引用素数计数界）下的重参数化**，只缩短计算机辅助区间 `[43, 4600] → [43, 1400]`，**不是新的 1+2 结果**。
+  - **`wufangsihan-bit/goldbach-lean-work`**：16 条已接受 Cut 抽查 4/4 在上游 `goldbach-proofs` 存在（`Cut81d07671…` 确为 404，与 README 一致）；`dev/LinnikTwelveWeightedLowerDev.lean`（1,391 行）**HEAD 已无 `sorry`**（README 仍写"保留一个 sorry"，文档滞后），终点是条件归约 `LinnikTwelveWeightedLowerGrh_of_density`；README 自述"不能替代主弧计算本身"，属诚实骨架。上游 `lean/Conjectures/Goldbach/LinnikTwelveWeightedLowerGrh.lean` 已达 **31,402 行 / 2,083,161 字节、0 禁用构造**（由 Cuts.Task* 装配）。
+  - **`kangheng-trulyform/goldbach-ultrashort`**：1,386 行 Lean、0 `sorry`/`axiom`，`tools/verify.log` 记录三条主定理 `exit=0` 且仅标准三公理。**正面线索**：冻结命题 `L-goldbach-dyn-ultrashort-restricted-hit` ⇒ Oppermann 型素数间隙 `≤ (1+o(1))√x`（RH 下也未知）——干净的**硬度归约**，可直接用作 1+1 方向的"不可达性"参照。
+* **GitHub 生态（13:00–18:00 CST 新动向）**：新仓 `nondev10/goldbach-bot`（18:05，「verified to 10^11 + 直接测量圆法劣弧」）、`eollz/goldbach-task-3044`（16:41）、`woshishabi-dashabi/polynomial-eighth-moment-research`（16:43）、`tokg-venv/goldbach-liu-structural`（17:57，Li–Liu 残差算子结构结果）、`alingse/goldbach-subproblems`（18:02）、`UyNewNas/goldbach-formalization`（17:14）、`NOELOO6/lean-conjecture-proofs`（18:03）；`gfhdhytghd/goldbach-conjecture` 17:52 仍在推（Wave 21）；`goldbach-frontier` 仍 `c4d6a49c`（09:21）。
+
+## 定时一小查 · 2026-11-30 18:00（北京时间 · 仅 4 个重点链接 · Wave 13A 快照）
+
+> 核查方式：GitHub REST API（`commits?since=2026-11-30T09:20Z` / `branches` / `pulls?sort=updated`）+ 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。
+
+1. **`CGandGameEngineLearner/goldbach-proofs` —— 17:20 之后 1 笔新合并 + 8 个新 PR**：`3580c405`（17:51:05，lifesize1，《Add the Ramanujan expansion of the major arcs》）。新开放 PR：**`#6859`**（18:02:03，近平方素数任务拆分 #4）、**`#6858`**（17:50:50，`[goldbach/explicit-sieve-analytic-inputs] Prove L-goldbach-cut-5970c127…`）、**`#6854`**（17:45:28，Three one-line theta task proofs）、**`#6855`**（17:45:49，《Fix local rejection of GRH imports accepted by the verifier》——直接回应 Wave 12B 的 `#6841` 信任边界问题）、**`#6857`**（17:49:13，psi interval difference bridge）、**`#6852`**（17:42:55，Mertens 中段上界反例与 Chebyshev ψ 下侧误差界）、**`#6850`**（17:37:31，von Mangoldt→ψ 桥）、**`#6853`**（17:43:08，孪生素数任务拆分 #4）；`#6718`（point_adjustments）18:04:59 合入。**`#6841` 仍 open 且 17:09 后无更新；`#6795`（RFC1 第四批有限范围：1+14 / 1+58 / 1+229）仍 open 且 13:54 后无更新**。
+2. **`Visio-Vanitas/buchstab-switching` —— `feat/twin-chen` 继续推进 + 新 PR `#23`**：`main` 仍 `fd72934e`（17:19:13）。`feat/twin-chen` 由 `446f6ce7` 推进到 **`00035558`（17:51:28）**：`41e9cda4`（17:35，twin-ourproof：GRH 下孪生 Chen `log x ≥ 4600` 的 Lean 证明，改编自 Our-Proof 第 3 节）、`7d21b145`（17:29，GRH 射线证书）、`b40d3cb7`/`8834af51`（17:46–17:49，float-interval 射线证书与 `paper/twin` 草稿）、`00035558`（**"state results under GRH; unconditional entry point not reproduced"**）。**新 PR `#23`**（17:54:08，open）：`k2: strengthen the 1+2 statement to 1 < m`（`fix/k2-statement-m-gt-1@eda75c55`）。`#17`、`#18`、`#21`、`#22` 仍 open 且无更新。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，11-29 02:20:59，连续第九轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**：HTTP 200，71,071 字节（17:20 快照为 75,641 字节，差异仅来自内联脚本/样式）；剥离 script/style 后的文本与 Wave 11A 14:00 快照 **121 行逐行相同（0 diff）**，评估时间与进度仍为 `2026年11月24日 22:51` / `35%`。
+
+- 已借本轮完成 `T1+T2` 联合涨落低模（`p ≤ 31`）分解与对抗性多素因子边界实测（脚本 `explorations/scripts/wave13a_joint_lowmode.py`），并**修正 `tools/hlc_z_conjugacy_lab.py` 的 `sing_series` 因子分解 bug**（见 `DEAD_ENDS_AND_EXPLORATIONS.md` 新节）。
+
+
+## 定时一小查 · 2026-11-30 20:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 22）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已同步（Wave 13A `kb_fa0f650f53` 与 Wave 13B `kb_8bc88219df` 已验收蒸馏入库）。
+
+1. **`Visio-Vanitas/buchstab-switching` —— 有实质更新（`1+1` 支线并入 PR #25 与 #26）**
+   - `main` 仍 `9ec62da6`（18:57:34 CST），但 `feat/one-plus-one-v436` 推进至 `9142330d`，合并了两笔针对 `1+1` 的 PR：
+     - **PR `#25`**（merged `19:47:32 CST`，分支 `fix/1p1-directed-transcendentals@ce5af0f3`，修 issue `#15`）：针对 Python `Decimal.ln/exp/sqrt` 无视上下文舍入而永远最近舍入的问题，引入 `_outward(op, a)` 为 `certify_exceptional_short.py` 与 `certify_linnik_r.py` 的超越函数调用提供真正定向外舍入；
+     - **PR `#26`**（merged `19:50:01 CST`，分支 `feat/1p1-bridge-sharpness@4dd83e95`，修 issue `#16`）：新增 `1+1/OnePlusOne/Linnik/BridgeSharpness.lean`，在 Lean 4.36.0 下证明 `binary_goldbach_bridge_of_K` 的天花板 `linnikBridgeOf K` 对该方法严格不可再向下外推（包含 `K = 12` 与 `K = 18` 推论）。
+2. **`CGandGameEngineLearner/goldbach-proofs` —— 工程调优合并 + 批量新 Cut PR**
+   - `main` HEAD 由 `58d2255e` 推进至 **`a6d87975`**（19:54:11 CST）：合并 `#6892`（19:29:34，判题机最长编译时限放宽至 1 小时）与 `#6894`（19:54:11，GitHub 临时 diff 计数异常容错）；
+   - `20:08` 集中新增 6 个开放 Cut PR（**`#6896`–`#6901`**，提交者 `SaladDay`），归属 `[goldbach/exceptional-set-four-sevenths]`（`#6897`/`#6898`/`#6901`）与 `[goldbach/explicit-sieve-analytic-inputs]`（`#6896`/`#6899`/`#6900`）。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，连续第十一轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**（HTTP 200，75,641 字节，sha256 `f8fc97f4...`，评估时间与进度仍为 `2026年11月24日 22:51` / `35%`）。
+
+
+## 定时一小查 · 2026-11-30 21:20（北京时间 · 仅 4 个重点链接 · cron task-40 iter 23）
+
+> 核查方式：GitHub REST API（`commits`/`branches`/`releases`/`pulls`）+ `urllib` 页面抓取；**未触碰** `D:/hajimi/buchstab-switching`、`D:/hajimi/goldbach-work`、`D:/hajimi/our-proof-work`。导演席位已同步（Wave 14A `job_90f4eaee` 已验收蒸馏 `kb_…`；Wave 14B `job_a449d16a` 仍在 `RUNNING`）。
+
+1. **`Visio-Vanitas/buchstab-switching` —— 有重要 PR 更新（PR #27：无条件有限 `1+3` 至 `2.59×10^{19}` + 纯 GRH 全偶数 `1+3`）**
+   - `main` 仍 `9ec62da6`（18:57:34 CST）；`feat/twin-chen` 微调至 `cf60f422`（README 数学排版修复）；
+   - **新开 PR `#27`**（open，`SomeoneKong`，21:16:59 CST，继 `#18` `1+4` 之后推进至 `1+3`）：提供无条件有限证书覆盖 `4 ≤ N ≤ 25,910,617,308,802,087,430`（约 `2.59 × 10^{19}`，`m ≥ 2`、`Ω m ≤ 3`），并与仓库 `chen_above_4e18_pure_grh` 衔接给出**无需 `SmallEvenPremise` 的全偶数纯 GRH `1+3`**（`all_even_one_plus_three_pure_grh`）。
+2. **`CGandGameEngineLearner/goldbach-proofs` —— 开放工具/引理 PR 新增（`main` 未变）**
+   - `main` 仍 **`a6d87975`**（19:54:11 CST）；`#6900`、`#6901` 已关闭未合入；
+   - 新增 3 个开放工具/定理 PR：**`#6924`**（`minjie703-lab`，21:18:27，`CenteredBVSubHalf`：中心化最坏剩余类 BV）、**`#6919`**（`Mtrya`，21:07:31，`ZeroReciprocalSum`：零点高度倒数和界）、**`#6916`**（`gkd2323c`，21:05:28，`one-sided correction at prime-number-theorem precision`）。
+3. **`Our-Proof/The-global-1-plus-2-Goldbach-conjecture` —— 无变化**（`main@d5de7d82`，连续第十二轮无变化）。
+4. **`https://our-proof.com/goldbach` —— 无内容变化**（HTTP 200，75,641 字节，sha256 `06977d45...`，评估时间与进度仍为 `2026年11月24日 22:51` / `35%`）。

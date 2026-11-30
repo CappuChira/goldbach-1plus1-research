@@ -96,13 +96,23 @@ def sieve(n):
 
 
 def sing_series(N, isp):
-    """Goldbach singular series S(N) (even N)."""
+    """Goldbach singular series S(N) (even N):  2 C2 * prod_{p | N, p > 2} (p-1)/(p-2).
+
+    Wave 13A fix (2026-11-30): the previous trial-division loop never stripped the factor 2 and
+    applied the factor (m-1)/(m-2) to the leftover cofactor m even when m was composite or a power
+    of two.  That inflated S(N) by (m-1)/(m-2): by 3/2 for N = 4 * (odd primorial) (e.g. 108300,
+    423444), by 31/30 for N = 2^5 5^5, by 33/32 for N = 2 3 5 7 11 13 17, and by ~1 + 1/N for
+    N = 2p.  Wave 9B / 11C windows are affected at the 1e-4 .. 3e-2 level (max ratio 1.0333 at
+    N = 100000 in [1e5, 1e5+800)); the Wave 13A adversarial family at the 3-50 % level.
+    """
     c2 = 1.0
     for p in range(3, min(2000, len(isp))):
         if isp[p]:
             c2 *= 1.0 - 1.0 / ((p - 1) ** 2)
     s = 2.0 * c2
     m = N
+    while m % 2 == 0:
+        m //= 2
     p = 3
     while p * p <= m:
         if m % p == 0:
@@ -110,7 +120,7 @@ def sing_series(N, isp):
                 m //= p
             s *= (p - 1.0) / (p - 2.0)
         p += 2
-    if m > 2:
+    if m > 1:                      # leftover is prime (or 1)
         s *= (m - 1.0) / (m - 2.0)
     return s
 

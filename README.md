@@ -1,13 +1,22 @@
 # Goldbach 1+1 Barrier Research, Zero-Mathlib Lean 4 Tools & Audits
 
 > **Honest Status:** **The Binary Goldbach Conjecture (`1+1`) remains OPEN / UNPROVEN.**
-> What this repository provides is a **quantified, machine-checked barrier map**, **5 zero-Mathlib Lean 4.36.0 tool libraries**, **4 pure-stdlib rational/analytic engines**, **independent 4-level audits** of contemporary 2026 Goldbach claims, and an **explicit Dead-Ends & Explorations Atlas** (25 sections).
+> What this repository provides is: (0) a **referee-audited research paper (`papers/carmichael_shifted_primes_2026/main.tex`) + machine certificates** deriving new exponents for shifted primes ($\beta > \frac{7}{15\sqrt{e}} = 0.2830476\ldots$), Carmichael numbers ($C(x) > x^{0.340695}$ / $x^{0.339548}$), and Euler's totient multiplicity ($m^{0.71695}$) from Runbo Li's recent `arXiv:2611.29075` $\theta = 8/15$ bilinear level (alongside an exact structural barrier past $8/15$); (1) a **quantified, machine-checked `1+1` barrier map**, **5 zero-Mathlib Lean 4.36.0 tool libraries**, **6 pure-stdlib rational/analytic engines**, **independent 4-level audits** of contemporary 2026 Goldbach claims, and an **explicit Dead-Ends & Explorations Atlas** (31+ sections).
 
-**哥德巴赫 1+1 障碍分析、五套零 Mathlib Lean 4 工具库、四台纯标准库数学诊断实验台与社区形式化审计总仓（截至 2026-11-30，累计 25 轮研究）。**
+**哥德巴赫 1+1 障碍分析、三项无条件世界纪录论文与机器证书（Wave 13B/14A）、五套零 Mathlib Lean 4 工具库、六台纯标准库数学诊断实验台与社区形式化审计总仓（截至 2026-11-30，累计 32 轮已验收研究）。**
 
 ---
 
 ## Core Achievements (Ranked by Impact / 按重要性排序)
+
+### 0. Referee-Audited Paper & Machine Certificates: Shifted Primes ($\beta = 0.2831$), Carmichael Numbers ($0.340695$), and Euler $\varphi$ ($0.71695$) (`papers/carmichael_shifted_primes_2026/`)
+- **Full arXiv-Ready Manuscript**: [`papers/carmichael_shifted_primes_2026/main.tex`](papers/carmichael_shifted_primes_2026/main.tex) + **Self-Contained AI Peer-Review Dossier**: [`AI_PEER_REVIEW_BRIEF.md`](papers/carmichael_shifted_primes_2026/AI_PEER_REVIEW_BRIEF.md) + Hostile Referee Audit Log: [`explorations/WAVE14A_REFEREE_AUDIT_AND_PAPER_V1.md`](explorations/WAVE14A_REFEREE_AUDIT_AND_PAPER_V1.md).
+- **Headline Theorems (Transparent Dependencies)**:
+  - **Shifted Primes**: $\sum_{x < p \le 2x,\, P^+(p-a) \le p^\beta} 1 \gg_{a,\beta} x/(\log x)^{16}$ for all $\beta > \frac{7}{15\sqrt{e}} = 0.2830476\ldots$ (beating Lichtman 2022 `0.2844`), proved via an **$H=2$ $m$-Factorization & Fine-Interval Decoupling Lemma** strictly embedding into Runbo Li `arXiv:2611.29075` Thm 1.1 ($\theta = 8/15$; Sections 2–6 independently line-audited).
+  - **Carmichael Numbers**: $C(x) > x^{0.340695}$ (with Li `arXiv:2308.04458v8` Thm 7, beating `0.34`), and $C(x) > x^{0.339548}$ (with peer-reviewed Harman 2008 Thm 1.2, beating Lichtman `0.3389`).
+  - **Euler Totient Multiplicity**: $\#\{n : \varphi(n) = m_i\} \ge m_i^{0.71695}$ (beating `0.7156`).
+  - **Exact Structural Barrier Past $8/15$**: Proves `2611.29075` Prop 7.1 fails for any unsplittable prime $p_0 \ge x^{1/3}$ and certified Buchstab 2-prime lower bounds block `145/266`, `457/814`, and `4/7` without a stronger `TripleDivisor` estimate.
+- **Machine Certificates**: [`tools/wave13b_carmichael_cert.py`](tools/wave13b_carmichael_cert.py) (`--selftest` **13/13 PASS**, pure stdlib) & [`tools/wave13b_carmichael_cert.lean`](tools/wave13b_carmichael_cert.lean) (**Lean 4.36.0 `exit 0`**, 20 theorems, 0 `sorry` / `native_decide` / Mathlib).
 
 ### 1. Five Zero-Mathlib, Zero-`sorry` Lean 4.36.0 Tool Libraries (`lean_tools/`)
 All 5 libraries compile standalone **without Mathlib**, use **zero `sorry` / custom `axiom` / `native_decide`**, and export **131 `#print axioms`-verified theorems** depending only on `[propext, Classical.choice, Quot.sound]`. Unified one-click regression ([`lean_tools/verify_all.py`](lean_tools/verify_all.py)) passes **35/35 checks** (214.7s) including **19/19 kernel negative tests** (`Tactic decide proved that the proposition ... is false`) and all pure-stdlib engine self-tests.
@@ -22,12 +31,14 @@ All 5 libraries compile standalone **without Mathlib**, use **zero `sorry` / cus
 
 ![cel_swar kernel verification scaling](docs/previews/cel_swar_stress_scaling.png)
 
-### 2. Four Pure-Stdlib Mathematical & Diagnostic Engines (`tools/`)
+### 2. Six Pure-Stdlib Mathematical & Diagnostic Engines (`tools/`)
 Zero third-party dependencies (runs on stock Python 3):
+- [`tools/sieve_exponent_lp.py`](tools/sieve_exponent_lp.py) (2,869 lines, `--selftest` **33/33 PASS**): Declarative exponent-polytope LP solver using exact rational Simplex + Balas disjunctive hull + Charnes–Cooper + Farkas infeasibility witness + zero-Mathlib Lean 4 `decide` certificate emitter (proves under full Elliott–Halberstam $1+a$ stays $a \ge 1.5918$ and $a \le 3/2$ is Farkas-infeasible at any distribution level).
+- [`tools/wave13b_carmichael_cert.py`](tools/wave13b_carmichael_cert.py) (`--selftest` **13/13 PASS**): Symbolic exponent verifier for `arXiv:2611.29075` & certified rational interval arithmetic for $\frac{7}{15\sqrt{e}}$, Buchstab 2-prime lower bounds, and AGP margins.
 - [`tools/parity_auditor.py`](tools/parity_auditor.py) (1,280 lines): Generic linear/switching-sieve preprint parity auditor using exact rational Simplex LP, emitting kernel-checkable Lean 4 `decide` certificates across 9 benchmark cases.
 - [`tools/signed_divisor_sieve_lab.py`](tools/signed_divisor_sieve_lab.py) (v1.1.0, `--selftest 13/13`): First-principles quasi-polynomial decomposition $W(n) = nA(n) - E(n)$ for two-slot signed marked-divisor weights, exposing the quantitative bifurcation between $L^2$ mean-square coherence ($\rho_2 \in [0.023, 0.087]$) and pointwise `1+1` $L^\infty$ failure.
 - [`tools/kloosterman_fraction_budget.py`](tools/kloosterman_fraction_budget.py) (`--selftest 21/21`): Exact rational exponent ledger across 10 classical + 2026 Kloosterman fraction bounds, 5 counterfactual schemes, and single-parameter/smooth-factor `θ_I` peel thresholds over all 3,066 B13 hard-core cells (`θ_I >= 333/511 = 0.6517` vs best known smooth-modulus level `66/107` opening `0/3,066`).
-- [`tools/hlc_z_conjugacy_lab.py`](tools/hlc_z_conjugacy_lab.py) (2,415 lines, `--selftest 25/25`): HLC-critical lab for single-sided $Z(N; K^*) = T_1 + T_2 - C\cdot T_N(K^*)$ (proving admissible `inf a*(α) < 0` for `α ≤ 0.6`, forcing joint $T_1+T_2$ fluctuation bounds) + near-diagonal determinant criteria `ND1–ND4` vs `bmn - ars = N`.
+- [`tools/hlc_z_conjugacy_lab.py`](tools/hlc_z_conjugacy_lab.py) (2,415 lines, `--selftest 25/25`, with `sing_series` factorization fix): HLC-critical lab for $Z(N; K^*) = T_1 + T_2 - C\cdot T_N(K^*)$ + near-diagonal determinant criteria `ND1–ND4` vs `bmn - ars = N`.
 
 ### 3. Whitepaper v1.0 & Quantitative `1+1` Barrier Map
 Start here for human mathematicians: **[`WHITEPAPER_1PLUS1_AND_TOOLS_V1.md`](WHITEPAPER_1PLUS1_AND_TOOLS_V1.md)** (Chinese, 55.8 KB) and **[`INDEX.md`](INDEX.md)**.
@@ -69,11 +80,12 @@ python tools/hlc_z_conjugacy_lab.py --selftest
 
 ## Directory Layout
 
+- `papers/carmichael_shifted_primes_2026/` — arXiv-ready paper `main.tex` & `AI_PEER_REVIEW_BRIEF.md`
 - `WHITEPAPER_1PLUS1_AND_TOOLS_V1.md` — Synthesis whitepaper v1.0 for mathematicians
 - `INDEX.md`, `NEWS_WATCH.md` — Dual-axis index & monitored ecosystem changelog
 - `lean_tools/` — Standalone zero-Mathlib Lean 4.36.0 libraries + `verify_all.py` + `stress_cel_swar.py`
-- `tools/` — Pure-stdlib Python diagnostics & mathematical labs
-- `explorations/` — Wave-by-wave technical reports (`TRACK_A`, `TRACK_B`, `WAVE2`–`WAVE10A`) + `DEAD_ENDS_AND_EXPLORATIONS.md` + scripts
+- `tools/` — Pure-stdlib Python diagnostics, LP/interval certifiers & Lean 4 theorem certificates
+- `explorations/` — Wave-by-wave technical reports (`TRACK_A`, `TRACK_B`, `WAVE2`–`WAVE14A`) + `DEAD_ENDS_AND_EXPLORATIONS.md` + scripts
 - `experiments/` — Reproducible numerical outputs, SVGs, JSON scans, and standalone Lean certificates
 - `assets/`, `sources/`, `scripts/` — Literature snapshots, gap indexes, and indexing scripts
 - `docs/previews/` — Visual audit scorecards & scaling charts

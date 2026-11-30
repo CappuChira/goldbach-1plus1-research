@@ -1,0 +1,689 @@
+\documentclass[12pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\operatorname{sm}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\renewcommand{\phi}{\varphi}
+
+\title[Shifted Primes Without Large Prime Factors and Carmichael Numbers]%
+{Shifted Primes Without Large Prime Factors at Level $8/15$:\\
+$H=2$ Modulus Factorization, Structural Barriers, and Carmichael Numbers}
+
+\author{Research Collective}
+\date{November 30, 2026}
+
+\subjclass[2020]{Primary 11N36, 11N05; Secondary 11A51, 11N25, 11N35}
+\keywords{Shifted primes, smooth numbers, primes in arithmetic progressions, bilinear weights, Carmichael numbers, Euler's totient function}
+
+\begin{document}
+
+\begin{abstract}
+We prove that for every fixed nonzero integer $a$ and every real $\beta > \frac{7}{15\sqrt{e}} = 0.28304764\ldots$ (in particular $\beta = 0.2831$), there are at least $\gg_{a,\beta} x/(\log x)^{16}$ primes $p \in (x, 2x]$ such that the largest prime factor of $p - a$ satisfies $P^+(p - a) \le p^\beta$, improving Lichtman's record $\beta = 0.2844$. The proof combines Runbo Li's recent bilinear Bombieri--Vinogradov theorem at level $\theta = 8/15$ (\texttt{arXiv:2611.29075}, Theorem~1.1) with a new $H = 2$ $m$-factorization and fine-interval decoupling lemma that overcomes the boundary obstruction $Q_1^2 Q_{\mathrm{rest}} = (m/n)x$ without requiring numerical sieve integrals.
+
+We also establish a structural barrier showing why the higher multilinear levels $145/266$, $457/814$, $3614/6353$, and $4/7$ in Section~7 of \texttt{arXiv:2611.29075} cannot be directly substituted into the shifted-prime inclusion--exclusion framework: every such theorem fails to handle an unsplittable prime factor $p_0 \ge x^{1/3}$, and certified rational lower bounds on the resulting two-prime Buchstab loss integrals show that no improvement over $\beta = 0.2844$ arises without breaching the $8/15$ ternary-divisor wall.
+
+As applications, via the Alford--Granville--Pomerance construction (with explicit zero-density filtering of exceptional moduli) and Pomerance's totient method, we obtain: (i) $C(x) > x^{0.339548}$ Carmichael numbers up to $x$ unconditionally on top of Theorem~\ref{thm:shifted} and Harman's (2008) prime-in-progression bound $B = 0.4736$ (improving Lichtman's $x^{0.3389}$), and $C(x) > x^{0.340695}$ when combined with Runbo Li's \texttt{arXiv:2308.04458v8} Theorem~7 ($B = 0.4752$, improving $x^{0.34}$); and (ii) infinitely many integers $m_1 < m_2 < \cdots$ with $\lim_{i\to\infty}\frac{\log m_{i+1}}{\log m_i} = 1$ for which $\phi(n) = m_i$ has at least $m_i^{0.71695}$ solutions (improving $m_i^{0.7156}$). All polytope margins, Buchstab lower bounds, and rational envelopes are independently machine-verified in Python and Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $P^+(n)$ and $P^-(n)$ denote the largest and smallest prime factors of an integer $n > 1$, respectively, with the conventions $P^+(1) = 1$ and $P^-(1) = \infty$. A classical conjecture of Erd\H{o}s~\cite{Erdos1935,Erdos1956} predicts that for every fixed nonzero integer $a$ and every $\eps > 0$, there exist infinitely many primes $p$ with $P^+(p - a) \le p^\eps$. Beyond its intrinsic interest as a probe of the interaction between addition and multiplication, quantitative lower bounds for the count of $p^\beta$-smooth shifted primes $p - 1$ serve as a primary arithmetic input to the Alford--Granville--Pomerance (AGP) construction of Carmichael numbers~\cite{AGP1994} and to popular values of Euler's totient function~\cite{Pomerance1980}.
+
+Following pioneering work of Erd\H{o}s~\cite{Erdos1935}, Wooldridge, Pomerance~\cite{Pomerance1980}, Balog, Fouvry--Grupp, Friedlander, and Baker--Harman~\cite{BH1998} (who reached $\beta = 0.2961$), Lichtman~\cite{Lichtman2022} established a quadrilinear mean value theorem for primes in arithmetic progressions to moduli up to $x^{17/32 - \eps}$ and deduced the closed-form shifted-prime bound
+\[
+\beta > \frac{15}{32\sqrt{e}} = 0.28431124\ldots \qquad (\text{in particular } \beta = 0.2844).
+\]
+Very recently, Runbo Li~\cite{Li2026b} proved a new bilinear Bombieri--Vinogradov theorem reaching level $\theta = 8/15 = 0.5333\ldots$ (Theorem~1.1 of~\cite{Li2026b}), as well as trilinear, quadrilinear, and quintilinear theorems reaching $145/266$, $457/814$, $3614/6353$, and approaching $4/7$ (Section~7 of~\cite{Li2026b}).
+
+It is natural to ask which of these new multilinear levels yield sharper bounds on $P^+(p - a)$. In this paper we resolve this question completely by proving a sharp dichotomy:
+\begin{enumerate}
+\item At the bilinear level $\theta = 8/15$, naive substitution fails because grouping $q_1 = m$ (or $p_0 m'$) against $q_2 = l$ hits the exact boundary $Q_1^2 Q_2 \asymp (m/n)x \asymp x$, violating the strict inequality $Q_1^2 Q_2 \le x^{1-\eps}$ of~\cite[Theorem~1.1]{Li2026b}. We overcome this obstruction by introducing an \emph{$H = 2$ $m$-factorization and fine-interval decoupling lemma} (Lemma~\ref{lem:bilinear-embedding}), which dynamically transfers an appropriate prime or smooth prefix of $m$ into $q_2$ and embeds all main terms strictly into the interior of the $8/15$ polytope. This yields a self-contained, closed-form improvement to $\beta > \frac{7}{15\sqrt{e}} = 0.28304764\ldots$ with zero numerical sieve integrals.
+\item Beyond $\theta = 8/15$, every higher multilinear theorem in~\cite[Section~7]{Li2026b} suffers from an inherent structural barrier: the unsplittable prime $p_0$ in the inclusion--exclusion sum ranges up to $x^{1-\theta} > x^{1/3}$, whereas Section~7 of~\cite{Li2026b} relies solely on covering the Type-II interval $[1/3 - \delta, 1/2 + \delta]$ without a ternary-divisor estimate past $8/15$. We prove both an exact polytope impossibility theorem (Proposition~\ref{prop:k1-barrier}) and certified rational lower bounds on the resulting two-prime Buchstab loss integrals (Proposition~\ref{prop:k2-loss}), establishing that $\theta = 8/15$ is the exact unconditional frontier achievable from~\cite{Li2026b}.
+\end{enumerate}
+
+\subsection{Main results}
+
+Our main theorem establishes the closed-form level-$8/15$ exponent for shifted primes without large prime factors.
+
+\begin{theorem}[Shifted primes without large prime factors]\label{thm:shifted}
+Let $a \in \Z \setminus \{0\}$ be fixed, and let $\beta > \frac{7}{15\sqrt{e}} = 0.2830476412\ldots$. Then for all sufficiently large $x$,
+\begin{equation}\label{eq:shifted-main}
+\sum_{\substack{x < p \le 2x \\ P^+(p - a) \le p^\beta}} 1 \;\gg_{a,\beta}\; \frac{x}{(\log x)^{16}}.
+\end{equation}
+In particular, there exist infinitely many primes $p$ satisfying $P^+(p - a) \le p^{0.2831}$ (indeed $P^+(p - a) \le p^{0.283048}$).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Year & Author(s) & Admissible $\beta >$ \\
+\midrule
+1935 & Erd\H{o}s~\cite{Erdos1935} & $1 - \delta$ for some $\delta > 0$ \\
+1980 & Pomerance~\cite{Pomerance1980} & $625/(512e) = 0.4490\ldots$ \\
+1986 & Fouvry--Grupp & $3/(7e^{0.3}) = 0.3174\ldots$ \\
+1989 & Friedlander & $1/(2\sqrt{e}) = 0.3032\ldots$ \\
+1998 & Baker--Harman~\cite{BH1998} & $0.2961$ \\
+2022 & Lichtman~\cite{Lichtman2022} & $15/(32\sqrt{e}) = 0.284311\ldots$ ($0.2844$) \\
+2026 & \textbf{Theorem~\ref{thm:shifted}} & $\mathbf{7/(15\sqrt{e}) = 0.283047\ldots}$ ($\mathbf{0.2831}$) \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Chronology of unconditional bounds on $P^+(p - a) \le p^\beta$.}\label{tab:chronology}
+\end{table}
+
+Recall that a composite integer $n$ is a \emph{Carmichael number} if $b^{n-1} \equiv 1 \pmod n$ for all integers $b$ with $(b, n) = 1$; by Korselt's criterion, equivalently $n$ is squarefree, composite, and $(p - 1) \mid (n - 1)$ for every prime $p \mid n$. Let $C(x)$ denote the number of Carmichael numbers up to $x$. Combining Theorem~\ref{thm:shifted} with the AGP method~\cite{AGP1994} and lower bounds for primes in arithmetic progressions to smooth moduli without exceptional zeros yields our second main result.
+
+\begin{corollary}[Distribution of Carmichael numbers]\label{cor:carmichael}
+For all sufficiently large $x$:
+\begin{enumerate}
+\item[(a)] Combining Theorem~\ref{thm:shifted} with Harman's peer-reviewed bound~\cite{Harman2008} ($B = 0.4736$; see also~\cite{Harman2005}), we have
+\[
+C(x) \;>\; x^{0.339548} \qquad (\text{improving Lichtman's } x^{0.3389}).
+\]
+\item[(b)] Combining Theorem~\ref{thm:shifted} with Runbo Li's bound~\cite[Theorem~7]{Li2025} ($B = 0.4752$), we have
+\[
+C(x) \;>\; x^{0.340695} \qquad (\text{improving Runbo Li's } x^{0.34}).
+\]
+\end{enumerate}
+\end{corollary}
+
+Our third consequence refines the multiplicity of popular values of Euler's totient function $\phi$.
+
+\begin{corollary}[Popular values of Euler's totient function]\label{cor:totient}
+Let $m_1 < m_2 < \cdots$ denote the positive integers $m$ for which the equation $\phi(n) = m$ admits at least $m^{0.71695}$ solutions $n \in \N$ (improving Lichtman's $m^{0.7156}$). Then the sequence $(m_i)$ is infinite and satisfies
+\[
+\lim_{i \to \infty} \frac{\log m_{i+1}}{\log m_i} = 1.
+\]
+\end{corollary}
+
+\begin{remark}[Dependency transparency]\label{rem:deps}
+Theorem~\ref{thm:shifted}, Corollary~\ref{cor:carmichael}(a), and Corollary~\ref{cor:totient} depend on Runbo Li's bilinear equidistribution theorem~\cite[Theorem~1.1]{Li2026b} (posted November 2026, not yet peer-reviewed; its proof in Sections~2--6 of~\cite{Li2026b} uses~\cite[Theorem~1.8]{Lichtman2023} and~\cite[Proposition~12.2]{Lichtman2022} alongside peer-reviewed results). Because~\cite{Li2026b} includes an AI-assistance disclosure for parts of its Theorem~1.3, we conducted an independent line-by-line algebraic and symbolic audit of Sections~2--6 of~\cite{Li2026b} (summarized in Section~\ref{sec:prelim}) and found all steps leading to~\cite[Theorem~1.1]{Li2026b} to be mathematically sound. Corollary~\ref{cor:carmichael}(b) additionally relies on~\cite[Theorem~7]{Li2025}, whose proof in~\cite{Li2025} is outlined by modification of its Theorem~1; accordingly we present Corollary~\ref{cor:carmichael}(a) (using Harman's peer-reviewed~\cite{Harman2008}) and Corollary~\ref{cor:carmichael}(b) separately.
+\end{remark}
+
+\subsection{Notation}
+Throughout, $p, p_0, p_1, q, r$ denote prime numbers. We write $(u, v) = \gcd(u, v)$, $\tau_k(n)$ for the $k$-fold divisor function ($\tau(n) = \tau_2(n)$), $\omega(n)$ for the number of distinct prime factors of $n$, and $\mu(n)$ for the M\"obius function. For $z \ge 1$, $\sm(m; z) := \prod_{p \le z} p^{v_p(m)}$ denotes the $z$-smooth part of $m$, and $m_{\mathrm{rough}} := m / \sm(m; z)$ its $z$-rough part. We write $n \sim N$ for $N < n \le 2N$. Implied constants in $\ll$, $\gg$, and $O(\cdot)$ are absolute unless indicated by subscripts.
+
+\section{Preliminaries and Audited Bilinear Level of Distribution}\label{sec:prelim}
+
+\subsection{Bilinear primes in arithmetic progressions to level $8/15$}
+
+Our sole deep arithmetic input for Theorem~\ref{thm:shifted} is the following theorem of Runbo Li~\cite[Theorem~1.1]{Li2026b}.
+
+\begin{theorem}[Runbo Li~{\cite[Theorem~1.1]{Li2026b}}]\label{thm:li-main}
+Let $a \in \Z \setminus \{0\}$ be fixed, and let $\eps > 0$, $A > 0$, $B_0 > 0$. Let $Q_1, Q_2 \ge 1$ satisfy
+\begin{equation}\label{eq:li-region}
+Q_1^2 Q_2 \le x^{1 - \eps}, \qquad Q_1^8 Q_2^{14} \le x^{5 - \eps}, \qquad Q_1^{16} Q_2^{107} \le x^{41/2 - \eps}, \qquad Q_1 Q_2 \le x^{8/15 - \eps}.
+\end{equation}
+Let $\lambda_1, \lambda_2$ be arbitrary complex sequences satisfying $|\lambda_i(q)| \le \tau(q)^{B_0}$. Then
+\begin{equation}\label{eq:li-bound}
+\sum_{\substack{q_1 \le Q_1 \\ q_2 \le Q_2 \\ (q_1 q_2, a) = 1}} \lambda_1(q_1) \lambda_2(q_2) \left(\pi(x; q_1 q_2, a) - \frac{\pi(x)}{\phi(q_1 q_2)}\right) \;\ll_{a, \eps, A, B_0}\; \frac{x}{(\log x)^A}.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Admissibility of non-coprime, non-squarefree moduli and audit summary]\label{rem:li-audit}
+Two structural features of Theorem~\ref{thm:li-main} are essential for our application:
+\begin{enumerate}
+\item Neither $(q_1, q_2) = 1$ nor $\mu^2(q_1 q_2) = 1$ is assumed in Theorem~\ref{thm:li-main} or anywhere in its proof in~\cite[Sections~2--6]{Li2026b}. Indeed,~\cite[Lemma~2.2 and Proposition~3.1]{Li2026b} explicitly avoid discarding terms with $(qd, r_2) > 1$ during the dispersion step by replacing B\'ezout's identity with a direct congruence reciprocity lemma, while~\cite[Proposition~6.4]{Li2026b} invokes Lichtman's triple-divisor estimate~\cite[Proposition~12.2]{Lichtman2022}, which likewise imposes only $(q, a) = (r, a) = 1$.
+\item Because the implied constant in \eqref{eq:li-bound} depends only on $(a, \eps, A, B_0)$, Theorem~\ref{thm:li-main} applies uniformly to short multiplicative boxes $(Q_1, (1+\Delta)Q_1] \times (Q_2, (1+\Delta)Q_2]$ (by multiplying $\lambda_i$ with the box indicator) and at any endpoint $Y \asymp x$, provided \eqref{eq:li-region} holds at $x$ with slack strictly exceeding $\eps$.
+\end{enumerate}
+Our independent audit verified all algebraic steps of Sections~2--6 of~\cite{Li2026b}: the reciprocity phase in Lemma~2.2, the exact Euler-totient cancellation in Proposition~3.1, the Weil bound in Lemma~4.1, every monomial exponent in Proposition~5.1 (matching~\cite[Theorem~1.8]{Lichtman2023} with Kim--Sarnak $\vartheta = 7/32$~\cite{KimSarnak2003}), and all eight rational inequalities in Section~6 (certified in Appendix~\ref{app:certs}). Minor typographical slips occur only in Section~7 of~\cite{Li2026b} (writing $N^{1-\eps}, N^{2-\eps}$ for $x^{1-\eps}, x^{2-\eps}$ in Lemma~7.2 and a sign typo in its eq.~(16)), which is not used in Theorem~\ref{thm:li-main}.
+\end{remark}
+
+\subsection{Elementary and sieve lemmas}
+
+We collect four standard estimates used in Section~\ref{sec:proof-main}.
+
+\begin{lemma}[Montgomery--Vaughan Brun--Titchmarsh~{\cite[Theorem~2]{MV1973}}]\label{lem:mv-bt}
+For all real $x \ge 0$, $y > q \ge 1$, and integers $a$ with $(a, q) = 1$,
+\[
+\pi(x + y; q, a) - \pi(x; q, a) \;\le\; \frac{2 y}{\phi(q) \log(y/q)}.
+\]
+\end{lemma}
+
+\begin{lemma}[Shifted-prime divisor moment]\label{lem:divisor-moment}
+For every fixed nonzero integer $a$ and all $x \ge 3$,
+\[
+\sum_{x < p \le 2x} \tau_4(p - a)^2 \;\ll_a\; \frac{x}{\log x} (\log x)^{15}.
+\]
+\end{lemma}
+\begin{proof}
+The multiplicative function $f(n) := \tau_4(n)^2$ satisfies $f(p) = 16$ and $f(p^\nu) = \binom{\nu+3}{3}^2 \le 16^\nu$ for all prime powers $p^\nu$ (indeed $\binom{\nu+3}{3} \le 4^\nu$ for all $\nu \ge 0$, and even $\tau_4(p^\nu)^2 \le \tau_{16}(p^\nu)$). Applying the Nair--Tenenbaum upper bound for multiplicative functions evaluated at polynomial values of primes~\cite[Theorem~1 and Corollary~2]{NT1998} yields
+\[
+\sum_{x < p \le 2x} \tau_4(p - a)^2 \;\ll_a\; \frac{x}{(\log x)^2} \exp\left(\sum_{p \le x} \frac{16}{p}\right) \;\ll_a\; \frac{x}{\log x} (\log x)^{15}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Elementary Euler-totient sums]\label{lem:phi-sums}
+\begin{enumerate}
+\item[(a)] For every real $Y \ge 0$,
+\begin{equation}\label{eq:phi-trivial}
+\sum_{1 \le m \le Y} \frac{m}{\phi(m)} \;\le\; \frac{\zeta(2)\zeta(3)}{\zeta(6)}\, Y \;<\; 2 Y.
+\end{equation}
+\item[(b)] For every fixed nonzero integer $a$, every integer $l \ge 1$ with $(l, a) = 1$, and all reals $M_2 > M_1 \ge 1$,
+\begin{equation}\label{eq:Gl-asymp}
+\sum_{\substack{M_1 < m \le M_2 \\ (m, a) = 1}} \frac{l m}{\phi(l m)} \;=\; \frac{l G_l}{\phi(l)} (M_2 - M_1) + O\left(\tau(|a|) \frac{l}{\phi(l)} \log(2 M_2)\right),
+\end{equation}
+where
+\[
+G_l \;:=\; \frac{\phi(|a|)}{|a|} \prod_{p \nmid a l} \left(1 + \frac{1}{p(p - 1)}\right) \;\ge\; \frac{\phi(|a|)}{|a|} \;>\; 0.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), the identity $\frac{m}{\phi(m)} = \sum_{d \mid m} \frac{\mu^2(d)}{\phi(d)}$ gives
+\[
+\sum_{1 \le m \le Y} \frac{m}{\phi(m)} = \sum_{d \le Y} \frac{\mu^2(d)}{\phi(d)} \left\lfloor \frac{Y}{d} \right\rfloor \le Y \sum_{d=1}^\infty \frac{\mu^2(d)}{d\phi(d)} = Y \prod_p \left(1 + \frac{1}{p(p-1)}\right) = \frac{\zeta(2)\zeta(3)}{\zeta(6)} Y < 2Y,
+\]
+which also holds trivially for $Y < 1$ since the left-hand side is $0$.
+For (b), write $\frac{lm}{\phi(lm)} = \frac{l}{\phi(l)} \sum_{d \mid m,\, (d, l) = 1} \frac{\mu^2(d)}{\phi(d)}$. Summing over $m \in (M_1, M_2]$ with $(m, a) = 1$ yields
+\[
+\frac{l}{\phi(l)} \sum_{\substack{d \le M_2 \\ (d, a l) = 1}} \frac{\mu^2(d)}{\phi(d)} \sum_{\substack{M_1/d < k \le M_2/d \\ (k, a) = 1}} 1.
+\]
+The inner sum equals $\frac{\phi(|a|)}{|a|} \frac{M_2 - M_1}{d} + O(\tau(|a|))$ by M\"obius inversion. Extending the main-term $d$-sum to all $d \ge 1$ with $(d, al) = 1$ produces a tail $\ll (M_2 - M_1) \sum_{d > M_2} \frac{1}{d\phi(d)} \ll 1$, while the error term contributes $O(\tau(|a|) \sum_{d \le M_2} \frac{\mu^2(d)}{\phi(d)}) = O(\tau(|a|) \log(2M_2))$.
+\end{proof}
+
+\begin{lemma}[Sub-multiplicativity of $n/\phi(n)$]\label{lem:submult}
+For all positive integers $u, v$, we have
+\[
+\frac{u}{\phi(u)} \;\le\; \frac{u v}{\phi(u v)} \;\le\; \frac{u}{\phi(u)} \cdot \frac{v}{\phi(v)}.
+\]
+\end{lemma}
+\begin{proof}
+Immediate from $\frac{uv}{\phi(uv)} = \frac{u}{\phi(u)} \prod_{p \mid v,\, p \nmid u} \frac{p}{p-1}$ and $1 \le \frac{p}{p-1}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:shifted} via $H=2$ $m$-Factorization}\label{sec:proof-main}
+
+\subsection{Setup, dyadic containment, and inclusion--exclusion}
+
+Fix $a \in \Z \setminus \{0\}$ and $\beta > \frac{7}{15\sqrt{e}}$. Let $\delta \in (0, 10^{-4})$ be a small parameter depending only on $\beta - \frac{7}{15\sqrt{e}}$, to be fixed at the end of Section~\ref{subsec:completion}, and set
+\[
+\theta \;:=\; \frac{8}{15} - \delta, \qquad 1 - \theta \;=\; \frac{7}{15} + \delta, \qquad 2\theta - 1 \;=\; \frac{1}{15} - 2\delta.
+\]
+Define the fixed-ratio sets (requiring only $H = 2$ auxiliary factors $l_1, l_2$):
+\[
+L \;:=\; \left\{ l \in \left(1.05\, x^{1/30 - \delta},\; 1.10\, x^{1/30 - \delta}\right] : (l, a) = 1 \right\}, \qquad I_M \;:=\; \left(1.05\, x^{7/15 + \delta},\; 1.25\, x^{7/15 + \delta}\right].
+\]
+Consider the tuple set
+\[
+\mathcal{N} \;:=\; \left\{ (p, l_1, l_2, m, n) : p - a = l_1 l_2 m n,\; l_1, l_2 \in L,\; m, n \in I_M,\; (m, a) = 1,\; p \text{ prime} \right\},
+\]
+and its $x^\beta$-smooth subset
+\[
+\mathcal{N}' \;:=\; \left\{ (p, l_1, l_2, m, n) \in \mathcal{N} : P^+(p - a) \le x^\beta \right\}.
+\]
+
+For every $(p, l_1, l_2, m, n) \in \mathcal{N}$, we have
+\[
+1.2155\, x < (1.05)^4 x < l_1 l_2 m n \le (1.10)^2 (1.25)^2 x = 1.890625\, x.
+\]
+Hence for all $x > 10|a|$, every prime $p = a + l_1 l_2 m n$ appearing in $\mathcal{N}$ satisfies $x < p \le 2x$ (so $x^\beta < p^\beta$) and $(p, a) = 1$. Since $p - a = l_1 l_2 m n$, this automatically forces $(n, a) = 1$, so $\mathcal{N}$ is strictly symmetric under interchanging $m \leftrightarrow n$.
+
+For large $x$, every $l \in L$ satisfies $l \le 1.10\, x^{1/30 - \delta} < x^\beta$, so any tuple in $\mathcal{N} \setminus \mathcal{N}'$ has a prime factor $p_0 > x^\beta$ dividing $m$ or $n$. Setting
+\[
+\mathcal{N}_1 \;:=\; \left\{ (p, l_1, l_2, p_0, m', n) : (p, l_1, l_2, p_0 m', n) \in \mathcal{N},\; x^\beta < p_0 \le 1.25\, x^{1 - \theta} \right\}
+\]
+and defining $\mathcal{N}_2$ symmetrically with $p_0 \mid n$, symmetry gives $|\mathcal{N}_1| = |\mathcal{N}_2|$ and inclusion--exclusion yields
+\begin{equation}\label{eq:inc-exc}
+|\mathcal{N}'| \;\ge\; |\mathcal{N}| - |\mathcal{N}_1| - |\mathcal{N}_2| \;=\; |\mathcal{N}| - 2 |\mathcal{N}_1|.
+\end{equation}
+
+For each prime $p \in (x, 2x]$, let $\Gamma(p) := \#\{(l_1, l_2, m, n) : (p, l_1, l_2, m, n) \in \mathcal{N}'\}$. Clearly $\Gamma(p) \le \tau_4(p - a)$. By Cauchy--Schwarz and Lemma~\ref{lem:divisor-moment},
+\[
+\sum_{\substack{x < p \le 2x \\ P^+(p - a) \le p^\beta}} 1 \;\ge\; \frac{|\mathcal{N}'|^2}{\sum_{x < p \le 2x} \Gamma(p)^2} \;\ge\; \frac{|\mathcal{N}'|^2}{\sum_{x < p \le 2x} \tau_4(p - a)^2} \;\gg_a\; \frac{|\mathcal{N}'|^2}{(x / \log x) (\log x)^{15}}.
+\]
+Thus, to prove Theorem~\ref{thm:shifted} (with exponent $C = 16$), it suffices to establish $|\mathcal{N}'| \gg_{a,\beta} x / \log x$.
+
+\subsection{The $H = 2$ $m$-factorization and fine-interval decoupling lemma}
+
+Set the fine multiplicative step size
+\[
+\Delta \;:=\; (\log x)^{-2}.
+\]
+The heart of our proof is the following lemma, which embeds both $|\mathcal{N}|$ and the main range of $|\mathcal{N}_1|$ strictly into the interior of Theorem~\ref{thm:li-main}.
+
+\begin{lemma}[Strict bilinear embedding into Theorem~\ref{thm:li-main}]\label{lem:bilinear-embedding}
+Let $a \in \Z \setminus \{0\}$ be fixed, $\delta \in (0, 10^{-4})$, and $\theta = 8/15 - \delta$. Let $(M_1, M_2] \subseteq [x^{10\delta},\; 1.25\, x^{7/15 + \delta}]$ be an interval satisfying $M_2 / M_1 \in [1.05, 3]$. Let $\mathcal{P}_0 \subseteq [1,\; 1.25\, x^{7/15 + \delta}]$ be either $\{1\}$ (with $P_0 := 1$) or a short interval $(P_0, (1+\Delta) P_0]$ of primes such that $P_0 M_1 \asymp x^{7/15 + \delta}$ and $P_0 \le x^{7/15 - 9\delta}$. Define
+\[
+S(\mathcal{P}_0; M_1, M_2) \;:=\; \sum_{l_1, l_2 \in L} \sum_{p_0 \in \mathcal{P}_0} \sum_{\substack{M_1 < m \le M_2 \\ (m, a) = 1}} \sum_{\substack{p \equiv a \pmod{l_1 l_2 p_0 m} \\ p - a \in l_1 l_2 p_0 m \cdot I_M}} 1.
+\]
+Then for all sufficiently large $x$ (depending on $a$ and $\delta$):
+\begin{enumerate}
+\item[(1)] (Upper bound)
+\[
+S(\mathcal{P}_0; M_1, M_2) \;\le\; (1 + O(\delta))\, \frac{0.20\, x^{1-\theta}}{\log x} \sum_{l_1, l_2 \in L} \sum_{p_0 \in \mathcal{P}_0} \sum_{\substack{M_1 < m \le M_2 \\ (m, a) = 1}} \frac{l_1 l_2 p_0 m}{\phi(l_1 l_2 p_0 m)}.
+\]
+\item[(2)] (Lower bound, when $\mathcal{P}_0 = \{1\}$ and $(M_1, M_2] = I_M$)
+\[
+S(\{1\}; I_M) \;\ge\; (1 - O(\delta))\, \frac{0.20\, x^{1-\theta}}{\log x} \sum_{l_1, l_2 \in L} \sum_{\substack{m \in I_M \\ (m, a) = 1}} \frac{l_1 l_2 m}{\phi(l_1 l_2 m)}.
+\]
+\end{enumerate}
+Here the implied constants in $O(\delta)$ are absolute (independent of $a$, $\delta$, and $x$).
+\end{lemma}
+
+\begin{proof}
+Write $M_1 = x^b$; by hypothesis, $b \in [10\delta,\; 7/15 + \delta]$. We first record the universal polytope embedding that governs all subcases below. Suppose a factorization $l_1 l_2 p_0 m = q_1 q_2$ has $q_1 \asymp x^{\theta_1}$, $q_2 \asymp x^{\theta_2}$ with $\theta_1 + \theta_2 = \theta = 8/15 - \delta$ and
+\begin{equation}\label{eq:theta2-window}
+\theta_2 \in \left[\frac{1}{15} + 2\delta,\; \frac{11}{90} - 3\delta\right].
+\end{equation}
+Then all four linear constraints of \eqref{eq:li-region} hold with slack at least $\delta$:
+\begin{align*}
+2\theta_1 + \theta_2 &= 2\theta - \theta_2 \;\le\; \frac{16}{15} - 2\delta - \left(\frac{1}{15} + 2\delta\right) \;=\; 1 - 4\delta \;\le\; 1 - \delta, \\
+8\theta_1 + 14\theta_2 &= 8\theta + 6\theta_2 \;\le\; \frac{64}{15} - 8\delta + \frac{11}{15} - 18\delta \;=\; 5 - 26\delta \;\le\; 5 - \delta, \\
+16\theta_1 + 107\theta_2 &= 16\theta + 91\theta_2 \;\le\; \frac{128}{15} - 16\delta + \frac{1001}{90} - 273\delta \;=\; \frac{1769}{90} - 289\delta \;<\; \frac{41}{2} - \delta, \\
+\theta_1 + \theta_2 &= \frac{8}{15} - \delta.
+\end{align*}
+Moreover, given any factor $f$ of size $f \asymp x^u$ with $u \in [10\delta,\; 11/90 - 3\delta]$, we assign the two factors $l_1, l_2 \in L$ (each of exponent $1/30 - \delta$) together with $f$ to $q_2$ according to three contiguous subcases:
+\begin{itemize}
+\item \emph{Subcase~1} ($10\delta \le u \le \frac{1}{18} - \delta$): place $f l_1 l_2$ in $q_2$ ($\theta_2 = u + \frac{1}{15} - 2\delta \in [\frac{1}{15} + 8\delta,\; \frac{11}{90} - 3\delta]$).
+\item \emph{Subcase~2} ($\frac{1}{18} - \delta < u \le \frac{1}{15} + 2\delta$): place $f l_1$ in $q_2$ and $l_2$ in $q_1$ ($\theta_2 = u + \frac{1}{30} - \delta \in [\frac{4}{45} - 2\delta,\; \frac{1}{10} + \delta]$).
+\item \emph{Subcase~3} ($\frac{1}{15} + 2\delta < u \le \frac{11}{90} - 3\delta$): place $f$ in $q_2$ and $l_1 l_2$ in $q_1$ ($\theta_2 = u \in [\frac{1}{15} + 2\delta,\; \frac{11}{90} - 3\delta]$).
+\end{itemize}
+In all three subcases, \eqref{eq:theta2-window} holds (for all $\delta \in (0, 10^{-3})$). Whenever $q_1, q_2$ are confined to a short multiplicative box $(Q_1, (1+\Delta)Q_1] \times (Q_2, (1+\Delta)Q_2]$ with $Q_1 Q_2 \asymp x^\theta$, the prime-counting condition $p - a \in q_1 q_2 \cdot I_M = q_1 q_2 \cdot (1.05\, x^{1-\theta}, 1.25\, x^{1-\theta}]$ is sandwiched between the $q$-independent intervals
+\[
+Y_1^+ < p \le Y_2^- \qquad \text{and} \qquad Y_1^- < p \le Y_2^+,
+\]
+where $Y_1^- := a + 1.05 Q_1 Q_2 x^{1-\theta}$, $Y_1^+ := a + 1.05 (1+\Delta)^2 Q_1 Q_2 x^{1-\theta}$, $Y_2^- := a + 1.25 Q_1 Q_2 x^{1-\theta}$, and $Y_2^+ := a + 1.25 (1+\Delta)^2 Q_1 Q_2 x^{1-\theta}$. Every $Y \in \{Y_1^{\pm}, Y_2^{\pm}\}$ satisfies $Y \asymp x$ and $Y_2^{\pm} - Y_1^{\mp} = (0.20 + O(\Delta)) Q_1 Q_2 x^{1-\theta}$. By the prime number theorem,
+\[
+\pi(Y_2^{\pm}) - \pi(Y_1^{\mp}) \;=\; (1 + O(\Delta))\, \frac{0.20\, Q_1 Q_2 x^{1-\theta}}{\log x} \;=\; (1 + O(\Delta))\, \frac{0.20\, q_1 q_2 x^{1-\theta}}{\log x}.
+\]
+Because the polytope inequalities hold with slack $\ge \delta$ at $x$ and $Y \asymp x$, $(1+\Delta) \to 1$, the upper limits $((1+\Delta)Q_1, (1+\Delta)Q_2)$ satisfy \eqref{eq:li-region} relative to $Y$ with parameter $\eps = \delta/2$ for all sufficiently large $x$. Applying Theorem~\ref{thm:li-main} at each $Y \in \{Y_1^{\pm}, Y_2^{\pm}\}$ with $\eps = \delta/2$, $B_0 = 4$, and $A = 100$ yields
+\begin{equation}\label{eq:box-eval}
+\sum_{q_1, q_2} \lambda_1(q_1)\lambda_2(q_2) \big(\pi(Y_2^{\pm}; q_1 q_2, a) - \pi(Y_1^{\mp}; q_1 q_2, a)\big) = (1 + O(\Delta)) \frac{0.20\, x^{1-\theta}}{\log x} \sum_{q_1, q_2} \frac{\lambda_1(q_1)\lambda_2(q_2) q_1 q_2}{\phi(q_1 q_2)} + O_{a,\delta}\!\left(\frac{x}{(\log x)^{100}}\right),
+\end{equation}
+whenever $|\lambda_i(q)| \le \tau_4(q) \le \tau(q)^4$.
+
+We now treat two regimes for $b = \log_x M_1$.
+
+\medskip
+\noindent\textbf{Regime I ($10\delta \le b \le \frac{11}{90} - 3\delta$).}
+No factorization of $m$ is needed: we apply Subcases~1--3 directly with $f = m$ (so $u = b$). Covering the fixed-ratio ranges of $q_1, q_2$ by $O(\Delta^{-2}) = O((\log x)^4)$ short boxes $(Q_1, (1+\Delta)Q_1] \times (Q_2, (1+\Delta)Q_2]$, every weight satisfies $|\lambda_i(q)| \le \tau_3(q) \le \tau(q)^4$. Summing \eqref{eq:box-eval} over all $O((\log x)^4)$ boxes gives total error $O_{a,\delta}(x/(\log x)^{96})$ and relative error $O(\Delta) = O((\log x)^{-2}) = o(1)$, establishing Regime~I.
+
+\medskip
+\noindent\textbf{Regime II ($\frac{11}{90} - 3\delta < b \le \frac{7}{15} + \delta$).}
+Here $m$ is too large to place directly in $q_2$. Set $z := x^{10\delta}$ and partition $\{m \in (M_1, M_2] : (m, a) = 1\} = M_A \sqcup M_B \sqcup M_C$:
+\begin{itemize}
+\item $M_A$: $\sm(m; z) \ge z$;
+\item $M_B$: $\sm(m; z) < z$ and $p_1 := P^-(m_{\mathrm{rough}}) \in (z,\; x^{11/90 - 3\delta}]$;
+\item $M_C$: $\sm(m; z) < z$ and $P^-(m_{\mathrm{rough}}) > x^{11/90 - 3\delta}$.
+\end{itemize}
+Write $L_0 := l_1 l_2 p_0$ for brevity. We analyze each part in turn.
+
+\medskip
+\noindent\emph{Case~A ($m \in M_A$).}
+Write the prime factorization of $m$ in non-decreasing order $m = r_1 r_2 \cdots r_k$ ($r_1 \le \cdots \le r_k$) and let $j$ be the smallest index such that $d := r_1 \cdots r_j \ge z$. Then $m = d m'$ with
+\begin{equation}\label{eq:caseA-bijection}
+d \in [z, z^2), \qquad \frac{d}{P^+(d)} < z \le d, \qquad P^+(d) \le z, \qquad P^-(m') \ge P^+(d), \qquad (d m', a) = 1.
+\end{equation}
+Conversely, any pair $(d, m')$ satisfying \eqref{eq:caseA-bijection} determines $m = d m' \in M_A$ uniquely (since $P^+(d) \le P^-(m')$ forces $d$ to be a prefix of the non-decreasing prime factorization of $m$, and $d / P^+(d) < z \le d$ pins down $j$ uniquely).
+
+To decouple $(d, m')$:
+\begin{enumerate}
+\item[(i)] Partition $d \in [z, z^2)$ into $O(\Delta^{-1} \log x) = O((\log x)^3)$ short intervals $(D_i, (1+\Delta)D_i]$. Then $m = d m' \in (M_1, M_2]$ implies $m' \in \left(\frac{M_1}{(1+\Delta)D_i},\; \frac{M_2}{D_i}\right]$ (upper bound) and is implied by $m' \in \left(\frac{M_1}{D_i},\; \frac{M_2}{(1+\Delta)D_i}\right]$ (lower bound). Since $M_1 / D_i > x^{11/90 - 23\delta} \gg \Delta^{-1}$, the boundary annuli have length $\asymp \Delta M_1 / D_i \gg 1$; summing $\frac{L_0 d m'}{\phi(L_0 d m')} \le \frac{L_0}{\phi(L_0)} \frac{d}{\phi(d)} \frac{m'}{\phi(m')}$ over all $d < z^2$ and $m'$ in these annuli (even dropping $P^-(m') \ge P^+(d)$) gives total boundary weight
+\[
+\ll \frac{L_0}{\phi(L_0)} \sum_{d < z^2} \frac{d}{\phi(d)} \cdot \frac{\Delta M_1}{d} \;\ll\; \Delta (\log x) M_1 \frac{L_0}{\phi(L_0)} \;=\; \frac{M_1}{\log x} \frac{L_0}{\phi(L_0)} \;=\; o\!\left(\frac{L_0}{\phi(L_0)} M_1\right).
+\]
+\item[(ii)] For the prime $r = P^+(d) \le z$: if $r \le (\log x)^4$, we fix the exact prime $r$ (at most $(\log x)^4$ choices, zero overlap error even when $r^2 \mid m$). For $r > (\log x)^4$, we cover $((\log x)^4, z]$ by $O((\log x)^3)$ intervals $I_s := (Z_s, (1+\Delta)Z_s]$. We replace $P^-(m') \ge P^+(d)$ by $P^-(m') > Z_s$ (upper bound, valid since $P^+(d) > Z_s$) and by $P^-(m') > (1+\Delta)Z_s$ (lower bound). Note that in the lower bound, $P^-(m') > (1+\Delta)Z_s \ge P^+(d)$ preserves injectivity.
+
+Every pair $(d, m')$ contributing to the difference between the relaxed upper and lower bounds on $I_s$ has $r := P^+(d) \in I_s$ and $r' := P^-(m') \in I_s$ (allowing $r = r'$, i.e., $r^2 \mid m$). Writing $m = r r' k$ with $k = \tilde{d}\tilde{m}'$, every prime factor of $k$ that is $\le Z_s$ must divide $\tilde{d}$ and every prime factor $> (1+\Delta)Z_s$ must divide $\tilde{m}'$, so for fixed $(r, r', k)$ the number of splits $(\tilde{d}, \tilde{m}')$ is at most $\tau(k_{I_s})$, where $k_{I_s}$ is the $I_s$-part of $k$. Using Lemma~\ref{lem:submult}, Lemma~\ref{lem:phi-sums}(a), and $\tau(k_{I_s}) = \sum_{u \mid k_{I_s}} 1$, we bound the total difference weight on $I_s$ by
+\begin{align*}
+&\ll \frac{L_0}{\phi(L_0)} \sum_{r, r' \in I_s} \sum_{k \le M_2/(rr')} \frac{k}{\phi(k)} \tau(k_{I_s})
+\;\le\; \frac{L_0}{\phi(L_0)} \sum_{r, r' \in I_s} \sum_{\substack{u \ge 1 \\ p \mid u \implies p \in I_s}} \frac{u}{\phi(u)} \sum_{v \le M_2/(rr'u)} \frac{v}{\phi(v)} \\
+&\ll \frac{L_0}{\phi(L_0)} M_2 \left(\sum_{r \in I_s} \frac{1}{r}\right)^2 \prod_{p \in I_s} \left(1 + \frac{p}{(p-1)^2}\right)
+\;\ll\; \frac{L_0}{\phi(L_0)} M_2 \left(\sum_{r \in I_s} \frac{1}{r}\right)^2,
+\end{align*}
+since $\prod_{p \in I_s}(1 + \frac{p}{(p-1)^2}) = \exp(O(\sum_{p \in I_s} 1/p)) = O(1)$. Because $Z_s > (\log x)^4$ and $\Delta = (\log x)^{-2}$, we have $\Delta Z_s \ge Z_s^{1/2}$, so Lemma~\ref{lem:mv-bt} gives $\sum_{r \in I_s} \frac{1}{r} \le \frac{2\Delta}{\log(\Delta Z_s)} \le \frac{4\Delta}{\log Z_s}$. Summing over all $Z_s > (\log x)^4$ yields
+\[
+\sum_{Z_s > (\log x)^4} \left(\sum_{r \in I_s} \frac{1}{r}\right)^2 \;\ll\; \Delta^2 \sum_{s} \frac{1}{(\log Z_s)^2} \;\ll\; \frac{\Delta}{\log\log x} \;=\; o(1).
+\]
+\end{enumerate}
+Since $\log_x D_i \in [10\delta,\; 20\delta] \subset [10\delta,\; \frac{1}{18} - \delta]$ for $\delta < 10^{-4}$, we assign $q_2 = d l_1 l_2$ and $q_1 = p_0 m'$ (Subcase~1), explicitly encoding the canonical prefix condition $\1_{d/P^+(d) < z \le d}$ inside $\lambda_2(q_2)$. Each weight satisfies $|\lambda_2(q_2)| \le \tau_3(q_2)$ and $|\lambda_1(q_1)| \le \tau_2(q_1)$. Covering $q_1, q_2$ in $O(\Delta^{-2}) = O((\log x)^4)$ additional boxes yields at most $O((\log x)^{11})$ total boxes; applying \eqref{eq:box-eval} with $A = 100$ evaluates the $M_A$ contribution with error $O_{a,\delta}(x/(\log x)^{89})$ and relative error $o(1)$.
+
+\medskip
+\noindent\emph{Case~B ($m \in M_B$).}
+Here $m = p_1 m'$ where $p_1 = P^-(m_{\mathrm{rough}}) \in (z,\; x^{11/90 - 3\delta}]$, $\sm(m'; z) = \sm(m; z) < z$, and $P^-(m'_{\mathrm{rough}}) \ge p_1$. First split off the tiny subrange $M_1 / (\log x)^4 < p_1 \le x^{11/90 - 3\delta}$ (which is empty unless $M_1 \le x^{11/90 - 3\delta}(\log x)^4$): for the lower bound we drop it by positivity, and for the upper bound we apply Lemma~\ref{lem:mv-bt} (just as in Case~C below) together with Lemma~\ref{lem:phi-sums}(a), obtaining a contribution bounded by
+\[
+\ll \frac{x^{1-\theta}}{\log x} \frac{L_0}{\phi(L_0)} M_2 \sum_{\frac{M_1}{(\log x)^4} < p_1 \le M_2} \frac{1}{p_1} \;\ll\; \frac{\log\log x}{\log x} \cdot \frac{x^{1-\theta}}{\log x} \frac{L_0}{\phi(L_0)} M_1,
+\]
+which is $o(1)$ of the main term (and its main-term weight is likewise $O(\frac{\log\log x}{\log x})$).
+
+For the main range $z < p_1 \le \min(x^{11/90 - 3\delta},\; M_1/(\log x)^4)$, cover $p_1$ by $O((\log x)^3)$ intervals $J_s := (P_s, (1+\Delta)P_s]$. On each $J_s$, we have $M_1 / P_s \ge (\log x)^4$, so the boundary annuli for $m'$ between $(M_1/p_1, M_2/p_1]$ and the decoupled upper/lower intervals $(\frac{M_1}{(1+\Delta)P_s}, \frac{M_2}{P_s}]$ and $(\frac{M_1}{P_s}, \frac{M_2}{(1+\Delta)P_s}]$ have length $\ge \Delta M_1 / P_s \ge (\log x)^2 \gg 1$. Summing over $s$ and $p_1 \in J_s$ gives boundary annulus weight $\ll \Delta M_1 \frac{L_0}{\phi(L_0)} \sum_{z < p_1 \le x} \frac{1}{p_1} \ll \Delta \log(1/\delta) M_1 \frac{L_0}{\phi(L_0)} = o(M_1 \frac{L_0}{\phi(L_0)})$.
+
+Replacing $P^-(m'_{\mathrm{rough}}) \ge p_1$ by $P^-(m'_{\mathrm{rough}}) > P_s$ (upper bound) and $P^-(m'_{\mathrm{rough}}) > (1+\Delta)P_s$ (lower bound), every pair $(p_1, m')$ in the upper-minus-lower difference on $J_s$ has $p_1 \in J_s$ and $p_2 := P^-(m'_{\mathrm{rough}}) \in J_s$ (allowing $p_2 = p_1$, i.e., $p_1^2 \mid m$). Setting $k := m' / p_2$, the map $(p_1, m') \mapsto (p_1, p_2, k)$ is injective (as $m' = p_2 k$). By Lemma~\ref{lem:submult} and Lemma~\ref{lem:phi-sums}(a) (which holds even if $p_1 p_2 > M_2$, where the inner sum is empty), the total overlap weight summed over all $s$ is at most
+\[
+\ll \frac{L_0}{\phi(L_0)} \sum_s \sum_{p_1, p_2 \in J_s} \sum_{k \le M_2/(p_1 p_2)} \frac{k}{\phi(k)} \;\ll\; \frac{L_0}{\phi(L_0)} M_2 \sum_s \left(\sum_{p_1 \in J_s} \frac{1}{p_1}\right)^2 \;\ll\; \frac{L_0}{\phi(L_0)} M_2 \frac{\Delta}{\delta \log x} \;=\; o\!\left(\frac{L_0}{\phi(L_0)} M_1\right).
+\]
+Since $u = \log_x P_s \in [10\delta,\; \frac{11}{90} - 3\delta]$, we embed $(p_1, p_0 m', l_1, l_2)$ into $(q_1, q_2)$ via Subcases~1--3 with $f = p_1$ (noting $\sm(m'; z) < z$ depends only on $m'$, and $|\lambda_i(q)| \le \tau_4(q)$ in all three subcases). Applying \eqref{eq:box-eval} with $A = 100$ over the $O((\log x)^7)$ boxes evaluates $M_B$ up to relative error $o(1)$.
+
+\medskip
+\noindent\emph{Case~C ($m \in M_C$).}
+For the lower bound (2), we simply drop $M_C$ by positivity; it suffices to show that the contribution of $M_C$ to both $S(\mathcal{P}_0; M_1, M_2)$ and the main-term weight is $O(\delta)$ of the total main term, with an absolute implied constant.
+
+For every modulus $q = L_0 m = l_1 l_2 p_0 m$, the prime-counting interval $p - a \in q \cdot I_M$ has length $y_{\mathrm{MV}} := 0.20\, q x^{1-\theta}$, so $y_{\mathrm{MV}} / q = 0.20\, x^{7/15 + \delta}$. Since $\frac{7}{15} - \frac{2}{5} = \frac{1}{15} > \frac{\log 5}{50}$, for all $x > e^{50}$ we have $\log(y_{\mathrm{MV}}/q) > \frac{2}{5}\log x$. Hence Lemma~\ref{lem:mv-bt} gives
+\begin{equation}\label{eq:bt-5}
+\pi(a + 1.25 q x^{1-\theta}; q, a) - \pi(a + 1.05 q x^{1-\theta}; q, a) \;\le\; \frac{2 (0.20\, q x^{1-\theta})}{\phi(q) \log(0.20\, x^{1-\theta})} \;\le\; 5 \cdot \frac{0.20\, x^{1-\theta}}{\log x} \cdot \frac{q}{\phi(q)}.
+\end{equation}
+Now write each $m \in M_C$ uniquely as $m = m_{\mathrm{sm}} \cdot r$ with $m_{\mathrm{sm}} < z = x^{10\delta}$, $P^+(m_{\mathrm{sm}}) \le z$, $(m_{\mathrm{sm}}, a) = 1$, $r \in (Y_1, Y_2] := (M_1/m_{\mathrm{sm}}, M_2/m_{\mathrm{sm}}]$, and $P^-(r) > x^{11/90 - 3\delta}$. Since we are in Regime~II ($b > \frac{11}{90} - 3\delta$) and $M_2 / M_1 \ge 1.05$, we have for all $\delta \in (0, 10^{-4})$
+\[
+Y_2 - Y_1 \;=\; \frac{M_2 - M_1}{m_{\mathrm{sm}}} \;\ge\; 0.05\, x^{11/90 - 13\delta} \;>\; x^{0.11}.
+\]
+Set the fixed sieve level $z_{\mathrm{sieve}} := x^{0.03} < \min(x^{11/90 - 3\delta},\; (Y_2 - Y_1)^{1/3})$. Every $r \in (Y_1, Y_2]$ with $P^-(r) > x^{11/90 - 3\delta}$ satisfies $P^-(r) > z_{\mathrm{sieve}}$ and $\frac{r}{\phi(r)} \le (1 - x^{-0.12})^{-10} \le 2$ (as $r \le 2x$). By Selberg's upper-bound sieve on $(Y_1, Y_2]$ at level $z_{\mathrm{sieve}} = x^{0.03}$,
+\[
+\sum_{\substack{Y_1 < r \le Y_2 \\ P^-(r) > x^{11/90 - 3\delta}}} \frac{r}{\phi(r)} \;\le\; 2 \left(\frac{2(Y_2 - Y_1)}{\log(x^{0.03})} + O(x^{0.06})\right) \;\ll\; \frac{M_2 - M_1}{m_{\mathrm{sm}} \log x}.
+\]
+Applying Lemma~\ref{lem:submult} twice ($\frac{L_0 m}{\phi(L_0 m)} \le \frac{L_0}{\phi(L_0)} \frac{m_{\mathrm{sm}}}{\phi(m_{\mathrm{sm}})} \frac{r}{\phi(r)}$) and noting the exact cancellation of $m_{\mathrm{sm}}$, we obtain for $x^{10\delta} > |a|$
+\begin{align*}
+\sum_{m \in M_C} \frac{L_0 m}{\phi(L_0 m)}
+&\;\ll\; \frac{L_0}{\phi(L_0)} \frac{M_2 - M_1}{\log x} \sum_{\substack{m_{\mathrm{sm}} < x^{10\delta} \\ P^+(m_{\mathrm{sm}}) \le x^{10\delta},\; (m_{\mathrm{sm}}, a) = 1}} \frac{1}{\phi(m_{\mathrm{sm}})} \\
+&\;\le\; \frac{L_0}{\phi(L_0)} \frac{M_2 - M_1}{\log x} \prod_{\substack{p \le x^{10\delta} \\ p \nmid a}} \left(1 - \frac{1}{p}\right)^{-1}\left(1 + \frac{1}{p(p - 1)}\right)
+\;\ll\; \delta \cdot \frac{\phi(|a|)}{|a|} (M_2 - M_1) \frac{L_0}{\phi(L_0)},
+\end{align*}
+where we used the identity $1 + \frac{1}{p-1}\sum_{k=0}^\infty p^{-k} = (1 - \frac{1}{p})^{-1}(1 + \frac{1}{p(p-1)})$, Mertens' theorem, and $\prod_{p \mid a}(1 - 1/p) = \frac{\phi(|a|)}{|a|}$. On the other hand, by the lower bound of Lemma~\ref{lem:submult},
+\[
+\sum_{\substack{M_1 < m \le M_2 \\ (m, a) = 1}} \frac{L_0 m}{\phi(L_0 m)} \;\ge\; \frac{L_0}{\phi(L_0)} \sum_{\substack{M_1 < m \le M_2 \\ (m, a) = 1}} 1 \;=\; \frac{L_0}{\phi(L_0)} \left(\frac{\phi(|a|)}{|a|}(M_2 - M_1) + O(\tau(|a|))\right) \;\gg\; \frac{\phi(|a|)}{|a|}(M_2 - M_1)\frac{L_0}{\phi(L_0)},
+\]
+since $M_2 - M_1 \ge 0.05\, x^{11/90 - 3\delta} \gg \tau(|a|)$. Both $\frac{L_0}{\phi(L_0)}$ and $\frac{\phi(|a|)}{|a|}$ cancel identically, giving
+\[
+\sum_{m \in M_C} \frac{L_0 m}{\phi(L_0 m)} \;\ll\; \delta \sum_{\substack{M_1 < m \le M_2 \\ (m, a) = 1}} \frac{L_0 m}{\phi(L_0 m)}
+\]
+with an absolute implied constant. Combining Cases~A, B, and C completes Regime~II and proves Lemma~\ref{lem:bilinear-embedding}.
+\end{proof}
+
+\subsection{Evaluation of $|\mathcal{N}|$, $|\mathcal{N}_1|$, and completion of Theorem~\ref{thm:shifted}}\label{subsec:completion}
+
+Define
+\[
+W_L \;:=\; \sum_{l_1, l_2 \in L} \frac{l_1 l_2 G_{l_1 l_2}}{\phi(l_1 l_2)} \;\asymp_a\; x^{2\theta - 1}.
+\]
+\begin{enumerate}
+\item \emph{Lower bound for $|\mathcal{N}|$.} Applying Lemma~\ref{lem:bilinear-embedding}(2) with $\mathcal{P}_0 = \{1\}$ and $(M_1, M_2] = I_M$ (length $0.20\, x^{1-\theta}$) and substituting \eqref{eq:Gl-asymp} gives
+\begin{equation}\label{eq:N-lower}
+|\mathcal{N}| \;\ge\; (1 - O(\delta))\, \frac{0.04\, x^{2 - 2\theta}}{\log x}\, W_L \;\asymp_a\; \frac{x}{\log x}.
+\end{equation}
+
+\item \emph{Upper bound for $|\mathcal{N}_1|$.} Split the prime $p_0 \in (x^\beta,\; 1.25\, x^{1-\theta}]$ into three ranges:
+\begin{itemize}
+\item \emph{Main range ($x^\beta < p_0 \le x^{7/15 - 9\delta}$).} Cover $(x^\beta,\; x^{7/15 - 9\delta}]$ by $O((\log x)^3)$ short intervals $\mathcal{P}_0 = (P_0, (1+\Delta)P_0]$. On each $\mathcal{P}_0$, the condition $p_0 m' \in I_M$ implies $m' \in (M_1, M_2] := (\frac{1.05\, x^{1-\theta}}{(1+\Delta)P_0},\; \frac{1.25\, x^{1-\theta}}{P_0}]$, which satisfies $M_1 \ge \frac{1.05}{1+\Delta} x^{10\delta} \ge x^{10\delta}$, $M_2/M_1 \in [1.19, 1.20]$, and $M_2 - M_1 = (0.20 + O(\Delta)) x^{1-\theta}/P_0$. Since $p_0 > x^\beta > \max(1.10\, x^{1/30}, |a|)$ for large $x$, we have $(p_0, l_1 l_2 a) = 1$, whence $\frac{p_0}{\phi(p_0)} G_{l_1 l_2 p_0} = (1 + O(x^{-\beta})) G_{l_1 l_2}$. Applying Lemma~\ref{lem:bilinear-embedding}(1) and \eqref{eq:Gl-asymp} on each $\mathcal{P}_0$ (noting $M_2 - M_1 \ge 0.19\, x^{10\delta} \gg \tau(|a|)\log M_2$) and using $\frac{1}{P_0} \le \frac{1+\Delta}{p_0}$ gives
+\[
+|\mathcal{N}_1^{\mathrm{main}}| \;\le\; (1 + O(\delta))\, \frac{0.04\, x^{2-2\theta}}{\log x}\, W_L \sum_{x^\beta < p_0 \le x^{7/15 - 9\delta}} \frac{1}{p_0}.
+\]
+\item \emph{Intermediate top tail ($x^{7/15 - 9\delta} < p_0 \le x^{7/15 + \delta} / (\log x)^2$).} Applying \eqref{eq:bt-5} to every term and evaluating the $m'$-sum over $(M_1(p_0), M_2(p_0)] = (1.05\, x^{1-\theta}/p_0,\; 1.25\, x^{1-\theta}/p_0]$ via \eqref{eq:Gl-asymp} (valid since $M_2(p_0) - M_1(p_0) \ge 0.20 (\log x)^2 \gg \tau(|a|)\log x$) yields
+\[
+|\mathcal{N}_1^{\mathrm{tail},1}| \;\ll\; \frac{x^{2-2\theta}}{\log x}\, W_L \sum_{x^{7/15 - 9\delta} < p_0 \le x^{7/15 + \delta}} \frac{1}{p_0} \;\ll\; \log\!\left(\frac{7/15 + \delta}{7/15 - 9\delta}\right) \frac{x^{2-2\theta}}{\log x}\, W_L \;=\; O(\delta)\, \frac{x^{2-2\theta}}{\log x}\, W_L.
+\]
+\item \emph{Extreme top tail ($x^{7/15 + \delta} / (\log x)^2 < p_0 \le 1.25\, x^{7/15 + \delta}$).} Here $M_2(p_0) = 1.25\, x^{1-\theta}/p_0 \ge 1$. Applying \eqref{eq:bt-5}, Lemma~\ref{lem:submult}, and Lemma~\ref{lem:phi-sums}(a) ($\sum_{1 \le m' \le M_2(p_0)} \frac{m'}{\phi(m')} \le 2 M_2(p_0)$) yields
+\[
+|\mathcal{N}_1^{\mathrm{tail},2}| \;\ll_a\; \frac{x^{2-2\theta}}{\log x}\, W_L \sum_{\frac{x^{7/15+\delta}}{(\log x)^2} < p_0 \le 1.25\, x^{7/15+\delta}} \frac{1}{p_0} \;\ll_a\; \frac{\log\log x}{\log x} \cdot \frac{x^{2-2\theta}}{\log x}\, W_L \;=\; o_a(1)\,\frac{x^{2-2\theta}}{\log x}\, W_L.
+\]
+\end{itemize}
+\end{enumerate}
+
+By Mertens' second theorem,
+\[
+\sum_{x^\beta < p_0 \le x^{7/15 - 9\delta}} \frac{1}{p_0} \;\le\; \log\!\left(\frac{7/15 + \delta}{\beta}\right) + O\!\left(\frac{1}{\log x}\right).
+\]
+Substituting \eqref{eq:N-lower} and $|\mathcal{N}_1| = |\mathcal{N}_1^{\mathrm{main}}| + |\mathcal{N}_1^{\mathrm{tail},1}| + |\mathcal{N}_1^{\mathrm{tail},2}|$ into \eqref{eq:inc-exc}, we obtain an absolute constant $C_0 > 0$ such that
+\[
+|\mathcal{N}'| \;\ge\; \frac{0.04\, x^{2-2\theta}}{\log x}\, W_L \left(1 - 2\log\!\left(\frac{7/15 + \delta}{\beta}\right) - C_0 \delta - o_a(1)\right).
+\]
+Because $\beta > \frac{7}{15\sqrt{e}}$, we have $\eta_0 := 1 - 2\log\left(\frac{7/15}{\beta}\right) > 0$. Fixing $\delta \in (0, 10^{-4})$ small enough that $2\log\left(1 + \frac{15}{7}\delta\right) + C_0 \delta < \eta_0 / 2$, we conclude that $|\mathcal{N}'| \gg_{a,\beta} x / \log x$ for all sufficiently large $x$, completing the proof of Theorem~\ref{thm:shifted}. \qed
+
+\section{Structural Barrier Past Level $8/15$}\label{sec:barrier}
+
+In Section~7 of~\cite{Li2026b}, Runbo Li establishes multilinear prime equidistribution theorems at levels $\theta = 145/266$ (Theorem~7.3), $\theta = 0.535, 457/814, 3614/6353$ (Theorem~7.4), and approaching the Bombieri--Friedlander--Iwaniec~\cite{BFI1986} well-factorable barrier $\theta = 4/7$ (Theorem~7.5). We prove that none of these theorems can improve Theorem~\ref{thm:shifted} within the shifted-prime inclusion--exclusion framework.
+
+\begin{proposition}[Polytope barrier for~\cite{Li2026b}, Section~7]\label{prop:k1-barrier}
+\begin{enumerate}
+\item[(a)] Every multilinear equidistribution theorem deduced via~\cite[Proposition~7.1]{Li2026b} (which covers the Type-II range $[1/3 - \delta, 1/2 + \delta]$ using~\cite[eqs.~(14)--(16)]{Li2026b} with Kim--Sarnak $\vartheta = 7/32$) cannot admit an unsplittable prime modulus factor $p_0 \sim x^\alpha$ with $\alpha \ge 1/3$. Concretely, in Theorems~7.3 and~7.4 of~\cite{Li2026b}, the largest admissible modulus exponent $Q_{1,\max}$ satisfies $Q_{1,\max} < 1/3 < 1 - \theta$:
+\[
+\begin{array}{lll}
+\theta = 145/266: & Q_{1,\max} = 230/931 < 1/3 < 121/266, \\
+\theta = 457/814: & Q_{1,\max} = 439/1628 < 1/3 < 357/814, \\
+\theta = 3614/6353: & Q_{1,\max} = 1789/6353 < 1/3 < 2739/6353.
+\end{array}
+\]
+\item[(b)] No $r$-factor symmetric or asymmetric inclusion--exclusion $p - a = l m_1 \cdots m_r$ with level $\theta < 2/3$ avoids $\alpha \ge 1/3$: ordering $m_i \sim x^{\alpha_i}$ with $\alpha_1 \le \cdots \le \alpha_r$, dropping $m_j$ ($j \neq r$) to hold $m_r$ in the modulus yields modulus exponent $1 - \alpha_j \ge 1 - \alpha_{r-1}$; keeping this $\le \theta < 2/3$ forces $\alpha_r \ge \alpha_{r-1} \ge 1 - \theta > 1/3$.
+\item[(c)] In any factorization $p - a = l m n$ ($p \asymp x$), grouping $q_1 = m$ against $q_{\mathrm{rest}} = l$ obeys the exact identity $q_1^2 q_{\mathrm{rest}} = (m/n) \cdot (l m n) \asymp (m/n) x$. Thus at least one of $|\mathcal{N}_1|$ or $|\mathcal{N}_2|$ necessarily violates $Q_1^2 Q_{\mathrm{rest}} \le x^{1-\eps}$ unless $m$ itself is factored across $q_1$ and $q_{\mathrm{rest}}$ (as accomplished in Lemma~\ref{lem:bilinear-embedding}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), to cover $\nu = 1/3 - \delta$ via~\cite[Proposition~7.1]{Li2026b}, the grouping $(Q, R, S)$ must satisfy $\theta_Q < 1/3$, so an unsplittable prime $p_0 \sim x^\alpha$ ($\alpha \ge 1/3$) must lie in $R$ or $S$, forcing $\theta_R \ge 1/3$ or $\theta_S \ge 1/3$. With $\vartheta = 7/32$ and any $\theta_Q > 0$, all three Type-II upper bounds in~\cite[eqs.~(14)--(16)]{Li2026b} fall strictly below $1/3$:
+\[
+2 - \theta_Q - 8\theta_R < -\frac{2}{3}, \qquad 2 - \theta_Q - 5\theta_R < \frac{1}{3}, \qquad \frac{1}{2} - \frac{1}{2}\theta_R - \theta_S \le \frac{1}{6}, \qquad \frac{(2 - 2\vartheta) - (4 - 5\vartheta)/3}{2 + \vartheta} = \frac{57}{213} < \frac{1}{3}.
+\]
+Parts (b) and (c) are immediate from the displayed identities.
+\end{proof}
+
+One might still attempt a Baker--Harman hybrid upper bound for $\theta \in (8/15, 4/7]$, applying~\cite[Section~7]{Li2026b} for $\alpha \in [\beta, 1/3)$ and Harman's upper-bound sieve on $\alpha \in [1/3, 1-\theta]$. Because Lichtman's ternary-divisor estimate~\cite[Proposition~12.2]{Lichtman2022} terminates at $Q R < x^{8/15}$, the positive-sign three-prime region in Buchstab's decomposition cannot be evaluated asymptotically for $\theta > 8/15$; halting Buchstab before this region incurs at least the two-prime loss $\mathrm{loss}_2(\alpha) := \log\frac{2\alpha^2}{(1-\alpha)(1-2\alpha)} \ge 0$ on $[1/3, 1-\theta]$ (which is strictly increasing since $\frac{d}{d\alpha}\mathrm{loss}_2(\alpha) = \frac{2}{\alpha} + \frac{1}{1-\alpha} + \frac{2}{1-2\alpha} > 0$).
+
+\begin{proposition}[Certified Buchstab loss obstruction past $8/15$]\label{prop:k2-loss}
+Let $I_2(\theta) := \int_{1/3}^{1-\theta} \frac{1 + \mathrm{loss}_2(\alpha)}{\alpha}\, d\alpha$. Then certified rational Riemann lower sums establish:
+\[
+I_2(145/266) > 0.581330 > \frac{1}{2}, \qquad I_2(457/814) > 0.476315, \qquad I_2(4/7) > 0.416841.
+\]
+In particular, for $\theta = 145/266$ one has $2 I_2(\theta) > 1$ (no admissible $\beta$), and even at $\theta = 4/7$ (ignoring the nonnegative three-prime loss) the hybrid condition $2(\log\frac{1/3}{\beta} + I_2(4/7)) < 1$ forces $\beta > \frac{1}{3}\exp(-(0.5 - 0.416841)) > 0.3046 > 0.2844$.
+\end{proposition}
+
+\section{Applications to Carmichael Numbers and Euler's Totient Function}\label{sec:apps}
+
+\subsection{Proof of Corollary~\ref{cor:carmichael}}
+
+We deduce Corollary~\ref{cor:carmichael}(a) and (b) uniformly for $B \in \{0.4736, 0.4752\}$ by combining Theorem~\ref{thm:shifted} with the AGP construction~\cite{AGP1994}, Harman's peer-reviewed bound~\cite{Harman2008} ($B = 0.4736$; extending~\cite{Harman2005}), and Runbo Li's bound~\cite[Theorem~7]{Li2025} ($B = 0.4752$). Both prime-in-progression results take the following common form: there exists $C_1 > 0$ such that if $q$ is sufficiently large, $P^+(q) < q^{C_1}$, and for every $u \mid q$ and every primitive character $\chi \pmod u$,
+\begin{equation}\label{eq:zfr}
+L(s, \chi) \neq 0 \qquad \text{for } \operatorname{Re}(s) > 1 - \frac{1}{(\log q)^{3/4}}, \quad |t| \le \exp\!\left(\eps_1 (\log q)^{3/4}\right),
+\end{equation}
+then $\pi(X; q, 1) \gg \frac{X}{\phi(q)\log X}$ whenever $q < X^B$.
+
+Fix $\beta \in (\frac{7}{15\sqrt{e}},\; 0.283048)$ and a small $\eps \in (0, \min(10^{-3}, \eps_1, c_0/3))$, where $c_0 > 0$ is the absolute constant in the Landau--Page zero-free region $\operatorname{Re}(s) > 1 - \frac{c_0}{\log(u(|t|+2))}$. Put $\eta := \eps / 2$. For any sufficiently large real $x$, set
+\begin{equation}\label{eq:agp-params}
+y \;:=\; (\log\log x)^{\frac{1}{\beta + \eta}}, \qquad X \;:=\; \exp\!\left(y^{\beta + 2\eta}\right), \qquad t \;:=\; \left\lfloor \frac{\log x}{\log X} \right\rfloor.
+\end{equation}
+Observe the key asymptotic relations as $x \to \infty$:
+\begin{itemize}
+\item $\log X = y^{\beta + 2\eta} = (\log\log x)^{1 + \frac{\eta}{\beta+\eta}} = o(\log x)$, whence $t = (1 - o(1))\frac{\log x}{\log X}$, $X^t \le x$, and $t \log X = (1 - o(1)) \log x$;
+\item $\log t = \log\log x - \log\log X + O(1) = (1 - o(1))\, y^{\beta + \eta}$, whence $\frac{\log t}{\log X} = (1 - o(1))\, y^{-\eta} = o(1)$.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step~1: Construction of $L$ and Davenport constant $n(G)$.}
+Let $D_0 := \exp(c_1 (\log X)^{3/4})$ with $c_1 := \eps < c_0 / 3$. For all moduli $u \le D_0$ and $|t| \le \exp(\eps (\log X)^{3/4})$, we have $\log(u(|t|+2)) \le (2\eps + o(1)) (\log X)^{3/4} < c_0 (\log(X^{B/2}))^{3/4}$ (for large $x$), so by Landau--Page there is at most one exceptional modulus $u_1 \le D_0$ violating \eqref{eq:zfr} for any $q \in (X^{B/2}, X^B]$. Pick one prime $q_{\mathrm{exc}} \mid u_1$ (if $u_1 > 1$) and define
+\[
+L \;:=\; \prod_{\substack{y/2 < q \le y \\ P^+(q - 1) \le y^\beta,\; q \neq q_{\mathrm{exc}}}} q.
+\]
+Since $q \in (y/2, y]$ implies $q^\beta \le y^\beta$, Theorem~\ref{thm:shifted} gives $M := \omega(L) \gg_\beta y / (\log y)^{16}$ and $\log L \le 2 y$. Moreover, every prime power $r^\nu \mid (q - 1)$ for $q \mid L$ satisfies $r \le y^\beta$ and $r^\nu < y$, so the Carmichael exponent $\lambda(L) = \lcm_{q \mid L}(q - 1)$ obeys
+\[
+\lambda(L) \;\le\; \prod_{r \le y^\beta} y \;=\; \exp\!\left((1 + o(1)) \frac{y^\beta}{\beta}\right).
+\]
+Let $G := (\Z/L\Z)^\times$. By the Davenport constant bound~\cite[Theorem~1.1]{AGP1994},
+\[
+n := n(G) \;\le\; \lambda(L)(1 + \log|G|) \;\le\; \lambda(L)(1 + \log L) \;\le\; \exp\!\left((1 + o(1)) \frac{y^\beta}{\beta}\right).
+\]
+Comparing with $\log t = (1 - o(1)) y^{\beta + \eta}$ yields $\frac{\log n}{\log t} \le (1 + o(1)) \frac{y^{-\eta}}{\beta} = o(1)$, and therefore
+\begin{equation}\label{eq:n-vs-t}
+n \;=\; t^{o(1)} \;=\; o(t).
+\end{equation}
+
+\medskip
+\noindent\emph{Step~2: Divisor family $\mathcal{D}$ and Gallagher zero-density filtering.}
+Set $r_0 := \lfloor B \log X / \log y \rfloor \asymp y^{\beta + 2\eta}/\log y = o(M)$ (as $\beta + 2\eta < 1$). Let $\mathcal{D}$ be the set of all products $d = q_1 \cdots q_{r_0}$ of $r_0$ distinct prime factors of $L$. Every $d \in \mathcal{D}$ satisfies $X^{B - o(1)} < (y/2)^{r_0} < d \le y^{r_0} \le X^B$ and $P^+(d) \le y = (\log X)^{\frac{1}{\beta+2\eta}} \ll (\log d)^4 < d^{C_1}$. Furthermore,
+\[
+\#\mathcal{D} \;=\; \binom{M}{r_0} \;\ge\; \left(\frac{M}{r_0}\right)^{r_0} \;=\; \exp\!\left(r_0 \big((1 - \beta - 2\eta - o(1))\log y\big)\right) \;=\; X^{B(1 - \beta - \eps - o(1))}.
+\]
+
+By the deletion of $q_{\mathrm{exc}}$, no $d \in \mathcal{D}$ is divisible by any exceptional modulus $u \le D_0$. Now consider exceptional moduli $u \in (D, 2D]$ ($D_0 \le D \le X^B$) with $u \mid L$ that violate \eqref{eq:zfr} for some $q \in (X^{B/2}, X^B]$. Every such $u$ has $k := \omega(u) \ge \frac{\log D}{\log y}$ prime factors from $L$, so the fraction of $d \in \mathcal{D}$ divisible by $u$ is at most
+\[
+\frac{\binom{M - k}{r_0 - k}}{\binom{M}{r_0}} \;\le\; \left(\frac{r_0}{M}\right)^k \;\le\; D^{-(1 - \beta - 2\eps)}.
+\]
+By Gallagher's log-free zero-density estimate~\cite[Theorem~6]{Gallagher1970}, $N(\sigma, T; 2D) \ll (D^2 T)^{c_2(1-\sigma)}$ for an absolute constant $c_2 > 0$. Evaluating at $1 - \sigma = (\log(X^{B/2}))^{-3/4} \le 2(\log X)^{-3/4}$ and $T = \exp(\eps (\log X)^{3/4})$, the number of exceptional $u \in (D, 2D]$ is $\ll e^{2 c_2 \eps} D^{4 c_2 (\log X)^{-3/4}} \ll D^{0.01}$ for large $x$. Since $1 - \beta - 2\eps - 0.01 > 0.70$, summing over dyadic $D = 2^j D_0 \le X^B$ shows that the fraction of $d \in \mathcal{D}$ having any exceptional divisor $u \mid d$ is at most
+\[
+\ll \sum_{D = 2^j D_0 \le X^B} D^{0.01 - (1 - \beta - 2\eps)} \;\ll\; D_0^{-0.70} \;=\; o(1).
+\]
+Consequently, the good subset $\mathcal{D}_{\mathrm{good}} \subseteq \mathcal{D}$ of moduli satisfying all hypotheses of~\cite{Harman2008} (for $B = 0.4736$) and~\cite[Theorem~7]{Li2025} (for $B = 0.4752$) satisfies $\#\mathcal{D}_{\mathrm{good}} \ge \frac{1}{2}\#\mathcal{D} \ge X^{B(1 - \beta - \frac{3}{2}\eps)}$.
+
+\medskip
+\noindent\emph{Step~3: Prime set $\mathcal{P}$ with $(k_0, L) = 1$.}
+For every $d \in \mathcal{D}_{\mathrm{good}}$, we have $\pi(X; d, 1) \gg \frac{X}{\phi(d)\log X}$. Every prime $r \mid L$ satisfies $r \in (y/2, y]$, so $dr \le X^{B + o(1)}$ and $\sum_{r \mid L} \frac{1}{r - 1} \le \frac{2\pi(y)}{y} \ll \frac{1}{\log y} = o(1)$. Hence by Lemma~\ref{lem:mv-bt},
+\[
+\#\left\{ p \le X : p \equiv 1 \pmod d,\; \left(\frac{p - 1}{d}, L\right) = 1 \right\} \;\ge\; \pi(X; d, 1) - \sum_{r \mid L} \pi(X; d r, 1) \;\gg\; \frac{X}{\phi(d)\log X}.
+\]
+For every such prime $p = dk + 1 \le X$, we have $1 \le k < X/d < X^{1 - B + o(1)}$ and $(k, L) = 1$. Summing over $d \in \mathcal{D}_{\mathrm{good}}$ and applying the pigeonhole principle over $k$ yields a fixed integer $k_0 < X^{1 - B + o(1)}$ with $(k_0, L) = 1$ such that the set of primes
+\[
+\mathcal{P} \;:=\; \left\{ p = k_0 d + 1 \le X : d \in \mathcal{D}_{\mathrm{good}},\; p \text{ prime} \right\}
+\]
+satisfies $r := |\mathcal{P}| \ge X^{B(1 - \beta - 2\eps)}$. Every $p \in \mathcal{P}$ satisfies $p > d > X^{B - o(1)} > y$, so $(p, L) = 1$ and $p \bmod L \in G$.
+
+\medskip
+\noindent\emph{Step~4: Subset-product counting and Korselt's criterion.}
+Since $\log r \ge B(1 - \beta - 2\eps)\log X \asymp y^{\beta + 2\eta}$ while $\log t \sim y^{\beta + \eta}$ and $n = o(t)$ by \eqref{eq:n-vs-t}, we have $n < t < r/2$ and $t - n \ge t/2 \ge 3$ for all sufficiently large $x$. Given any $t$-element subset $T \subseteq \mathcal{P}$, repeatedly extract disjoint non-empty subsets of size $\le n$ whose product is $\equiv 1 \pmod L$ (using the definition of the Davenport constant $n = n(G)$) until fewer than $n$ elements remain; the union $S \subseteq T$ of the extracted subsets satisfies $\prod_{p \in S} p \equiv 1 \pmod L$ and $t - n < |S| \le t$. Each such $S$ is contained in $\binom{r - |S|}{t - |S|} \le \binom{r}{n}$ subsets $T$ of size $t$, so there are at least $\binom{r}{t} / \binom{r}{n}$ distinct subsets $S \subseteq \mathcal{P}$ with $t - n < |S| \le t$ and $\prod_{p \in S} p \equiv 1 \pmod L$.
+
+For every such $S$, the integer $m_S := \prod_{p \in S} p$ is squarefree, composite (having $|S| \ge 3$ distinct prime factors), bounded by $m_S \le X^{|S|} \le X^t \le x$, and distinct for distinct $S$ by unique factorization. Moreover, $m_S \equiv 1 \pmod{k_0}$ (since each $p \in S$ satisfies $p = k_0 d_p + 1 \equiv 1 \pmod{k_0}$) and $m_S \equiv 1 \pmod L$; since $(k_0, L) = 1$, the Chinese remainder theorem gives $m_S \equiv 1 \pmod{k_0 L}$, whence $p - 1 = k_0 d_p \mid k_0 L \mid (m_S - 1)$ for every $p \mid m_S$. By Korselt's criterion, $m_S$ is a Carmichael number up to $x$, and
+\[
+C(x) \;\ge\; \frac{\binom{r}{t}}{\binom{r}{n}} \;\ge\; \frac{(r/t)^t}{r^n} \;=\; \exp\!\Big((t - n)\log r - t\log t\Big) \;=\; \exp\!\Big((1 - o(1)) t \log r - o(t\log X)\Big) \;\ge\; x^{B(1 - \beta - 3\eps)}.
+\]
+Choosing $\beta = 0.283048 > \frac{7}{15\sqrt{e}}$ and $\eps$ sufficiently small, the certified rational bounds
+\[
+0.4736 \cdot (1 - 0.283048) > 0.339548, \qquad 0.4752 \cdot (1 - 0.283048) > 0.340695
+\]
+establish Corollary~\ref{cor:carmichael}(a) and (b). \qed
+
+\subsection{Proof of Corollary~\ref{cor:totient}}
+
+Following Pomerance~\cite{Pomerance1980} and Lichtman~\cite[Corollary~1.3]{Lichtman2022}, fix $\beta \in (\frac{7}{15\sqrt{e}}, 0.283048)$ and $\eps > 0$ small enough that $1 - \beta - 3\eps > 0.71695$. For large $y$, let $\mathcal{Q} := \{q \in (y/2, y] : P^+(q - 1) \le y^\beta\}$; by Theorem~\ref{thm:shifted}, $|\mathcal{Q}| \gg_\beta y / (\log y)^{16}$. For any integer $k \in [\lfloor y^{\beta+\eps} \rfloor,\; \lfloor y^{\beta+2\eps} \rfloor]$ and every $k$-element subset $S \subseteq \mathcal{Q}$, the squarefree integer $n_S = \prod_{q \in S} q$ has totient $m = \phi(n_S) = \prod_{q \in S}(q - 1) \in ((y/3)^k, y^k]$, and $m$ is $y^\beta$-smooth. Each prime $r \le y^\beta$ divides $m$ with exponent at most $k \log y$, so the number of possible values of $m = \phi(n_S)$ is at most $(1 + k \log y)^{\pi(y^\beta)} = \exp(O(y^\beta)) = \exp(o(k\log y))$. Meanwhile, $\binom{|\mathcal{Q}|}{k} \ge (|\mathcal{Q}|/k)^k = \exp((1 - \beta - \eps - o(1)) k\log y)$ when $k = \lfloor y^{\beta+\eps} \rfloor$ (and in general $\exp((1 - \beta - 2\eps - o(1)) k \log y)$ across the range). By the pigeonhole principle, there exists $m \in ((y/3)^k, y^k]$ having at least
+\[
+\frac{\binom{|\mathcal{Q}|}{k}}{(1 + k\log y)^{\pi(y^\beta)}} \;=\; \exp\!\big((1 - \beta - 2\eps - o(1)) k \log y\big) \;\ge\; m^{1 - \beta - 3\eps} \;>\; m^{0.71695}
+\]
+totient preimages. Varying $k$ in unit steps across $[\lfloor y^{\beta+\eps} \rfloor,\; \lfloor y^{\beta+2\eps} \rfloor]$ and stepping $y$ dyadically produces an infinite sequence $(m_i)$ with $\log m_{i+1} / \log m_i \to 1$. \qed
+
+\appendix
+
+\section{Machine-Verified Rational Interval and Lean~4 Certificates}\label{app:certs}
+
+All rational inequalities in this paper—covering our audit of~\cite[Sections~5--6]{Li2026b}, the Section~\ref{sec:barrier} barriers, the parametric $H = 2$ polytope embedding, the Brun--Titchmarsh and Selberg sieve slacks, the AGP zero-density margins, and the numerical world-record constants—have been independently verified by two standalone machine artifacts:
+\begin{enumerate}
+\item A pure-standard-library Python rational interval certifier (\texttt{wave13b\_carmichael\_cert.py}, 13/13 checks passing) using exact \texttt{fractions.Fraction} arithmetic and 45-term Taylor envelopes for $e^{1/2}$ (width $8.84 \times 10^{-71}$), certifying:
+\[
+\frac{7}{15\sqrt{e}} \in [0.2830476411,\; 0.2830476413], \qquad
+0.4752\!\left(1 - \frac{7}{15\sqrt{e}}\right) = 0.3406957609\ldots, \qquad
+0.4736\!\left(1 - \frac{7}{15\sqrt{e}}\right) = 0.3395486371\ldots.
+\]
+\item A zero-import Lean~4.36.0 certificate (\texttt{wave13b\_carmichael\_cert.lean}, 20 formally proved theorems, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}) verifying all rational inequalities in~\cite[Section~6]{Li2026b}, the universal parametric $H = 2$ embedding for all rational $\delta \in (0, 10^{-3})$ via \texttt{omega}, the 12-term exact rational Taylor lower bound $S_{12} = \frac{134782314943}{81749606400} < \sqrt{e}$, and all three headline exponents in Theorem~\ref{thm:shifted}, Corollary~\ref{cor:carmichael}, and Corollary~\ref{cor:totient}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{AGP1994}
+W.~R.~Alford, A.~Granville, and C.~Pomerance,
+\emph{There are infinitely many Carmichael numbers},
+Ann.\ of Math.\ (2) \textbf{139} (1994), no.~3, 703--722.
+
+\bibitem{BH1998}
+R.~C.~Baker and G.~Harman,
+\emph{Shifted primes without large prime factors},
+Acta Arith.\ \textbf{83} (1998), no.~4, 331--361.
+
+\bibitem{BFI1986}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec,
+\emph{Primes in arithmetic progressions to large moduli},
+Acta Math.\ \textbf{156} (1986), no.~3--4, 203--251.
+
+\bibitem{Erdos1935}
+P.~Erd\H{o}s,
+\emph{On the normal number of prime factors of $p - 1$ and some related problems concerning Euler's $\varphi$-function},
+Quart.\ J.\ Math.\ Oxford Ser.\ \textbf{6} (1935), 205--213.
+
+\bibitem{Erdos1956}
+P.~Erd\H{o}s,
+\emph{On pseudoprimes and Carmichael numbers},
+Publ.\ Math.\ Debrecen \textbf{4} (1956), 201--206.
+
+\bibitem{Gallagher1970}
+P.~X.~Gallagher,
+\emph{A large sieve density estimate near $\sigma = 1$},
+Invent.\ Math.\ \textbf{11} (1970), 329--339.
+
+\bibitem{Harman2005}
+G.~Harman,
+\emph{On the number of Carmichael numbers up to $x$},
+Bull.\ London Math.\ Soc.\ \textbf{37} (2005), no.~5, 641--650.
+
+\bibitem{Harman2008}
+G.~Harman,
+\emph{Watt's mean value theorem and Carmichael numbers},
+Int.\ J.\ Number Theory \textbf{4} (2008), no.~2, 241--248.
+
+\bibitem{KimSarnak2003}
+H.~H.~Kim,
+\emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$},
+with Appendix~1 by D.~Ramakrishnan and Appendix~2 by H.~H.~Kim and P.~Sarnak,
+J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), no.~1, 139--183.
+
+\bibitem{Li2025}
+R.~Li,
+\emph{The number of primes in short intervals and numerical calculations for Harman's sieve},
+preprint (2025), \texttt{arXiv:2308.04458v8}.
+
+\bibitem{Li2026b}
+R.~Li,
+\emph{Primes in arithmetic progressions to large moduli with multilinear weights},
+preprint (2026), \texttt{arXiv:2611.29075v1}.
+
+\bibitem{Lichtman2022}
+J.~D.~Lichtman,
+\emph{Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors},
+preprint (2022), \texttt{arXiv:2211.09641v1}.
+
+\bibitem{Lichtman2023}
+J.~D.~Lichtman,
+\emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier},
+preprint (2023), \texttt{arXiv:2309.08522}.
+
+\bibitem{MV1973}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+
+\bibitem{NT1998}
+M.~Nair and G.~Tenenbaum,
+\emph{Short sums of certain arithmetic functions},
+Acta Math.\ \textbf{180} (1998), no.~1, 119--144.
+
+\bibitem{Pomerance1980}
+C.~Pomerance,
+\emph{Popular values of Euler's function},
+Mathematika \textbf{27} (1980), no.~1, 84--89.
+
+\end{thebibliography}
+
+\end{document}
