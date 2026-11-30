@@ -99,6 +99,16 @@
    "decls": 20,
    "decls_sha256": "b181d36524260d7d",
    "neg": 3
+  },
+  "signed_sieve_cert": {
+   "decls": 69,
+   "decls_sha256": "6a8f23eb8c425540",
+   "neg": 5
   }
+ },
+ "tools": {
+  "emit_markers": 0,
+  "kloosterman_fraction_budget": 21,
+  "signed_divisor_sieve_lab": 13
  }
 }

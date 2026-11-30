@@ -1,0 +1,310 @@
+================================================================================================================
+Wave 9B / tool 1 : one-sided Z(N;K*) Hardy-Littlewood-Chowla critical lab  x  F_q[t] -> Z transplant (v1.0.0)
+================================================================================================================
+
+[0] self-test: ALL OK
+
+[I1] exact decomposition  Z(N;K) = T1 + T2 - C(N) T_N(K)   (K = N^alpha)
+            N      K  alpha      Z (k-sum)     Z (linear)      T1+T2-C.T  T2 (d-form)        err
+        10000    100   0.50     -1694.5622     -1694.5622     -1694.5622   15922.5039    5.8e-11
+        10000    251   0.60     -3398.9321     -3398.9321     -3398.9321   14210.8853    2.2e-11
+        10000   1000   0.75     -8234.8065     -8234.8065     -8234.8065    9366.7477    1.5e-11
+        10000  10000   1.00    -17596.8536    -17596.8536    -17596.8536       0.0000    3.6e-12
+        20000    141   0.50     -3179.9077     -3179.9077     -3179.9077   32565.4156    8.7e-11
+        20000    380   0.60     -6242.7270     -6242.7270     -6242.7270   29506.0047    4.1e-11
+        20000   1681   0.75    -15536.2066    -15536.2066    -15536.2066   20216.2709    3.3e-11
+        20000  20000   1.00    -35754.1686    -35754.1686    -35754.1686       0.0000    1.2e-10
+        50000    223   0.50     -4141.4737     -4141.4737     -4141.4737   82738.7180    1.2e-10
+        50000    659   0.60    -10054.1322    -10054.1322    -10054.1322   76818.1178    3.5e-10
+        50000   3343   0.75    -31594.8473    -31594.8473    -31594.8473   55271.3262    1.5e-10
+        50000  50000   1.00    -86746.9433    -86746.9433    -86746.9433     117.0674    5.2e-10
+
+[I2] truncation scan: admissible excess a*(N;K) of the centred fluctuation T2 - E[T2]
+     window N in [100000, 100320) even (160 values);  E[T2] = window mean;  units of S(N) N
+     Z <= (1-eps) G  <=>  (T2 - E[T2]) / (S N) <= a*(N;K,eps)
+     alpha         K   <T2>/SN   <T1>/SN | inf a*(0) inf a*(.1) inf a*(.25) |     sup f     rms f   Linf/L2 |  fail(0)   margin |     slack    L2 exc   supf/a*
+      0.50       316    0.9406   -1.0008 |   -0.2034   -0.2286   -0.2664 |    0.4093    0.3195    1.2808 |        0   0.8882 |    0.1500   vacuous   vacuous
+      0.55       562    0.9113   -1.0008 |   -0.1594   -0.1846   -0.2224 |    0.3690    0.2970    1.2422 |        0   0.9285 |    0.1827   vacuous   vacuous
+      0.60       999    0.8701   -1.0008 |   -0.0974   -0.1226   -0.1604 |    0.3199    0.2674    1.1962 |        0   1.0078 |    0.2284   vacuous   vacuous
+      0.67      2154    0.7896   -1.0008 |    0.0237   -0.0015   -0.0393 |    0.2440    0.2160    1.1299 |        0   1.2059 |    0.3040   83.1858   10.3052
+      0.75      5623    0.6333   -1.0008 |    0.2590    0.2338    0.1960 |    0.1458    0.1361    1.0719 |        0   1.7092 |    0.4309    0.2760    0.5631
+      0.90     31622    0.1905   -1.0008 |    0.9166    0.9002    0.8624 |    0.0181    0.0175    1.0354 |        0   3.7637 |    0.8991    0.0004    0.0198
+      1.00    100000    0.0000   -1.0008 |    1.0053    1.0021    0.9973 |    0.0010    0.0004    2.3757 |        0   4.8123 |    1.0050    0.0000    0.0010
+     reading: a* is the constant c a one-sided theorem 'T2 - E[T2] <= c S N' may use; f is the
+     actual centred fluctuation (true mu); slack = min_N (a*(N) - f(N)) is the room of the true mu;
+     'L2 exc' = rms^2 / (inf a*)^2 = Chebyshev density of the failure set from a mean-square
+     bound alone; 'supf/a*' = factor by which the pointwise fluctuation still exceeds the
+     admissible constant.  inf a* < 0 at small alpha: the target couples the T2 fluctuation to
+     the fluctuation of the Goldbach sum |T1| (a* inherits it), so no constant-c T2-only
+     theorem exists there; alpha -> 1 makes T2 collapse (and the target becomes T1 itself).
+
+[I3] log-scale truncation K = sqrt(N) (log N)^c (Aoki K* = sqrt(N) L^12 is of this type)
+     window N in [10000, 10040) even;  for K > N the T2 slot is empty (boundary only) and the
+     whole burden sits on T1 (the negative Goldbach sum) and on the single coefficient C(N).
+            N     c         K           T1           T2     C.T_N(K)            Z       Z/G      T2/G
+        10000     0       100    -16781.04     15922.50       836.03     -1694.56   -0.4223    3.9682
+        10000     1       921    -16781.04      9740.19       820.80     -7861.65   -1.9593    2.4274
+        10000     2      8483    -16781.04        98.96       815.94    -17498.02   -4.3608    0.0247
+        10000     3     78131    -16781.04         0.00       815.13    -17596.17   -4.3853    0.0000
+        10002     0       100    -26138.69     22629.91      -363.02     -3145.75   -1.1616    8.3560
+        10002     1       921    -26138.69     12689.66      -368.02    -13081.01   -4.8301    4.6856
+        10002     2      8484    -26138.69       112.39      -367.92    -25658.37   -9.4743    0.0415
+        10002     3     78144    -26138.69         0.00      -367.86    -25770.82   -9.5158    0.0000
+        10004     0       100    -13164.07     12556.45       376.59      -984.21   -0.2878    3.6711
+        10004     1       921    -13164.07      8897.90       373.72     -4639.88   -1.3565    2.6014
+        10004     2      8485    -13164.07        95.16       371.87    -13440.78   -3.9296    0.0278
+        10004     3     78157    -13164.07         0.00       371.68    -13535.74   -3.9574    0.0000
+        10006     0       100    -12122.79     12672.86       616.10       -66.02   -0.0198    3.8047
+        10006     1       921    -12122.79      8918.14       597.75     -3802.39   -1.1416    2.6774
+        10006     2      8486    -12122.79        17.48       596.02    -12701.33   -3.8132    0.0052
+        10006     3     78170    -12122.79       -95.97       596.07    -12814.83   -3.8473   -0.0288
+        10008     0       100    -25746.06     22703.32       112.75     -3155.49   -1.1643    8.3769
+        10008     1       921    -25746.06     12745.48       114.87    -13115.45   -4.8392    4.7027
+        10008     2      8487    -25746.06       196.96       115.03    -25664.13   -9.4693    0.0727
+        10008     3     78183    -25746.06       103.78       115.02    -25757.30   -9.5037    0.0383
+        10010     0       100    -25331.05     19550.59        23.51     -5803.97   -1.3110    4.4162
+        10010     1       921    -25331.05     10227.51        24.87    -15128.41   -3.4173    2.3102
+        10010     2      8489    -25331.05       185.54        25.02    -25170.53   -5.6857    0.0419
+        10010     3     78196    -25331.05       103.78        25.00    -25252.27   -5.7041    0.0234
+
+[I4] M1' parity adversary across truncations (flip mu(p) on Goldbach primes p > D = N/K)
+            N alpha       D       Z*/G        Z/G   a**(M1')    T2*-T2    T1*/SN      C*/C    R_GRH  R_GRHsq      R_I
+       100000  0.50     316     7.6098    -0.1754    -1.4060   0.0e+00    0.9611 -302.8884    1.743    1.743    0.201
+       100000  0.60     100     7.3346    -0.4531    -1.3475   0.0e+00    0.9659 -310.0297        -        -        -
+       100000  0.75      17     6.3322    -1.5063    -1.1343   0.0e+00    0.9669 -300.5634        -        -        -
+       100002  0.50     316    18.0607    -1.0715    -1.3753   0.0e+00    0.9661   58.5019    1.172    1.172    0.141
+       100002  0.60     100    16.9485    -2.2847    -1.2856   0.0e+00    0.9707   57.2808        -        -        -
+       100002  0.75      17    13.4013    -5.7761    -0.9997   0.0e+00    0.9717   57.7713        -        -        -
+       100006  0.50     316     6.8692    -0.1023    -1.4748   0.0e+00    0.9977 1009.0633    1.346    1.346    0.184
+       100006  0.60     100     6.7066    -0.2815    -1.4339   0.0e+00    1.0022 1018.2985        -        -        -
+       100006  0.75      17     6.0094    -0.9901    -1.2588   0.0e+00    1.0029 1012.4955        -        -        -
+       100012  0.50     316     6.9943    -0.1537    -1.4699   0.0e+00    1.0033 -477.8397    1.456    1.456    0.197
+       100012  0.60     100     6.8214    -0.3533    -1.4275   0.0e+00    1.0075 -477.0348        -        -        -
+       100012  0.75      17     6.0037    -1.1991    -1.2270   0.0e+00    1.0100 -470.8002        -        -        -
+       100020  0.50     316    26.0048    -1.7289    -1.3819   0.0e+00    0.9824 -155.3764    0.653    0.653    0.093
+       100020  0.60     100    24.2887    -3.6103    -1.2870   0.0e+00    0.9866 -151.0759        -        -        -
+       100020  0.75      17    19.0800    -8.8355    -0.9992   0.0e+00    0.9874 -149.9605        -        -        -
+       100030  0.50     316     8.2741    -0.4042    -1.4077   0.0e+00    0.9941   36.6460    2.089    2.089    0.214
+       100030  0.60     100     7.8694    -0.8309    -1.3294   0.0e+00    0.9986   36.7171        -        -        -
+       100030  0.75      17     6.5760    -2.1715    -1.0791   0.0e+00    0.9995   35.8985        -        -        -
+       100042  0.50     316     6.9012    -0.0623    -1.4876   0.0e+00    0.9896   31.7177    1.291    1.291    0.182
+       100042  0.60     100     6.7792    -0.2026    -1.4569   0.0e+00    0.9923   31.6807        -        -        -
+       100042  0.75      17     6.1020    -0.8938    -1.2861   0.0e+00    0.9943   31.5555        -        -        -
+       100056  0.50     316    16.0302    -0.8773    -1.4168   0.0e+00    0.9923  -40.5563    1.141    1.141    0.159
+       100056  0.60     100    15.0051    -1.8492    -1.3201   0.0e+00    0.9963  -41.0196        -        -        -
+       100056  0.75      17    12.0639    -4.7486    -1.0429   0.0e+00    0.9972  -41.3232        -        -        -
+     reading: T2* - T2 = 0 exactly (flipped primes are > D, outside the small-divisor slot);
+     the whole violation sits in T1 (which the definition mu(p) = -1 makes minimal) and in C(N).
+     R_GRH / R_I (and their squarefree-modulus restrictions) stay O(1): no linear information sees it.
+
+[I5] parity price of the markers on the Omega = 2 band (weight on pq / weight on a prime > R)
+     switching-sieve budget needs price <= sigma_2* = 357500000/14515587609 = 0.024629
+     marker        R |    l2 bal.     signed     neg |  l2 unbal.     signed
+     gpy1          8 |     0.4950     0.4165   0.000 |     0.6830     0.6430
+     gpy1         16 |     0.5762     0.5365   0.000 |     0.6651     0.6199
+     gpy1         32 |     0.6154     0.5682   0.000 |     0.7282     0.6827
+     gpy1         64 |     0.6684     0.6411   0.000 |     0.7501     0.7096
+     gpy2          8 |     0.7646     0.7433   0.000 |     0.8375     0.8196
+     gpy2         16 |     0.8621     0.8557   0.000 |     0.8223     0.7974
+     gpy2         32 |     0.8614     0.8523   0.000 |     0.8599     0.8351
+     gpy2         64 |     0.9057     0.9020   0.000 |     0.8792     0.8566
+     mobius        8 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     mobius       16 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     mobius       32 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     mobius       64 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     liouville     8 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     liouville    16 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     liouville    32 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     liouville    64 |     1.0000    -1.0000   1.000 |     0.0000     0.0000
+     abs1          8 |     1.6060     1.5835   0.000 |     1.3764     1.3570
+     abs1         16 |     1.4786     1.4635   0.000 |     1.4010     1.3801
+     abs1         32 |     1.4512     1.4318   0.000 |     1.3414     1.3173
+     abs1         64 |     1.3720     1.3589   0.000 |     1.3131     1.2904
+     reading: identical to Wave 8C table [1] (same marker definitions); no marker reaches the
+     budget: best l2 price 0.668 (gpy1, R = 64) vs 0.0246, a factor 27.
+
+[I6] signed markers substituted into the two slots of T2  (alpha = 0.60, window N in [100000, 100120) even)
+     d-slot: small divisors d < m'/K < N/K (level R = D = N//K);  k-slot: cofactors k in (K, N/d)
+     (k-slot marker level R2 = sqrt(N) = 316).  Units of S(N) N;  eps = 0.
+     tau = slack of the marker form at the one-sided target (tau <= 0: the marker main term
+     exceeds E[T2], the L2 route is vacuous);  cheb = rms^2 / tau^2 (L2 bound on the failure density)
+     config                    <B>/SN    rms(B) max|B-<B>|   Linf/L2  a*(mean)    tau/SN     cheb   fail
+     true (mu | mu^2)          0.8700    0.2675    0.5573    2.0834    0.2061    0.2912   1.6298      0
+     gpy1 on d-slot            5.0024    1.1606    2.2745    1.9598    0.2061   -3.8412  vacuous     60
+     gpy1 on k-slot            1.8643    1.4511    3.5313    2.4335    0.2061   -0.7031 163.7982     32
+     gpy1 on both             11.3360    7.0394   16.4285    2.3338    0.2061  -10.1748  vacuous     60
+     abs1 on d-slot            0.6621    0.0085    0.0198    2.3379    0.2061    0.4991   0.0008      0
+     liouville on d-slot       8.5517    2.2194    4.6997    2.1176    0.2061   -7.3905  vacuous     60
+     reading: <B>/SN is the main term of the substituted form; rms the mean-square fluctuation,
+     max the pointwise one.  For the true weights B = T2 identically.  A signed d-slot marker
+     changes the main term (the log(k/K) weight is not matched by sum lam_d/d = 1), so the
+     equal-main-term comparison is the column tau: only markers with tau > 0 admit an L2 route.
+
+     M1' flips inside the substituted form (same window):
+     flip                           mean shift/SN rms shift/SN max shift/SN pointwise/L2
+     k-slot flip (D,R2], gpy1             9.7627       5.7218      22.8284       3.9897
+     d-slot half flip (D/2,D]             0.0006       0.0007       0.0030       4.1591
+     d-slot full flip (2,D]               0.6680       0.9109       3.1014       3.4047
+     reading: as in Wave 8C [4], a flip of the marker on the Goldbach primes is nearly invisible in
+     the mean square and fatal pointwise (pointwise/L2 ~ 3-10, growing with N).
+
+[I7] Wave 8C two-slot signed weight W(n) = sum_{m<n} w(m) w(n-m) on n in [100000, 100160]
+     marker        R      rho_2    Linf/L2 rmsE/meanA     mean W       cheb    exc
+     gpy1         16     0.0757     2.3651     2.1992 175369380073.1   4.76e-08      0
+     gpy1         32     0.0901     2.1383     4.2000 191890077028.0    1.8e-07      0
+     gpy1         64     0.0860     2.2700     7.0978 200883343569.3    5.3e-07      0
+     gpy2         16     0.0269     2.1551     0.5405 2552510610913628160.0   2.47e-09      0
+     gpy2         32     0.0502     2.1840     1.0852 4786029848282347520.0   1.03e-08      0
+     gpy2         64     0.0644     2.3117     1.7639 7856279510606817280.0   2.76e-08      0
+     mobius       16     0.2567     3.2072    89.7471     2967.6   9.99e-06     39
+     mobius       32     0.3447     2.4675   321.4713     1574.1    0.00248     38
+     mobius       64     0.5038     2.6024 -54813.0334      -20.5    0.00267     54
+     abs1         16    49.3487     1.5993     3.0724 3502501296286.2   7.43e-08      0
+     abs1         32   128.4602     1.8754     4.6187 7647277323583.6   1.64e-07      0
+     abs1         64   306.0441     2.0910     7.1489 14695420829732.6   3.84e-07      0
+     reading: rho_2 < 1 for signed markers (GPY) and >> 1 for the unsigned twin -- the mean-square
+     advantage of signs; but L-infinity / L2 grows with R and the relative remainder rms E / mean A
+     is the same for gpy1 and abs1 (signs buy the main term and rho_2 < 1, not a relative exponent).
+
+     M1' flip on the two-slot marker (Goldbach primes p in (D, R]) -- same window:
+     marker        R    D    mean dW/W     rms dW/W     max dW/W pointwise/L2
+     gpy1         32    4       0.3012       0.4204       1.6872       4.0135
+     gpy1         64    8       0.1815       0.1853       0.6613       3.5686
+     mobius       32    4       0.6900       1.3555      25.6792      18.9451
+     mobius       64    8       1.3095       1.4036      36.1053      25.7231
+     reading: identical mechanism to [I6]: L2-invisible, L-infinity fatal; the pointwise/L2 ratio
+     grows like log n (Wave 8C: 4.82 at n ~ 1.2e4 -> 5.62 at n ~ 4.9e4).
+
+[I8] finite checklist for a candidate one-sided HLC theorem  Z(N;K*) <= (1-eps) G(N)
+     (every line is a quantity a conditional theorem must dominate; measured on the finite windows above)
+     H1   calibration  E[T2] / (S N) at alpha = 1/2      0.9406                 = 1 (theory) up to O(1/log) INFO
+     H2   admissible constant inf a* at alpha = 1/2      -0.2664                c > 0 needed for a T2-only theorem FAIL (negative)
+     H3   admissible constant inf a* at alpha = 3/4      0.1960                 c > 0                      PASS
+     H4   sup f / inf a* at alpha = 3/4 (true mu)        0.5631                 <= 1                       PASS
+     H5   L2 exceptional density rms^2/a*^2 at alpha = 3/4 0.2760                 -> 0 for an exceptional-set route WEAK
+     H6   Linf/L2 of the centred T2 at alpha = 1/2       1.2808                 O(1) for L2 => pointwise   INFO
+     H7   best Omega = 2 parity price over all markers (R = 64) 0.6684                 <= sigma_2* = 0.0246       FAIL (x27)
+     H8   M1': min Z*/G  /  max |T2* - T2|               6.004 / 0.0e+00        Z*/G <= 1 for consistency  FAIL (adversary)
+     H9   M1': max R_GRH (all and squarefree moduli)     2.089                  O(1)                       PASS (blind)
+     H10  marker 'gpy1 on d-slot': slack tau / (S N)     -3.8412                > 0 for an L2 route        FAIL (vacuous)
+     H10  marker 'gpy1 on k-slot': slack tau / (S N)     -0.7031                > 0 for an L2 route        FAIL (vacuous)
+     H10  marker 'abs1 on d-slot': slack tau / (S N)     0.4991                 > 0 for an L2 route        PASS
+     H11  two-slot gpy1@32: rho_2  /  Linf/L2            0.0901 / 2.138         rho_2 < 1 and Linf/L2 = O(1) PARTIAL
+     verdict: the finite data are consistent with a one-sided theorem only for alpha >= ~3/4 (H2-H4);
+     at the Type-II critical truncation alpha = 1/2 the admissible constant is negative because a*
+     inherits the fluctuation of the Goldbach sum |T1|; no marker reaches the parity budget (H7);
+     M1' defeats every linear invariant while leaving T2 untouched (H8-H9); and the determinant
+     route of Lichtman needs a small right-hand side (H12-H13).
+
+----------------------------------------------------------------------------------------------------------------
+[F1] determinant fibres det(v, v') = t:  the Lichtman slice |t| << S  vs  the hyperbolic slice t = N
+     Z: box x in [40,80), y in [40,80), primitive vectors: 986;  S = 6, N = 800
+       per v:  mean #{v' : |det| <= S} = 4.396 (max 13)   [Lichtman bound: O(RS), R = 1]
+                mean #{v' : det = N}   = 0.152 (max 1)
+       slope spread |sigma' - sigma| = |det| / (x x'):  small slice max 3.40e-03 ;  slice det = N max 0.500
+       => the slice det = N moves the slope by O(1) in one step: the near-diagonal property
+          |sigma' - sigma| << 1/(S M^2) of Lichtman's Lemma 9.5 is lost (x x' ~ N here).
+       reachable from one vertex, edges |det| <= S : after 1,2,3 steps = [9, 16, 23]   (Lichtman: << R S = 18)
+       reachable from one vertex, edges det = N   : after 1,2,3 steps = [2, 2, 2]   (Lichtman: << R S = 18)
+     F_q[t]: same determinant form, x, x' monic of degree a, a'; deg y < b, deg y' < b'
+       total fibre sizes by deg t (t = 0 listed as deg -1):
+         q   a  a' b=b' | deg t : fibre sizes
+         3   1   1   2 | -1: [45]  0: [18]  1: [27]  2: [18, 27, 36]
+       fixed primitive pair (x, x') = (t^1, t^1 + ...): fibre over t != 0 by degree: 0: [3]  1: [3]  2: [3]
+         3   1   1   3 | -1: [135]  0: [54]  1: [81]  2: [54, 81, 108]  3: [54, 81, 108, 135]
+       fixed primitive pair (x, x') = (t^1, t^1 + ...): fibre over t != 0 by degree: 0: [9]  1: [9]  2: [9]  3: [9]
+         3   2   2   2 | -1: [189]  0: [54]  1: [72]  2: [63, 81, 99]  3: [54, 81, 108, 135]
+       fixed primitive pair (x, x') = (t^2, t^2 + ...): fibre over t != 0 by degree: 0: [3]  1: [3]  2: [3]
+         5   1   1   2 | -1: [225]  0: [100]  1: [125]  2: [100, 125, 150]
+       fixed primitive pair (x, x') = (t^1, t^1 + ...): fibre over t != 0 by degree: 0: [5]  1: [5]  2: [5]
+       => over F_q[t] the fibre over a fixed primitive pair is an F_q-linear coset of the kernel
+          {(k x', k x)}: its size is the same for every nonzero t of a given degree -- there is no
+          'size' of the right-hand side, only its degree.  (The total fibre varies with deg t only
+          through the degenerate pairs x = x' with x | t.)  Over Z the fibre is v0' + Z v and the
+          number of lattice points in the box is governed by |t| / (x x'), i.e. by the size of t.
+
+[F2] the minor-arc geometric-sum test (Lichtman eq. (2.14) vs the hyperbolic slice)
+     Lichtman: phase e(theta (bmn - ars + b - a)); the cofactor sum sum_{b ~ Y} W(k,b) e(theta b) is a
+     short geometric sum of frequency theta, small on the minor arcs at scale Y (Vinogradov).
+     Hyperbolic slice bmn - ars = N: phase e(theta (bmn - ars - N)); the cofactor b enters only
+     through theta b (mn), frequency theta * mn with mn ~ x: the large values sit on arcs around
+     j / (q mn), which the major-arc definition at scale Y does not exclude.
+          Y    Q0       m |  mean|S_b|^2/Y mean|S_bm|^2/Y      ratio     minor meas   Parseval
+         24     2    1009 |         0.0460         2.9908       65.1         0.3331        3.0
+         24     2   10007 |         0.0460         2.5798       56.1         0.3331        3.0
+         24     2  100003 |         0.0460         2.9265       63.7         0.3331        3.0
+         48     2    1009 |         0.0345         2.9774       86.4         0.6665        3.0
+         48     2   10007 |         0.0345         2.5770       74.8         0.6665        3.0
+         48     2  100003 |         0.0345         3.0008       87.1         0.6665        3.0
+         96     2    1009 |         0.0297         3.0156      101.5         0.8331        3.0
+         96     2   10007 |         0.0297         3.0863      103.9         0.8331        3.0
+         96     2  100003 |         0.0297         2.4033       80.9         0.8331        3.0
+     reading: on the minor arcs the Lichtman cofactor sum is small (mean |S|^2 / Y << 1, a saving of
+     ~1/60-1/100 over the Parseval value 3), the hyperbolic-slice cofactor sum is not (it sits at the
+     Parseval value 3 = no saving at all): the estimate (2.14) is lost for the slice det = N.
+
+[F3] Fourier profile of the two kernels (S = 60, Q0 = 2, grid 4096)
+     H_L(t) = psi(t/S) * mean over the minor arcs of e(theta t):  support 479 values of t,
+          ||H_L||_1 = 2.7490, ||H_L||_2 = 0.8537, |sum_t H_L| / ||H_L||_1 = 0.0000, H_L(0) = 0.7319 (minor-arc measure 0.7319)
+          mean |H_L-hat| on the major arcs 0.0112, on the minor arcs 0.9979
+     H_G(t) = 1_{t = N}:  support 1 value of t, ||H_G||_1 = 1, ||H_G||_2 = 1, |H_G-hat(theta)| = 1 everywhere
+     reading: the minor-arc kernel is band-limited (its Fourier transform vanishes on the major
+     arcs) and spreads the determinant constraint over O(S) values of t with an oscillating profile;
+     the hyperbolic slice is a single value of t with flat Fourier transform.  Splitting
+     1_{det = N} into major + minor arcs gives H^min = 1_{det = N} - |M|: the relaxation is empty.
+
+[F4] the squarefree shift on Z: Sawin's theorem gives level of distribution -> 1 for mu / Lambda in
+     squarefree progressions over F_q[t].  On Z the same restriction does not separate M1' from mu.
+            N model |    R_GRH  R_GRHsq      R_I    R_Isq | EH(Q=sqrt)       EHsq       Z*/G        Z/G
+       100000    mu |    0.166    0.166    0.020    0.015 |     0.1908     0.1196    -0.1754    -0.1754
+       100000   M1' |    1.743    1.743    0.201    0.148 |     0.4253     0.2604     7.6098    -0.1754
+       100002    mu |    0.167    0.167    0.020    0.015 |     0.1907     0.1195    -1.0715    -1.0715
+       100002   M1' |    1.172    1.172    0.141    0.123 |     0.4353     0.2805    18.0607    -1.0715
+       100006    mu |    0.167    0.167    0.020    0.015 |     0.1908     0.1196    -0.1023    -0.1023
+       100006   M1' |    1.346    1.346    0.184    0.145 |     0.3940     0.2417     6.8692    -0.1023
+     reading: every linear invariant -- including its restriction to squarefree moduli -- is O(1)
+     for M1' exactly as for mu, while Z*/G >> 1.  The squarefree shift is a theorem over F_q[t]
+     (where it is proved by l-adic sheaves on the discriminant complement) and is not available on Z.
+
+[F5] Frobenius mimicry: over F_q[t], mu(r + s^p) = eps_r (s + h_r / r') on every derivative class
+     (the sign of mu is the sign of the Frobenius permutation = chi_2 of the discriminant).
+       q    d classes ok classes bad undetermined     points    agreement
+       3    2          3          0          0          9       1.0000
+       3    3          8          0          0         24       1.0000
+       3    4          9          0          0         81       1.0000
+       3    5         27          0          0        243       1.0000
+       5    2          5          0          0         25       1.0000
+       5    3         25          0          0        125       1.0000
+       5    4        125          0          0        625       1.0000
+     the same test on Z: the derivative-fixed family is {r + c} (ker d/dx on Z[x] is 1-dimensional);
+     is mu(r + c) = eps (c + h / D) (Jacobi symbol) for some odd D, shift h and sign eps?
+            C   Dmax best agree                  (D, h, eps)
+         2000    200     0.5618                  (163, 0, 1)
+     chance level for C = 2000 and 40000 (D,h) pairs: ~0.5 + sqrt(2 log(4 Dmax^2) / C) = 0.609
+     reading: over F_q[t] the mimicry is exact (agreement 1.000 on every non-p-th-power class);
+     on Z the best Jacobi-symbol fit over all D <= 200 is at chance level.  For the Goldbach slice
+     f = N - x the discriminant is 1: chi_2(disc) is constant, the Stickelberger identity carries
+     no information, and the Weil bound (deg r' - 1) sqrt(p) is vacuous (deg r' = 0).
+
+[F6] hyperbolic trace sums: complete (Weil) vs incomplete (the B13 regime)
+     Kloosterman sum S(a,b) = sum_{u != 0} psi(a u + b/u) and the bilinear Kloosterman-fraction form
+     B(alpha,beta) = sum_{m,n} alpha_m beta_n psi(m n^{-1})  over a box.
+     F_q[t], complete sums over F_q[t]/P (P irreducible of degree n): Weil, for every (a, b):
+       q   n    q^n | |S(a,b)| for (a,b) = (1,1), (1,2), (2,1), (1,t), (t,t)   [2 sqrt(q^n)]
+       3   5    243 | 31.000  2.000  2.000  16.000  7.000   [31.18]
+       5   4    625 | 47.103  49.777  49.777  20.472  22.382   [50.00]
+       3   6    729 | 10.000  46.000  46.000  13.000  31.000   [54.00]
+     Z, prime modulus q: the complete Kloosterman sum is square-root (Weil), but the incomplete
+     bilinear form over the box m, n in [M, 2M), M = sqrt(q), has no uniform bound: its supremum
+     over unit-modulus weights is the trivial bound M N (alternating maximisation below).
+          q      M | |S_c(1,1)|  2 sqrt(q) |     unit wts     adv. wts       mu wts     adv/(MN)
+        251     15 |     11.261     31.686 |       15.044       84.859       12.822       0.3772
+       1009     31 |     20.256     63.530 |       31.237      249.125       34.561       0.2592
+     reading: over F_q[t] every sum produced by the determinant / Kloosterman decoupling is complete,
+     so Weil gives square-root cancellation uniformly in the modulus and the right-hand side.  Over Z
+     the same decoupling gives incomplete sums over boxes of side << modulus: for adversarial unit
+     weights the bilinear form reaches a constant fraction of the trivial bound, and for the sieve
+     weights mu / Lambda at the critical index (M N ~ q) the ledger of Waves 7A/8C shows that no
+     known bound beats the trivial one (index saturation |theta| A = MN: 0 of 3,066 cells opened).
+
+================================================================================================================

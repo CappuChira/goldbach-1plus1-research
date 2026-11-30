@@ -67,7 +67,7 @@ from math import gcd, isqrt, log
 from operator import add
 
 SCALE = 1 << 10
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 # ---------------------------------------------------------------------------
@@ -191,12 +191,16 @@ def marker_price(lam, R, mu, isp, primes):
                 else:
                     if q > R or p * q <= R:
                         continue
-                # divisors of pq that are <= R
+                # divisors of pq that are <= R  (for p == q the divisor p occurs once, not twice)
                 w = lam[1]
-                if p <= R:
-                    w += lam[p]
-                if q <= R:
-                    w += lam[q]
+                if p == q:
+                    if p <= R:
+                        w += lam[p]
+                else:
+                    if p <= R:
+                        w += lam[p]
+                    if q <= R:
+                        w += lam[q]
                 if p * q <= R:
                     w += lam[p * q]
                 s2 += w * w
@@ -790,7 +794,7 @@ def exp_m1prime(mu, isp, primes, R, n0, n1, D, out, header=True):
     return res
 
 
-def exp_auditor(prices, out, tools_dir):
+def exp_auditor(prices, out, tools_dir, trap_value="-1"):
     out.append("")
     out.append("[5] parity_auditor.py hook: the measured Omega = 2 price in the FSS switching-sieve budget")
     try:
@@ -805,7 +809,7 @@ def exp_auditor(prices, out, tools_dir):
                       ("perfect Type-II (1)", {"mode": "const", "value": "1"}),
                       ("signed marker price (gpy1)", {"mode": "const",
                                                       "value": str(Fr(prices).limit_denominator(10 ** 6))}),
-                      ("TRAP: negative price", {"mode": "const", "value": "-1"})):
+                      ("TRAP: negative price", {"mode": "const", "value": str(trap_value)})):
         cfg = dict(base)
         cfg["sigma2"] = s2
         rep = PA.audit(cfg)
@@ -813,9 +817,9 @@ def exp_auditor(prices, out, tools_dir):
         res[label] = rep
         out.append("    %-28s sigma2* = %s ; balance = %s ; %s" %
                    (label, rep.get("sigma2_star"), rep.get("balance", "n/a"), rep.get("verdict")))
-    out.append("    The TRAP line feeds the *signed* Omega = 2 price of the pure Moebius marker (w(pq) = -1 on the")
+    out.append("    The TRAP line feeds the *signed* Omega = 2 price of the pure Moebius marker (w(pq) < 0 on the")
     out.append("    balanced band) into the truncated FSS model, which only tracks Omega <= 2: the balance turns")
-    out.append("    positive.  That is an artefact of the truncation -- the same marker prices Omega = 3 at -2, so the")
+    out.append("    positive.  That is an artefact of the truncation -- the same marker prices Omega = 3 negatively, so the")
     out.append("    (3,3) pairs enter with +4 (section [1c]); no admissible cone can use a negative Omega = 2 price.")
     return res
 
@@ -1003,7 +1007,9 @@ def report(tools_dir, lean_path=None, lean_check=False, quick=False):
     out.append("    5.54).  (The Moebius marker has no main term, A -> 0, so its relative numbers are not")
     out.append("    meaningful; gpy1 is the marker to read.)")
     price = res["price"]["gpy1@64"]["balanced"]["price_l2"]
-    res["auditor"] = exp_auditor(price, out, tools_dir)
+    mob_signed = res["price"]["mobius@64"]["balanced"]["price_signed"]
+    res["auditor"] = exp_auditor(price, out, tools_dir,
+                                 trap_value=Fr(mob_signed).limit_denominator(10 ** 6))
     out.append("")
     out.append("[6] Lean 4 `decide` certificate prototype (marker mobius, R = 8, n <= 48)")
     if lean_path:

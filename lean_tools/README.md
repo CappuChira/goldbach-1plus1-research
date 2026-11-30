@@ -1,15 +1,16 @@
-# `research_hub/lean_tools` — 四套零 Mathlib 原创 Lean 4 工具库（总装）
+# `research_hub/lean_tools` — 五套零 Mathlib 原创 Lean 4 工具库（总装）
 
-> Wave 7C 总装（2026-11-30）。本目录是本项目「次目标：发明新数学工具」的**可执行载体**：
-> 四套**零 Mathlib、零 `sorry`、零自定义 `axiom`、零 `native_decide`、仅标准三公理**的
-> 原创 Lean 4 库，外加一套一键回归脚本 `verify_all.py` 与一条 `cel_swar` 极限压测记录。
+> Wave 7C 总装（2026-11-30），Wave 9C 扩编。本目录是本项目「次目标：发明新数学工具」的**可执行载体**：
+> 五套**零 Mathlib、零 `sorry`、零自定义 `axiom`、零 `native_decide`、仅标准三公理**的
+> 原创 Lean 4 库，外加一套一键回归脚本 `verify_all.py`（库 + 审计仪 + 研究工具自检）与一条
+> `cel_swar` 极限压测记录。
 > 面向人类数学家的总说明见 `../WHITEPAPER_1PLUS1_AND_TOOLS_V1.md`。
 
 ## 0. 一分钟上手
 
 ```powershell
 cd D:\hajimi\research_hub\lean_tools
-python -I verify_all.py             # 全套回归：4 个工程 × (扫描 / lake build / 公理审计 / 负向测试) + 审计仪自检
+python -I verify_all.py             # 全套回归：5 个工程 × (扫描 / lake build / 公理审计 / 负向测试) + 审计仪 + 2 个研究工具自检
 python -I verify_all.py --stress    # 追加 cel_swar P=65536 内核压测（已有记录则跳过）
 python -I stress_cel_swar.py --Ps 4096,8192,16384,32768,65536   # 重跑整条扩展曲线
 ```
@@ -17,7 +18,7 @@ python -I stress_cel_swar.py --Ps 4096,8192,16384,32768,65536   # 重跑整条�
 `verify_all.py` 退出码 `0` ⇔ 全部检查通过；逐项结果写入 `verify_log.txt` / `verify_report.json`。
 纯标准库（无 numpy / matplotlib / psutil）；Windows 下 `LEAN_NUM_THREADS=4`、`shell=False` 直接调 `lake` / `lean`。
 
-## 1. 四套库一览
+## 1. 五套库一览
 
 | 库 | Wave | 形式化的数学内容 | `#print axioms` 条目 | `lake build` jobs | 负向测试 | 外部依赖 |
 |---|---|---|---|---|---|---|
@@ -25,13 +26,16 @@ python -I stress_cel_swar.py --Ps 4096,8192,16384,32768,65536   # 重跑整条�
 | **`fejer3_bridge/`** | 5B | **Fejér-3 普适圆盘** SOS 证书 `\|F₃(θ)−1/5\|² ≤ (4/5)²`（多项式反射层）+ **二进制桥梁放大器**（把 ≤ 4·10¹⁸ 的核验放大到 `[2K+4, (2^{K+1}−2)·2⁶¹+4·10¹⁸]`） | 10 | 11 | 4 | 无 |
 | **`cel_swar/`** | 6A | **位掩码（SWAR）素数证书**：用 P 位 `Nat` 掩码 + 字并行 `Nat.land/lor` 在内核里完成**完备性**校验，`sieve_sound` 证 `mask.testBit n ↔ PrimeN n`；CEL 包络格 | 25 | 17 | 4（+3 条朴素基线） | 无 |
 | **`clpf_floor/`** | 6C | **CLPF 系数级奇偶地板**的有限模型：`(ℤ/2)^d` 上 Walsh 三角多项式的 Parseval 恒等式、地板 `sup\|D\| ≥ ‖c‖₂`、正密度地板、频率重复时地板消失（`dup_cancel`） | 7 | 9 | 3 | 无 |
+| **`signed_sieve_cert/`** | 9C | **双槽带符号标记除数筛**：精确拟多项式分解 `L·W(n) = n·Aint(n) − Eint(n)`（4 个标记）、平衡 `Ω=2` 带价格矩阵 vs K2 阈值 `σ₂*`、M1′ 翻转的均方隐形 vs 逐点过冲；构造性 `slot_flip` / `two_flip` / `flip_energy` | 69 | 19 | 5 | 无 |
 
-四套库的 `lean-toolchain` 均为 `leanprover/lean4:v4.36.0`，`lake-manifest.json` 的 `packages` 均为空
+五套库的 `lean-toolchain` 均为 `leanprover/lean4:v4.36.0`，`lake-manifest.json` 的 `packages` 均为空
 （**没有任何外部包，更没有 Mathlib**），`defaultTargets` 均为「库 + `AxiomsCheck`」。
 
 ## 2. 共同不变量（每套库都必须保持）
 
-1. **零 Mathlib**：只用 Lean 4 核心（`Nat` / `Int` / `Rat` / `List` / `Poly` 反射等）。
+1. **零 Mathlib**：只用 Lean 4 核心（`Nat` / `Int` / `Rat` / `List` / `Poly` 反射等）。注意核心 Lean 4.36
+   **没有** `Nat.Prime` / `Real` / `ring`，素性、对数与环恒等式都要自建（`signed_sieve_cert` 的
+   `isPrime` / `logFuel` / `mul_sub_two` 即是）。
 2. **零 `sorry` / `admit` / 自定义 `axiom` / `native_decide` / `unsafe` / `opaque` / `extern` /
    `implemented_by` / `ofReduceBool` / `debug.skipKernelTC`**：`verify_all.py` 的 `[scan]` 步骤
    剥离注释与字符串后按词扫描全部库文件。
@@ -57,8 +61,11 @@ python -I stress_cel_swar.py --Ps 4096,8192,16384,32768,65536   # 重跑整条�
 | 审计仪 `[all]` | `--all --json` | 退出码 0；每个 LP 算例 `certificate_checked = True`；verdict / `c*` / LP 最优值 / 奇偶缺口与基线一致 |
 | 审计仪 `[emit]` | 逐算例 `--emit-lean` 后与 `parity_nogo/certs/<case>.lean` **逐字节**比较 | 8/8 完全一致 |
 | 审计仪 `[lean]` | 走审计仪自带的 `--lean-check`（`lake env lean`） | `lean exit code: 0` |
+| 工具 `[selftest]` | `tools/signed_divisor_sieve_lab.py --selftest` | 退出码 0、13/13 |
+| 工具 `[selftest]` | `tools/kloosterman_fraction_budget.py --selftest` | 退出码 0、21/21 |
+| 工具 `[pycheck]` | `signed_sieve_cert/tools/emit_markers.py --check` | 退出码 0（Python 侧复算全部 `decide` 见证） |
 
-可选开关：`--only <name[,name]>`、`--no-clean`（保留 `.lake/build`）、`--no-auditor`、
+可选开关：`--only <name[,name]>`、`--no-clean`（保留 `.lake/build`）、`--no-auditor`、`--no-tools`、
 `--naive`（追加 `cel_swar` 的朴素 `List.contains` 基线，耗时约 15 分钟）、
 `--stress`（追加 P=65536 压测）、`--update-baseline`（重写基线）。
 
@@ -115,6 +122,26 @@ python -I stress_cel_swar.py --Ps 4096,8192,16384,32768,65536   # 重跑整条�
   **不能处处小** `no_small`。
 * 负向测试（Wave 7C 新增）：`BadParsevalDup`（去掉频率互异）、`BadSupFloorDup`（去掉 `NodupMask` 的地板）、
   `BadNoSmallDup`（去掉 `NodupMask` 的「不能处处小」）——三者都以 `[(m,1),(m,−1)]` 为反例。
+
+### 4.5 `signed_sieve_cert` — 双槽带符号标记除数筛（Wave 9C）
+
+* `SignedSieve/Sum.lean`：有限整数和 `sumMap` 的代数规则（加 / 减 / 常数因子 / append / reverse / map /
+  双重和交换 / 区间反射 `m ↦ n−m` / 单点指示子）与核心恒等式 `(a−2b)(c−2d) = ac − 2(ad+bc) + 4bd`。
+* `SignedSieve/Defs.lean`：标记表（Möbius / Liouville / GPY-1 / GPY-2 / 无符号孪生 / **机器定义的二进制
+  GPY** `μ(d)·Nat.log 2 (8^1024/d^1024)`）、`slot`、`two`、`rho`、`Aint`、`Eint`、M1′ 翻转；
+  **构造性引理**（对一切 `n`、一切无重复翻转表）：`slot_flip`、`two_flip`、`flip_energy`、`flipLam_natAbs`。
+* `SignedSieve/Identity.lean`（T1）：`pair_count`（逐对格点余项）、`two_slot_expansion`（双重和展开）、
+  `two_slot_identity_{mobius,liouville,gpy1,dyadic}`（`1 ≤ n ≤ 48`）、`Aint_periodic` / `Eint_periodic`、
+  `two_slot_negative`（`W(16) = −2`、`W(22) = −1`、`W(46) = −3`；48 个值中 17 个为负）。
+* `SignedSieve/Price.lean`（T2）：核内重算平衡 `Ω=2` 带（8 个乘积），6 个标记的 ℓ² 价格全部
+  `> σ₂* = 357500000/14515587609`、`> 23·σ₂*`、`> 575/1000`；带符号价格符号；Ω=3 价格也为负（TRAP）。
+* `SignedSieve/M1Prime.lean`（T3）：`W(22) = −1 → W*(22) = 19`；GPY-1 偶数窗口 `Σ shift·100 < 85·Σ W`
+  （均方隐形）而 `n = 16` 处 `W* − W > 2·W`（逐点过冲）、逐点/L² `> 2.38`；构造性 `two_flip` 的实例。
+* `SignedSieve/Cert.lean`：标记表 = 从零计算的 `mu` / `(−1)^Ω`、无符号孪生 = `|GPY-1|`、二进制 GPY 表
+  = 其整数定义、`L = lcm(1..8)`、素性检验。
+* 负向测试：`BadSignedNonneg`（权逐点非负）、`BadPriceBelowSigma`（价格 `≤ σ₂*`）、`BadM1PrimeL2`
+  （过冲被均方控制）、`BadIdentityAtZero`（`n = 0`）、`BadMarkerTampered`（篡改标记表）。
+* 复现：`LEAN_NUM_THREADS=4 lake build`（19 jobs ≈ 92 s）；`python -I tools/emit_markers.py --check`。
 
 ## 5. `cel_swar` 压测：P = 65536（含完备性内核复核）
 
@@ -208,7 +235,8 @@ lean_tools/
 ├── parity_nogo/              Wave 4B  Lean 库 + certs/（8 份 LP 证书）+ Negative/
 ├── fejer3_bridge/            Wave 5B  Lean 库 + Negative/
 ├── cel_swar/                 Wave 6A  Lean 库 + Negative/ + tools/ + Stress/（压测证书与记录）
-└── clpf_floor/               Wave 6C  Lean 库 + Negative/
+├── clpf_floor/               Wave 6C  Lean 库 + Negative/
+└── signed_sieve_cert/        Wave 9C  Lean 库 + Negative/ + tools/（标记表来源与 Python 复算）
 ```
 
 ## 8. 工程红线（Windows）
@@ -223,10 +251,13 @@ lean_tools/
 
 ## 9. 已知限制
 
-* 四套库都是**有限/离散模型**上的精确陈述：它们证明的是「某个有限组合恒等式 / 某个有理不等式 /
+* 五套库都是**有限/离散模型**上的精确陈述：它们证明的是「某个有限组合恒等式 / 某个有理不等式 /
   某个具体筛锥的 No-Go」，不是任何关于全体偶数的解析命题。连续版本（例如 CLPF 的
   `mean|D|² = 2Σ|c_j|²`）只以「连续类比」的形式出现在文档中。
 * `parity_auditor.py` 的解析链（从论文参数到有限格模型）**未形式化**：Lean 侧只核验
   「给定 LP 数据与见证，最优值恰为 φ，且奇偶不等式成立」。
+* `signed_sieve_cert` 的 GPY-1 / GPY-2 标记表由 `tools/signed_divisor_sieve_lab.py` 发射（含 `log`，
+  核内无法复算）；`Cert.lean` 只核验其符号模式与无符号孪生关系，另给一个**完全机器定义**的二进制
+  GPY 标记 `lamD` 作为可核验替代。
 * `cel_swar` 的包络尾项使用 Rosser–Schoenfeld 型 Mertens 上界，发射时以 `decimal` 向外取整；
   它是**数值上严谨**的上界，但其解析证明在文献中，不在本库内。

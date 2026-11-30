@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Wave 9B HLC Z lab preview">
+<style>.viz{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--crit:#dc3c3d;}@media (prefers-color-scheme: dark){.viz{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--crit:#dc3c3d;}}</style>
+<g class="viz">
+<rect x="0" y="0" width="980" height="660" fill="var(--surface)"/>
+<text x="28" y="34" font-size="17" font-weight="600" fill="var(--ink)">Wave 9B &#183; one-sided Z(N;K*) HLC critical lab</text>
+<text x="28" y="54" font-size="12" fill="var(--ink2)">admissible excess of the centred T2 fluctuation vs truncation &#183; parity price of signed markers &#183; determinant obstruction. Table view: wave9b_hlc_z_lab.out</text>
+<text x="70" y="70" font-size="13" font-weight="600" fill="var(--ink)">A. Admissible excess a*(&#945;) and actual fluctuation sup f(&#945;)</text>
+<line x1="70.0" y1="326.8" x2="630.0" y2="326.8" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="330.8" font-size="11" fill="var(--ink2)" text-anchor="end">-0.2</text>
+<line x1="70.0" y1="288.3" x2="630.0" y2="288.3" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="292.3" font-size="11" fill="var(--ink2)" text-anchor="end">0.0</text>
+<line x1="70.0" y1="249.8" x2="630.0" y2="249.8" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="253.8" font-size="11" fill="var(--ink2)" text-anchor="end">0.2</text>
+<line x1="70.0" y1="211.4" x2="630.0" y2="211.4" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="215.4" font-size="11" fill="var(--ink2)" text-anchor="end">0.4</text>
+<line x1="70.0" y1="172.9" x2="630.0" y2="172.9" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="176.9" font-size="11" fill="var(--ink2)" text-anchor="end">0.6</text>
+<line x1="70.0" y1="134.5" x2="630.0" y2="134.5" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="138.5" font-size="11" fill="var(--ink2)" text-anchor="end">0.8</text>
+<line x1="70.0" y1="96.0" x2="630.0" y2="96.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="62.0" y="100.0" font-size="11" fill="var(--ink2)" text-anchor="end">1.0</text>
+<line x1="70.0" y1="288.3" x2="630.0" y2="288.3" stroke="var(--axis)" stroke-width="1"/>
+<text x="70.0" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">0.50</text>
+<text x="126.0" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">0.55</text>
+<text x="182.0" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">0.60</text>
+<text x="256.7" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">0.67</text>
+<text x="350.0" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">0.75</text>
+<text x="518.0" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">0.90</text>
+<text x="630.0" y="364.0" font-size="11" fill="var(--ink2)" text-anchor="middle">1.00</text>
+<text x="350.0" y="384.0" font-size="11" fill="var(--ink2)" text-anchor="middle">truncation exponent &#945; (K = N^&#945;)</text>
+<polyline points="70.0,339.5 126.0,331.1 182.0,319.1 256.7,295.9 350.0,250.6 518.0,122.5 630.0,96.5" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="339.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.50: -0.2664</title></circle>
+<circle cx="126.0" cy="331.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.55: -0.2224</title></circle>
+<circle cx="182.0" cy="319.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.60: -0.1604</title></circle>
+<circle cx="256.7" cy="295.9" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.67: -0.0393</title></circle>
+<circle cx="350.0" cy="250.6" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.75: 0.1960</title></circle>
+<circle cx="518.0" cy="122.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.90: 0.8624</title></circle>
+<circle cx="630.0" cy="96.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 1.00: 0.9973</title></circle>
+<text x="640.0" y="100.5" font-size="11" fill="var(--ink)">inf a*</text>
+<polyline points="70.0,209.6 126.0,217.4 182.0,226.8 256.7,241.4 350.0,260.3 518.0,284.8 630.0,288.1" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="209.6" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.50: 0.4093</title></circle>
+<circle cx="126.0" cy="217.4" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.55: 0.3690</title></circle>
+<circle cx="182.0" cy="226.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.60: 0.3199</title></circle>
+<circle cx="256.7" cy="241.4" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.67: 0.2440</title></circle>
+<circle cx="350.0" cy="260.3" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.75: 0.1458</title></circle>
+<circle cx="518.0" cy="284.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 0.90: 0.0181</title></circle>
+<circle cx="630.0" cy="288.1" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>&#945; = 1.00: 0.0010</title></circle>
+<text x="640.0" y="292.1" font-size="11" fill="var(--ink)">sup f</text>
+<rect x="70" y="80" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="86" y="89" font-size="11" fill="var(--ink2)">inf a* (constant a T2-only theorem may use)</text>
+<rect x="370" y="80" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="386" y="89" font-size="11" fill="var(--ink2)">sup f (actual centred fluctuation)</text>
+<text x="70" y="404" font-size="11" fill="var(--ink2)">a* &lt; 0 for &#945; &#8804; 0.6: no positive constant works; a* &gt; sup f first at &#945; &#8776; 0.75</text>
+<text x="70" y="420" font-size="10.5" fill="var(--ink2)">units of &#120138;(N) N; window N &#8712; [10&#8309;, 10&#8309;+320) even</text>
+<text x="700" y="70" font-size="13" font-weight="600" fill="var(--ink)">B. &#937; = 2 parity price (R = 64)</text>
+<rect x="709.0" y="240.1" width="32.0" height="105.9" rx="4" fill="var(--s1)"><title>GPY-1: price 0.6684</title></rect>
+<text x="725.0" y="234.1" font-size="10.5" fill="var(--ink)" text-anchor="middle">0.67</text>
+<text x="725.0" y="362.0" font-size="10.5" fill="var(--ink2)" text-anchor="middle">GPY-1</text>
+<rect x="759.0" y="202.5" width="32.0" height="143.5" rx="4" fill="var(--s1)"><title>GPY-2: price 0.9057</title></rect>
+<text x="775.0" y="196.5" font-size="10.5" fill="var(--ink)" text-anchor="middle">0.91</text>
+<text x="775.0" y="362.0" font-size="10.5" fill="var(--ink2)" text-anchor="middle">GPY-2</text>
+<rect x="809.0" y="187.6" width="32.0" height="158.4" rx="4" fill="var(--s1)"><title>M&#246;bius: price 1.0000</title></rect>
+<text x="825.0" y="181.6" font-size="10.5" fill="var(--ink)" text-anchor="middle">1.00</text>
+<text x="825.0" y="362.0" font-size="10.5" fill="var(--ink2)" text-anchor="middle">M&#246;bius</text>
+<rect x="859.0" y="187.6" width="32.0" height="158.4" rx="4" fill="var(--s1)"><title>Liouville: price 1.0000</title></rect>
+<text x="875.0" y="181.6" font-size="10.5" fill="var(--ink)" text-anchor="middle">1.00</text>
+<text x="875.0" y="362.0" font-size="10.5" fill="var(--ink2)" text-anchor="middle">Liouville</text>
+<rect x="909.0" y="128.6" width="32.0" height="217.4" rx="4" fill="var(--s1)"><title>unsigned: price 1.3720</title></rect>
+<text x="925.0" y="122.6" font-size="10.5" fill="var(--ink)" text-anchor="middle">1.37</text>
+<text x="925.0" y="362.0" font-size="10.5" fill="var(--ink2)" text-anchor="middle">unsigned</text>
+<line x1="700.0" y1="346.0" x2="950.0" y2="346.0" stroke="var(--axis)" stroke-width="1"/>
+<line x1="700.0" y1="342.1" x2="950.0" y2="342.1" stroke="var(--crit)" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="700.0" y1="380.0" x2="728.0" y2="380.0" stroke="var(--crit)" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="734.0" y="384.0" font-size="10.5" fill="var(--ink)">&#9888; budget &#963;&#8322;* = 0.0246 (switching sieve)</text>
+<text x="70" y="438" font-size="13" font-weight="600" fill="var(--ink)">C. Two numbers that decide the two routes</text>
+<rect x="70" y="452" width="420" height="118" rx="8" fill="none" stroke="var(--grid)" stroke-width="1"/>
+<text x="88" y="480" font-size="12" fill="var(--ink2)">M1&#8242; adversary: Z*/G over the scan</text>
+<text x="88" y="526" font-size="34" font-weight="600" fill="var(--ink)">6.0 &#8211; 26.0</text>
+<text x="88" y="552" font-size="11" fill="var(--ink2)">GRH / Type-I invariants stay O(1); T2 unchanged</text>
+<rect x="520" y="452" width="420" height="118" rx="8" fill="none" stroke="var(--grid)" stroke-width="1"/>
+<text x="538" y="480" font-size="12" fill="var(--ink2)">minor-arc cofactor sum, hyperbolic / Lichtman</text>
+<text x="538" y="526" font-size="34" font-weight="600" fill="var(--ink)">&#215;104</text>
+<text x="538" y="552" font-size="11" fill="var(--ink2)">Lichtman eq. (2.14): the saving needs a short sum of frequency &#952;</text>
+<text x="70" y="638" font-size="11" fill="var(--ink2)">Generated by tools/hlc_z_conjugacy_lab.py --report --svg (pure standard library).</text>
+</g></svg>

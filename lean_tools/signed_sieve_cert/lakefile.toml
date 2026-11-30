@@ -1,0 +1,14 @@
+name = "signed_sieve_cert"
+version = "0.1.0"
+defaultTargets = ["SignedSieve", "AxiomsCheck"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "SignedSieve"
+
+[[lean_lib]]
+name = "AxiomsCheck"

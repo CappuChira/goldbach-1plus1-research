@@ -28,6 +28,9 @@ Usage
   python -I kloosterman_fraction_budget.py --M 0.6 --N 0.5 --A 0.1 --theta 1
   python -I kloosterman_fraction_budget.py --M 0.6 --N 0.5 --scan-theta 0 2 41
   python -I kloosterman_fraction_budget.py --selftest
+  python -I kloosterman_fraction_budget.py --theta-i
+  python -I kloosterman_fraction_budget.py --theta-i --theta-smooth 66/107
+  python -I kloosterman_fraction_budget.py --theta-i-point 3/5 1/2
 """
 import argparse
 import sys
@@ -458,6 +461,101 @@ def b13_scan(nlam=96, nmu=64, nkappa=32, schemes=("trivial", "row", "row+2026", 
     return far, hc, cnt, hcw
 
 
+# ---------------------------------------------------------------------------
+# Wave 9C: the Type-I level of distribution theta_I required by the row-peel ledger
+#
+# Row-peel ledger (Wave 8C, scheme "rowpeel"):  the right step is h = b*q; the q-part of the
+# modulus is peeled off and the repo Weil row bound is applied to the cofactor
+# b ~ n^{mu - s},  s = log_n q.  Two independent hypotheses:
+#   (H1) the peeled part is free, provided the left-step weight w_g = (mu_{>U} * 1) has a
+#        level of distribution theta_q to the peeled moduli   (s <= theta_q * lam);
+#   (H2) the cofactor b is inside the Type-I range G^{theta_I} = n^{theta_I * lam}, i.e.
+#        mu - s <= theta_I * lam.
+# The row bound with modulus exponent mu_eff = mu - s is  s2_best(lam, mu_eff)  and the cell
+# opens iff that is < 1 (the worst block is the crossover block kappa >= kappa_0, where the
+# row bound is flat; the 2026 Kloosterman bounds and the trivial bound never beat it there).
+#
+#   * single-parameter B13 peel:  q is the B13 prime factor, s <= T_QCAP = 1/16  (theta_q
+#     irrelevant: q <= n^{1/16} <= G^{1/2} is Bombieri-Vinogradov accessible);
+#   * two-parameter / smooth peel:  q = q1*q2 well-factorable, s = mu1 + mu2 <= theta_smooth*lam.
+# ---------------------------------------------------------------------------
+LIT_LEVELS = [
+    ("Bombieri-Vinogradov (all moduli)", Fr(1, 2)),
+    ("Wright I Cor 2.2(i), conv. fixed class, arXiv:2604.25177", Fr(1, 2) + Fr(1, 66)),
+    ("Pascadi Cor 1.4, conv. fixed class, arXiv:2611.34917", Fr(207, 389)),
+    ("BFI 1986, well-factorable, primes", Fr(4, 7)),
+    ("Zhang 2013, smooth moduli, primes", Fr(1, 2) + Fr(1, 584)),
+    ("Polymath8b, smooth moduli, arXiv:1402.0811", Fr(1, 2) + Fr(7, 300)),
+    ("Polymath8b, well-factorable (MPZ), arXiv:1407.4897", Fr(7, 12)),
+    ("Maynard, triply well-factorable, arXiv:2006.07088", Fr(3, 5)),
+    ("Lichtman, triply well-factorable, arXiv:2309.08522", Fr(66, 107)),
+    ("Lichtman + Selberg eigenvalue conjecture", Fr(5, 8)),
+]
+
+
+def peel_s(lam, mu, s_max):
+    """largest peelable modulus exponent s <= mu."""
+    return min(mu, s_max)
+
+
+def row_peel_bound(lam, mu, s):
+    """repo Weil row bound with the modulus peeled to b ~ n^{mu - s} (worst block)."""
+    return s2_best(lam, mu - s)
+
+
+def peel_opens(lam, mu, s):
+    """the peeled row scheme has every block o(n)."""
+    return row_peel_bound(lam, mu, s) < 1
+
+
+def theta_i_req(lam, mu, s_max=T_QCAP):
+    """weakest Type-I level theta_I = (mu - s*)/lam for the cofactor, s* = min(mu, s_max);
+    returns (theta_I, opens) where opens = False means that no theta_I opens the cell
+    (the peeled row bound is >= 1 already)."""
+    s = peel_s(lam, mu, s_max)
+    return max(Fr(0), (mu - s) / lam), peel_opens(lam, mu, s)
+
+
+def theta_i_scan(nlam=96, nmu=64, s_max=T_QCAP):
+    """per-cell (lam, mu, theta_I required, opens) over the hard core; returns
+    (far cells, hard-core cells, rows)."""
+    lam_grid = [LAM_LO + (LAM_HI - LAM_LO) * Fr(i, nlam) for i in range(1, nlam + 1)]
+    mu_grid = [MU_LO + (MU_HI - MU_LO) * Fr(j, nmu) for j in range(1, nmu + 1)]
+    far = hc = 0
+    rows = []
+    for lam in lam_grid:
+        for mu in mu_grid:
+            if not in_far_region(lam, mu):
+                continue
+            far += 1
+            if not in_hard_core(lam, mu):
+                continue
+            hc += 1
+            th, op = theta_i_req(lam, mu, s_max)
+            rows.append((lam, mu, th, op))
+    return far, hc, rows
+
+
+def theta_i_infimum(s_max=T_QCAP):
+    """continuous infimum of theta_I^req over the hard core (closed form): the minimum of
+    (mu - s_max)/lam over lam <= LAM_HI, mu > MU_LO, 2 lam + 3 mu >= S2_BOUND is attained at
+    lam = LAM_HI, mu -> MU_LO+ provided that point is inside the far region."""
+    lam, mu = LAM_HI, MU_LO
+    if lam + mu <= PROD_LO or 2 * lam + 3 * mu < S2_BOUND:
+        return None
+    if lam <= LAM_KEEP and KEEP_LOW[0] < mu <= KEEP_LOW[1]:
+        return None
+    return max(Fr(0), (mu - s_max) / lam)
+
+
+def hard_core_cells(nlam=96, nmu=64):
+    """all (lam, mu) cells of the hard core."""
+    lam_grid = [LAM_LO + (LAM_HI - LAM_LO) * Fr(i, nlam) for i in range(1, nlam + 1)]
+    mu_grid = [MU_LO + (MU_HI - MU_LO) * Fr(j, nmu) for j in range(1, nmu + 1)]
+    return [(lam, mu) for lam in lam_grid for mu in mu_grid
+            if in_far_region(lam, mu) and in_hard_core(lam, mu)]
+
+
 def selftest():
     """checks against the headline savings printed in the papers (balanced M = N = X, a = 1)."""
     X = Fr(1)
@@ -527,6 +625,12 @@ def main(argv=None):
     ap.add_argument("--b13", action="store_true", help="scan the B13 far-product hard core with the virtual bounds")
     ap.add_argument("--b13-point", nargs=2, metavar=("LAM", "MU"), default=None,
                     help="block ledger of one B13 cell (log_n exponents)")
+    ap.add_argument("--theta-i", action="store_true",
+                    help="Wave 9C: Type-I level required by the row-peel ledger on the hard core")
+    ap.add_argument("--theta-i-point", nargs=2, metavar=("LAM", "MU"), default=None,
+                    help="Wave 9C: peel ledger of one hard-core cell")
+    ap.add_argument("--theta-smooth", type=str, default=None,
+                    help="peel cap theta_smooth for --theta-i (default: the B13 prime peel 1/16)")
     args = ap.parse_args(argv)
     if args.selftest:
         return 0 if selftest() else 1
@@ -548,6 +652,53 @@ def main(argv=None):
                                                        for x in row) + " " +
                   " ".join(f"{float(x):13.4f}" if x is not None else f"{'-':>13s}" for x in vir) +
                   f" {float(res['conj'][0]):9.4f}")
+        return 0
+    if args.theta_i_point:
+        lam, mu = Fr(args.theta_i_point[0]), Fr(args.theta_i_point[1])
+        s_max = T_QCAP if args.theta_smooth is None else Fr(args.theta_smooth) * lam
+        th, op = theta_i_req(lam, mu, s_max)
+        s = peel_s(lam, mu, s_max)
+        print(f"lam = {float(lam):.4f}, mu = {float(mu):.4f}  (hard core: {in_hard_core(lam, mu)})")
+        print(f"  peel s* = {float(s):.4f}, cofactor mu - s* = {float(mu - s):.4f}, "
+              f"row bound = {float(row_peel_bound(lam, mu, s)):.4f}  (opens: {op})")
+        print(f"  theta_I required = {float(th):.6f}   (= {th})")
+        for name, lev in LIT_LEVELS:
+            print(f"    {name:58s} {float(lev):.4f}  {'OPEN' if (op and th <= lev) else 'closed'}"
+                  f"   deficit {float(th - lev):+.4f}")
+        return 0
+    if args.theta_i:
+        if args.theta_smooth is None:
+            far, hc, rows = theta_i_scan()
+            ths = sorted(r[2] for r in rows if r[3])
+            print(f"row-peel ledger, B13 prime peel (s <= 1/16): far {far}, hard core {hc}, "
+                  f"openable {len(ths)}")
+            print(f"  theta_I^req over openable cells: min {float(ths[0]):.4f}, "
+                  f"median {float(ths[len(ths) // 2]):.4f}, max {float(ths[-1]):.4f}")
+            inf = theta_i_infimum()
+            print(f"  continuous infimum over the hard core: {inf} = {float(inf):.6f}")
+            for name, lev in LIT_LEVELS:
+                n = sum(1 for t in ths if t <= lev)
+                print(f"    {name:58s} {float(lev):.4f}  opens {n:5d} / {hc}"
+                      f"   min deficit {float(ths[0] - lev):+.4f}")
+            return 0
+        ts = Fr(args.theta_smooth)
+        cells = hard_core_cells()
+        n_open = 0
+        ths = []
+        for lam, mu in cells:
+            th, op = theta_i_req(lam, mu, ts * lam)
+            if op:
+                ths.append(th)
+                n_open += 1
+        ths.sort()
+        print(f"two-parameter smooth peel, theta_smooth = {ts} = {float(ts):.4f}: "
+              f"openable hard-core cells {n_open} / {len(cells)}")
+        if ths:
+            print(f"  theta_I^req: min {float(ths[0]):.4f}, median {float(ths[len(ths) // 2]):.4f}, "
+                  f"max {float(ths[-1]):.4f}")
+            for name, lev in LIT_LEVELS:
+                n = sum(1 for t in ths if t <= lev)
+                print(f"    {name:58s} {float(lev):.4f}  opens {n:5d} / {len(cells)}")
         return 0
     if args.b13:
         far, hc, cnt, _ = b13_scan()

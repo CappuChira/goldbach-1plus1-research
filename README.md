@@ -1,31 +1,33 @@
 # Goldbach 1+1 Barrier Research, Zero-Mathlib Lean 4 Tools & Audits
 
 > **Honest Status:** **The Binary Goldbach Conjecture (`1+1`) remains OPEN / UNPROVEN.**
-> What this repository provides is a **quantified, machine-checked barrier map**, **4 zero-Mathlib Lean 4.36.0 tool libraries**, **3 pure-stdlib rational/analytic diagnostics**, **independent 4-level audits** of contemporary 2026 Goldbach claims, and an **explicit Dead-Ends & Explorations Atlas** (22 sections).
+> What this repository provides is a **quantified, machine-checked barrier map**, **5 zero-Mathlib Lean 4.36.0 tool libraries**, **4 pure-stdlib rational/analytic engines**, **independent 4-level audits** of contemporary 2026 Goldbach claims, and an **explicit Dead-Ends & Explorations Atlas** (25 sections).
 
-**哥德巴赫 1+1 障碍分析、零 Mathlib Lean 4 工具库、纯标准库数学诊断实验台与社区形式化审计总仓（截至 2026-11-30，累计 22 轮研究）。**
+**哥德巴赫 1+1 障碍分析、五套零 Mathlib Lean 4 工具库、四台纯标准库数学诊断实验台与社区形式化审计总仓（截至 2026-11-30，累计 25 轮研究）。**
 
 ---
 
 ## Core Achievements (Ranked by Impact / 按重要性排序)
 
-### 1. Four Zero-Mathlib, Zero-`sorry` Lean 4.36.0 Tool Libraries (`lean_tools/`)
-All 4 libraries compile standalone **without Mathlib**, use **zero `sorry` / custom `axiom` / `native_decide`**, and export **62 `#print axioms`-verified theorems** depending only on `[propext, Classical.choice, Quot.sound]`. Unified one-click regression ([`lean_tools/verify_all.py`](lean_tools/verify_all.py)) passes **26/26 checks** including **14/14 kernel negative tests** (`Tactic decide proved that the proposition ... is false`).
+### 1. Five Zero-Mathlib, Zero-`sorry` Lean 4.36.0 Tool Libraries (`lean_tools/`)
+All 5 libraries compile standalone **without Mathlib**, use **zero `sorry` / custom `axiom` / `native_decide`**, and export **131 `#print axioms`-verified theorems** depending only on `[propext, Classical.choice, Quot.sound]`. Unified one-click regression ([`lean_tools/verify_all.py`](lean_tools/verify_all.py)) passes **35/35 checks** (214.7s) including **19/19 kernel negative tests** (`Tactic decide proved that the proposition ... is false`) and all pure-stdlib engine self-tests.
 
 | Library | Role | Key Verified Result | Axioms / Jobs / Negative Tests |
 |---|---|---|---|
 | [`lean_tools/cel_swar/`](lean_tools/cel_swar/) | Word-parallel SWAR bitmask prime completeness certificates | **`P = 65536` full completeness + envelope kernel-checked in `99.2 s` (`28.5 MB` peak WS)**; >120× faster than naive `List.contains` | 25 theorems / 17 jobs / 4 negative tests |
 | [`lean_tools/parity_nogo/`](lean_tools/parity_nogo/) | Structural 1+1 linear-sieve No-Go & LP duality certificates | Formalizes **1+1-blindness** on balanced semiprimes `U₂`, Ω ≥ 2 cone extension No-Go, `c* = 6556/10000 < 1`, and 8 byte-exact LP certs | 20 theorems / 17 jobs / 3 negative tests |
+| [`lean_tools/signed_sieve_cert/`](lean_tools/signed_sieve_cert/) | Kernel certificates for two-slot signed marked-divisor weights | Exact quasi-polynomial decomposition `L·W = n·A_int - E_int` (n≤48), Ω=2 parity prices vs K2 `σ₂*`, and `M1'` `L^2`/`L^∞` bifurcation | 69 theorems / 19 jobs / 5 negative tests |
 | [`lean_tools/fejer3_bridge/`](lean_tools/fejer3_bridge/) | Reflective SOS & binary-bridge certificates | Fejér-3 disk SOS (`512·P(c) = (1−c)[192(1−c)(8c+5)²+(32c+27)²+103]`) & binary amplifier `K ≤ M` | 10 theorems / 11 jobs / 4 negative tests |
 | [`lean_tools/clpf_floor/`](lean_tools/clpf_floor/) | Finite Walsh model of Coefficient-Level Parity Floor | Parseval, Bohr sup-floor `‖D‖_∞ ≥ ‖c‖₂`, positive density floor, duplicate-frequency cancellation | 7 theorems / 9 jobs / 3 negative tests |
 
 ![cel_swar kernel verification scaling](docs/previews/cel_swar_stress_scaling.png)
 
-### 2. Three Pure-Stdlib Mathematical & Diagnostic Engines (`tools/`)
+### 2. Four Pure-Stdlib Mathematical & Diagnostic Engines (`tools/`)
 Zero third-party dependencies (runs on stock Python 3):
 - [`tools/parity_auditor.py`](tools/parity_auditor.py) (1,280 lines): Generic linear/switching-sieve preprint parity auditor using exact rational Simplex LP, emitting kernel-checkable Lean 4 `decide` certificates across 9 benchmark cases.
-- [`tools/signed_divisor_sieve_lab.py`](tools/signed_divisor_sieve_lab.py) (1,181 lines, `--selftest 13/13`): First-principles quasi-polynomial decomposition $W(n) = nA(n) - E(n)$ for two-slot signed marked-divisor weights, exposing the quantitative bifurcation between $L^2$ mean-square coherence ($\rho_2 \in [0.023, 0.087]$) and pointwise `1+1` $L^\infty$ failure (parity price `0.495–1.0` vs K2's `σ₂* = 0.0246`, prime–prime main-term share `12.9%–25%`, `M1'` overshoot `2.355×–160×`).
-- [`tools/kloosterman_fraction_budget.py`](tools/kloosterman_fraction_budget.py) (`--selftest 21/21`): Exact rational exponent ledger across 10 classical + 2026 Kloosterman fraction bounds and 5 counterfactual schemes on all 4,151 B13 far-region cells (3,066 hard-core cells).
+- [`tools/signed_divisor_sieve_lab.py`](tools/signed_divisor_sieve_lab.py) (v1.1.0, `--selftest 13/13`): First-principles quasi-polynomial decomposition $W(n) = nA(n) - E(n)$ for two-slot signed marked-divisor weights, exposing the quantitative bifurcation between $L^2$ mean-square coherence ($\rho_2 \in [0.023, 0.087]$) and pointwise `1+1` $L^\infty$ failure.
+- [`tools/kloosterman_fraction_budget.py`](tools/kloosterman_fraction_budget.py) (`--selftest 21/21`): Exact rational exponent ledger across 10 classical + 2026 Kloosterman fraction bounds, 5 counterfactual schemes, and single-parameter/smooth-factor `θ_I` peel thresholds over all 3,066 B13 hard-core cells (`θ_I >= 333/511 = 0.6517` vs best known smooth-modulus level `66/107` opening `0/3,066`).
+- [`tools/hlc_z_conjugacy_lab.py`](tools/hlc_z_conjugacy_lab.py) (2,415 lines, `--selftest 25/25`): HLC-critical lab for single-sided $Z(N; K^*) = T_1 + T_2 - C\cdot T_N(K^*)$ (proving admissible `inf a*(α) < 0` for `α ≤ 0.6`, forcing joint $T_1+T_2$ fluctuation bounds) + near-diagonal determinant criteria `ND1–ND4` vs `bmn - ars = N`.
 
 ### 3. Whitepaper v1.0 & Quantitative `1+1` Barrier Map
 Start here for human mathematicians: **[`WHITEPAPER_1PLUS1_AND_TOOLS_V1.md`](WHITEPAPER_1PLUS1_AND_TOOLS_V1.md)** (Chinese, 55.8 KB) and **[`INDEX.md`](INDEX.md)**.
@@ -48,20 +50,21 @@ Strict 4-level protocol: `(L1) Statement fidelity → (L2) Independent local Lea
 ![Wave 7B K=6 and Frontier 29/225 Scorecard](docs/previews/wave7b_scorecard.png)
 
 ### 5. Dead-Ends & Explorations Atlas (`explorations/DEAD_ENDS_AND_EXPLORATIONS.md`)
-22 sections documenting over 100 failed/blocked routes (each tagged with explicit **revival conditions**), 37+ pseudo-proof signatures, and our own transparent self-correction log. Live ecosystem tracking is archived in [`NEWS_WATCH.md`](NEWS_WATCH.md).
+25 sections documenting over 120 failed/blocked routes (each tagged with explicit **revival conditions**), 37+ pseudo-proof signatures, and our own transparent self-correction log. Live ecosystem tracking is archived in [`NEWS_WATCH.md`](NEWS_WATCH.md).
 
 ---
 
 ## Quickstart Verification
 
 ```bash
-# 1. Verify all 4 zero-Mathlib Lean 4 libraries + negative tests + parity_auditor (requires Lean 4.36.0)
+# 1. Verify all 5 zero-Mathlib Lean 4 libraries + negative tests + tools self-tests (35/35, requires Lean 4.36.0)
 python lean_tools/verify_all.py
 
 # 2. Run pure-stdlib mathematical labs (requires Python 3 only, no pip packages)
 python tools/parity_auditor.py --all
 python tools/signed_divisor_sieve_lab.py --selftest
 python tools/kloosterman_fraction_budget.py --selftest
+python tools/hlc_z_conjugacy_lab.py --selftest
 ```
 
 ## Directory Layout
@@ -70,7 +73,7 @@ python tools/kloosterman_fraction_budget.py --selftest
 - `INDEX.md`, `NEWS_WATCH.md` — Dual-axis index & monitored ecosystem changelog
 - `lean_tools/` — Standalone zero-Mathlib Lean 4.36.0 libraries + `verify_all.py` + `stress_cel_swar.py`
 - `tools/` — Pure-stdlib Python diagnostics & mathematical labs
-- `explorations/` — Wave-by-wave technical reports (`TRACK_A`, `TRACK_B`, `WAVE2`–`WAVE9A`) + `DEAD_ENDS_AND_EXPLORATIONS.md` + scripts
+- `explorations/` — Wave-by-wave technical reports (`TRACK_A`, `TRACK_B`, `WAVE2`–`WAVE10A`) + `DEAD_ENDS_AND_EXPLORATIONS.md` + scripts
 - `experiments/` — Reproducible numerical outputs, SVGs, JSON scans, and standalone Lean certificates
 - `assets/`, `sources/`, `scripts/` — Literature snapshots, gap indexes, and indexing scripts
 - `docs/previews/` — Visual audit scorecards & scaling charts

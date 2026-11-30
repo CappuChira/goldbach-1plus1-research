@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-verify_all.py -- one-click regression for the four in-house zero-Mathlib Lean 4 tool
-libraries and the parity auditor.
+verify_all.py -- one-click regression for the five in-house zero-Mathlib Lean 4 tool
+libraries, the parity auditor and the two Wave 8C / 9C research tools.
 
     research_hub/lean_tools/
-        parity_nogo/     Wave 4B  1+1-blindness / Omega>=2 No-Go, exact rational LP certificates
-        fejer3_bridge/   Wave 5B  Fejer-3 universal-disc SOS certificate + binary bridge amplifier
-        cel_swar/        Wave 6A  SWAR bitmask primality certificates (completeness in the kernel)
-        clpf_floor/      Wave 6C  finite Bohr / Walsh floor of the CLPF principle
-    research_hub/tools/parity_auditor.py   Wave 4B  FSS + CEL parity / No-Go auditor
+        parity_nogo/        Wave 4B  1+1-blindness / Omega>=2 No-Go, exact rational LP certificates
+        fejer3_bridge/      Wave 5B  Fejer-3 universal-disc SOS certificate + binary bridge amplifier
+        cel_swar/           Wave 6A  SWAR bitmask primality certificates (completeness in the kernel)
+        clpf_floor/         Wave 6C  finite Bohr / Walsh floor of the CLPF principle
+        signed_sieve_cert/  Wave 9C  two-slot signed-marker divisor sieve (quasi-polynomial
+                                    decomposition, Omega=2 price matrix, M1' flip)
+    research_hub/tools/parity_auditor.py              Wave 4B  FSS + CEL parity / No-Go auditor
+    research_hub/tools/signed_divisor_sieve_lab.py    Wave 8C  two-slot signed-marker sieve lab
+    research_hub/tools/kloosterman_fraction_budget.py Wave 7A/8C/9C  Kloosterman fraction budget
 
 For every Lean project the script runs, with LEAN_NUM_THREADS=4 and shell=False
 (so that a timeout really kills lean.exe on Windows):
@@ -24,6 +28,13 @@ For every Lean project the script runs, with LEAN_NUM_THREADS=4 and shell=False
           "`decide` proved that the proposition ... is false"
   [cert]  parity_nogo only: every emitted certs/*.lean is re-checked by the kernel
 
+For the tools:
+
+  [selftest] signed_divisor_sieve_lab.py --selftest       13/13 checks
+  [selftest] kloosterman_fraction_budget.py --selftest    21/21 checks
+  [check]    signed_sieve_cert/tools/emit_markers.py --check   (python re-check of the decide
+             witnesses of the fifth library)
+
 For the auditor:
 
   [list]  --list
@@ -36,9 +47,9 @@ For the auditor:
 Exit code 0 iff every check is green.  A machine-readable report is written to
 verify_report.json, a transcript to verify_log.txt, both next to this script.
 
-  python -I verify_all.py                  # full regression (about 3-4 min)
+  python -I verify_all.py                  # full regression (about 8 min)
   python -I verify_all.py --no-clean       # keep .lake/build (faster)
-  python -I verify_all.py --only cel_swar  # one project (+ auditor unless --no-auditor)
+  python -I verify_all.py --only cel_swar  # one project (+ auditor / tools unless --no-auditor / --no-tools)
   python -I verify_all.py --stress         # additionally: cel_swar kernel stress at P=65536
   python -I verify_all.py --naive          # additionally: naive List.contains baselines
   python -I verify_all.py --update-baseline
@@ -72,6 +83,13 @@ PROJECTS = [
     {"name": "fejer3_bridge", "lib": "Fejer3", "neg": 4},
     {"name": "cel_swar", "lib": "CelSwar", "neg": 4},
     {"name": "clpf_floor", "lib": "Clpf", "neg": 3},
+    {"name": "signed_sieve_cert", "lib": "SignedSieve", "neg": 5},
+]
+
+# research_hub/tools/*.py self-tests: (project label, script, expected number of checks, token)
+TOOL_SELFTESTS = [
+    ("signed_divisor_sieve_lab", "signed_divisor_sieve_lab.py", 13, "[OK]"),
+    ("kloosterman_fraction_budget", "kloosterman_fraction_budget.py", 21, "END"),
 ]
 
 # Built-in auditor cases that emit an LP certificate (the budget-mode case li_liu_1p9 does not).
@@ -264,6 +282,39 @@ def check_project(rep, proj, args, baseline):
 
 
 # ---------------------------------------------------------------------------
+# research tools (pure standard library)
+# ---------------------------------------------------------------------------
+
+def check_tools(rep, args, baseline):
+    rep.say("\n=== research tools ===")
+    cur = {}
+    for name, script, n, token in TOOL_SELFTESTS:
+        path = os.path.join(HUB, "tools", script)
+        code, sec, out = run([PY, "-I", path, "--selftest"], cwd=HUB, timeout=900)
+        if token == "END":
+            cnt = sum(1 for l in out.splitlines() if l.rstrip().endswith(("OK", "True")))
+        else:
+            cnt = out.count(token)
+        cur[name] = cnt
+        rep.check(name, "selftest", code == 0 and cnt == n,
+                  "exit=%s  %.1fs  %d/%d checks" % (code, sec, cnt, n))
+    # python re-check of the decide witnesses of the fifth library
+    emit = os.path.join(ROOT, "signed_sieve_cert", "tools", "emit_markers.py")
+    code, sec, out = run([PY, "-I", emit, "--check"], cwd=HUB, timeout=900)
+    rep.check("signed_sieve_cert", "pycheck", code == 0 and "OK" in out,
+              "emit_markers.py --check: %s  %.1fs" % ("OK" if code == 0 else out[-160:], sec))
+    cur["emit_markers"] = code
+    if args.update_baseline:
+        baseline["tools"] = cur
+    else:
+        old = baseline.get("tools", {})
+        drift = [k for k in cur if old.get(k) != cur[k]]
+        rep.check("tools", "baseline", bool(old) and not drift,
+                  "tool self-test counts match the recorded baseline" if not drift
+                  else "drift in %s (recorded %s, now %s)" % (drift, old, cur))
+
+
+# ---------------------------------------------------------------------------
 # parity auditor
 # ---------------------------------------------------------------------------
 
@@ -345,8 +396,9 @@ def check_auditor(rep, args, baseline):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default=None, help="comma list of projects (default: all four)")
+    ap.add_argument("--only", default=None, help="comma list of projects (default: all five)")
     ap.add_argument("--no-auditor", action="store_true")
+    ap.add_argument("--no-tools", action="store_true")
     ap.add_argument("--no-clean", action="store_true", help="skip `lake clean` before building")
     ap.add_argument("--timeout", type=float, default=1800.0, help="per lean/lake process, seconds")
     ap.add_argument("--stress", action="store_true", help="also run the cel_swar P=65536 kernel stress")
@@ -374,6 +426,9 @@ def main():
         if only and proj["name"] not in only:
             continue
         check_project(rep, proj, a, baseline)
+
+    if not a.no_tools:
+        check_tools(rep, a, baseline)
 
     if not a.no_auditor:
         check_auditor(rep, a, baseline)
