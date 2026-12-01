@@ -687,7 +687,7 @@ logs/
 | 🟡 | **Lichtman**《Primes in APs to large moduli…》 | arXiv:2309.08522 | **分布水平 66/107** —— 首次在哥德巴赫中越过平方根障碍 |
 | 🟡 | **Pascadi** | arXiv:2505.00653 | **无条件 5/8 − o(1)** —— 陈氏型常数的当前记录输入 |
 | 🟡 | **Chen–Gupta–Li** | arXiv:2507.08296 | **带特征的 Guth–Maynard**（7/3 零点密度） |
-| 🟡 | **Runbo Li**《On Chen's theorem…II》 | arXiv:2405.05727 | 宣称 $D_{1,2}\ge1.9728$（逼近猜想值 2） |
+| 🔴 | **Runbo Li**《On Chen's theorem…II》 | arXiv:2405.05727 | ❌ **错误文献（禁用，已确认存在错误/无效）**：曾宣称 $D_{1,2}\ge1.9728$；严禁引用或作基准（评审纪录仍为 Wu 2007 `0.899`） |
 | 🟡 | **Runbo Li**《A note on variants of Buchstab's identity》 | arXiv:2504.07974 | ⭐ **新的 Buchstab 迭代规则**（组合二项式恒等式） |
 | 🟡 | **Weingartner**《Explicit bounds for Buchstab's function》 | arXiv:2607.21883 | ⭐ **无 DDE 的 $\omega(u)$ 显式界** |
 | 🟡 | **Runbo Li**《primes in short intervals…$x^{0.52}$》 | arXiv:2308.04458 | 24 年来首次改进 BHP 的 0.525 |

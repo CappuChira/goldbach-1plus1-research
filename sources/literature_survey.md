@@ -106,7 +106,7 @@
 | 51 | **Wu Jie**, arXiv:[0705.1652](https://arxiv.org/abs/0705.1652)，*Acta Arith.* 114 (2004) 215–273 | [REF] | 命名并发展**陈氏双重筛**；上界 7.8342Θ(N) → 7.8209Θ(N)；下界 0.836 |
 | 52 | **Wu Jie**, arXiv:[0709.3764](https://arxiv.org/abs/0709.3764) (2007-09-24) | [REF] | **$D_{1,2}(N)>0.899\,\Theta(N)$ —— 评审结果中的记录** |
 | — | **常数阶梯** | — | 0.67 (Chen 1973) → 0.689 (Halberstam–Richert) → 0.7544 → 0.81 (Chen) → 0.8285 (Cai–Lu) → 0.836 (Wu) → 0.867 (Cai) → **0.899 (Wu 2007)**。Chen 曾宣布 0.9 但从未发表 |
-| 53 | **Runbo Li**, arXiv:[2405.05727](https://arxiv.org/abs/2405.05727) (v4 2025-05-31) | **[PRE]** | 宣称 **$D_{1,2}(N)\ge1.9728\cdot C(N)N/(\log N)^2$** —— 逼近 HL 猜想的 2（早期版本 1.253 → 1.733）。用加权筛 + 陈氏转换 + Buchstab 恒等式 + 双重筛 + Harman 筛 + Lichtman/Pascadi 分布水平。**未评审** |
+| 53 | **Runbo Li**, arXiv:[2405.05727](https://arxiv.org/abs/2405.05727) (v4 2025-05-31) | 🔴 **[ERRONEOUS / 错误文献]** | **已标红禁用（用户核查确认为错误文献，严禁引用或作基准）**；原宣称 $D_{1,2}(N)\ge1.9728\cdot C(N)N/(\log N)^2$（已作废，有效纪录仍为 #52 Wu 2007 `0.899`） |
 | 54 | **Liu Zihao**, arXiv:[2203.07871](https://arxiv.org/abs/2203.07871) (2022) | [PRE] | 修补 Pan–Ding–Wang 简化的漏洞；陈氏关键引理 $W(N)\ge2.6408\,\mathfrak{S}(N)N/\log^2N$ |
 | 55 | **Iwaniec**, "The half dimensional sieve," *Acta Arith.* 29 (1976) 69–95 | [REF] | **$\kappa=1/2$（半维/β）筛**，对维数 1/2 最优 |
 | 56 | **Friedlander–Iwaniec**, *Opera de Cribro*, AMS Colloquium 57 (2010) | [REF]（书） | **现代筛法参考书**。Ch.11 β-筛（§11.1 Buchstab 迭代、§11.5 与 Buchstab/Dickman 函数的联系）、Ch.12 线性筛、Ch.15、**Ch.16 渐近筛与奇偶性原理**、Ch.17 组合恒等式、Ch.25 殆素数筛。2017 AMS Doob 奖 |
@@ -301,7 +301,7 @@ AP 素数或奇偶性的条目 —— 相关内容都在年内更早。
 | 方向 | 记录 | 状态 |
 |---|---|---|
 | **无条件常数** | Wu 的 **0.899**（2007） | [REF] |
-| **预印本常数** | Runbo Li 的 **1.9728**（arXiv:2405.05727） | [PRE]，逼近猜想值 2 |
+| **错误预印本（禁用）** | Runbo Li 的 **1.9728**（arXiv:2405.05727） | 🔴 **错误文献（禁用，Wu 2007 的 `0.899` 仍为有效纪录）** |
 | **无条件显式阈值** | **$\exp\exp 32.7$**（Bordignon–Johnston–Starichkova, *IJNT* 2025） | [REF] |
 | **GRH 下显式阈值** | **$\exp\exp 14$**（Bordignon–Starichkova, *Ramanujan J.* 2024） | [REF] |
 | **(1+1.9)** | Li–Liu（arXiv:2606.05224） | [UNVERIFIED]，若成立将**整体取代**陈氏定理 |
